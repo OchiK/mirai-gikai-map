@@ -463,6 +463,46 @@
       "detected_at": "2026-11-21T20:48:42.909Z",
       "stars": 0,
       "pushed_at": "2026-11-19T05:17:02Z"
+    },
+    {
+      "repo": "Sugar731-sato/tenjo-ai-interview",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-11-28T22:03:26.697Z",
+      "stars": 0,
+      "pushed_at": "2026-11-27T05:15:41Z"
+    },
+    {
+      "repo": "kanshakangekiamearashi-cloud/mirai-gikai",
+      "name": "東広島市",
+      "url": "https://www.city.higashihiroshima.lg.jp/shgikai/",
+      "detected_at": "2026-11-28T22:03:26.697Z",
+      "stars": 0,
+      "pushed_at": "2026-11-28T17:38:13Z"
+    },
+    {
+      "repo": "bakumon-mirai/local-mirai-gikai",
+      "name": null,
+      "url": "https://cli.github.com/",
+      "detected_at": "2026-11-28T22:03:26.697Z",
+      "stars": 0,
+      "pushed_at": "2026-11-25T03:46:54Z"
+    },
+    {
+      "repo": "sakusakucoding/zushi-mirai-gikai",
+      "name": "逗子市",
+      "url": null,
+      "detected_at": "2026-11-28T22:03:26.697Z",
+      "stars": 0,
+      "pushed_at": "2026-11-26T14:34:16Z"
+    },
+    {
+      "repo": "yoshiharumatsumoto-newtral/mirai-gikai-matsukawa",
+      "name": "松川村」",
+      "url": "https://mirai-gikai-matsukawa.vercel.app",
+      "detected_at": "2026-11-28T22:03:26.697Z",
+      "stars": 0,
+      "pushed_at": "2026-11-24T13:33:33Z"
     }
   ],
   "rejected": [
