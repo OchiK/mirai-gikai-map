@@ -4,6 +4,11 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-11-30T15:23:00+09:00] - Weekly Update Check & Candidate Triage
+- **Action**: Synced `origin/main` bot commits `5c178a5` (discovery) and `2025adf` (health check). Rejected false-positive candidates `Sugar731-sato/tenjo-ai-interview` (unrelated AI interview fork) and `bakumon-mirai/local-mirai-gikai` (generic base template, not a running service). Skipped registering `yoshiharumatsumoto-newtral/mirai-gikai-matsukawa` (user could not access) and kept it alongside WIP candidates `kanshakangekiamearashi-cloud/mirai-gikai` and `sakusakucoding/zushi-mirai-gikai` in `data/candidates.json`. Left 404 entries `kanagawa-pref` and `kawasaki-shi` (2 consecutive failures in `data/status.json`) for the healthcheck bot to continue tracking. Total registered sites remains 34.
+- **Files Modified**:
+  - `data/candidates.json`: Removed 2 rejected repos from `candidates` and appended them to `rejected`.
+
 ### [2026-11-23T15:45:00+09:00] - Add 前橋市 Site & Candidate Triage
 - **Action**: Verified and registered the newly launched site for 前橋市 (Gunma Maebashi City, 10201) created by `Doppelar` (`https://muse.ai/s/mirai-gikai-maebashi-shi-xixn6oxd5kh9cxk/-YH3T0WZJ_7GYS7hQleRGRScO5wr2f5wo-B1GayEiW4`, verified HTTP 200, title 「みらい議会＠前橋市」). Recorded initial health status in `data/status.json` and pruned `Doppelar/mirai-gikai-maebashi` from `data/candidates.json`. Rejected false-positive candidate `shichuanlongma233-lab/ai-interview` (unrelated multilingual AI interview tool). Total registered sites increased from 33 to 34 (33 unique covered assemblies across 18/47 prefectures).
 - **Files Modified**:
