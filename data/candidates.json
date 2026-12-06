@@ -417,14 +417,6 @@
       "pushed_at": "2026-11-02T20:11:07Z"
     },
     {
-      "repo": "shiosasa/mirai-gikai-portal",
-      "name": null,
-      "url": null,
-      "detected_at": "2026-11-07T19:16:52.783Z",
-      "stars": 0,
-      "pushed_at": "2026-11-07T16:53:17Z"
-    },
-    {
       "repo": "minnonana/mirai-gikai",
       "name": null,
       "url": null,
@@ -465,30 +457,6 @@
       "pushed_at": "2026-11-19T05:17:02Z"
     },
     {
-      "repo": "kanshakangekiamearashi-cloud/mirai-gikai",
-      "name": "東広島市",
-      "url": "https://www.city.higashihiroshima.lg.jp/shgikai/",
-      "detected_at": "2026-11-28T22:03:26.697Z",
-      "stars": 0,
-      "pushed_at": "2026-11-28T17:38:13Z"
-    },
-    {
-      "repo": "sakusakucoding/zushi-mirai-gikai",
-      "name": "逗子市",
-      "url": null,
-      "detected_at": "2026-11-28T22:03:26.697Z",
-      "stars": 0,
-      "pushed_at": "2026-11-26T14:34:16Z"
-    },
-    {
-      "repo": "yoshiharumatsumoto-newtral/mirai-gikai-matsukawa",
-      "name": "松川村」",
-      "url": "https://mirai-gikai-matsukawa.vercel.app",
-      "detected_at": "2026-11-28T22:03:26.697Z",
-      "stars": 0,
-      "pushed_at": "2026-11-24T13:33:33Z"
-    },
-    {
       "repo": "m60tiger24-lang/mirai-gikai",
       "name": null,
       "url": null,
@@ -505,36 +473,12 @@
       "pushed_at": "2026-12-03T07:01:15Z"
     },
     {
-      "repo": "shiosasa/mirai-gikai-oitapref",
-      "name": null,
-      "url": "https://mirai-gikai-oitapref-web.vercel.app",
-      "detected_at": "2026-12-05T22:12:17.842Z",
-      "stars": 0,
-      "pushed_at": "2026-12-05T16:51:54Z"
-    },
-    {
-      "repo": "shiosasa/mirai-gikai-template",
-      "name": null,
-      "url": "https://shiosasa.github.io/mirai-gikai-template/",
-      "detected_at": "2026-12-05T22:12:17.842Z",
-      "stars": 0,
-      "pushed_at": "2026-12-05T15:00:51Z"
-    },
-    {
       "repo": "bakumon1107/mirai-gikai-sasebo",
       "name": "佐世保市",
       "url": "https://bakumon-mirai.github.io/local-mirai-gikai-sim/",
       "detected_at": "2026-12-05T22:12:17.842Z",
       "stars": 0,
       "pushed_at": "2026-12-04T11:49:19Z"
-    },
-    {
-      "repo": "bakumon-mirai/local-mirai-gikai-sim",
-      "name": null,
-      "url": "https://bakumon-mirai.github.io/",
-      "detected_at": "2026-12-05T22:12:17.842Z",
-      "stars": 0,
-      "pushed_at": "2026-12-04T08:24:58Z"
     }
   ],
   "rejected": [
@@ -546,6 +490,9 @@
     "queria-io/dataset-mirai-gikai",
     "shichuanlongma233-lab/ai-interview",
     "Sugar731-sato/tenjo-ai-interview",
-    "bakumon-mirai/local-mirai-gikai"
+    "bakumon-mirai/local-mirai-gikai",
+    "shiosasa/mirai-gikai-portal",
+    "shiosasa/mirai-gikai-template",
+    "bakumon-mirai/local-mirai-gikai-sim"
   ]
 }

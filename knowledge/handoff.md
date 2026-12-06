@@ -1,7 +1,7 @@
 ---
 type: Project Handover
 created: 2026-10-01T12:55:00+09:00
-modified: 2026-11-16T08:11:00+09:00
+modified: 2026-12-07T08:00:00+09:00
 resource: file:///Users/ken/antigravity/Mirai_gikai_map/knowledge/handoff.md
 tags:
   - handoff
@@ -9,7 +9,7 @@ tags:
 ---
 
 # Session State: Mirai Gikai Map (みらい議会マップ)
-**Date:** 2026-11-16
+**Date:** 2026-12-07
 
 ## 1. Objective Context
 Build, verify, automate, and deploy an unofficial civic-tech portal (みらい議会マップ) tracking and visualizing the rollout of local assembly AI "みらい議会" instances across Japan. The portal covers all 47 prefectures and 1,741 municipal assemblies with population and assembly coverage calculations.
@@ -25,7 +25,7 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 ## 3. File Map (What Changed & Why)
 - `src/pages/index.astro`: Home page with headline metrics bar, interactive MapLibre choropleth, sortable 47-prefecture ranking table, and recent additions.
 - `src/pages/pref/[code].astro`: Dynamic detail route for each of the 47 prefectures featuring municipality-level MapLibre choropleth, covered/uncovered lists, and CTA.
-- `src/pages/sites.astro`: Searchable and filterable directory of all 34 registered local assembly sites.
+- `src/pages/sites.astro`: Searchable and filterable directory of all 41 registered local assembly sites.
 - `src/pages/about.astro` & `src/pages/submit.astro`: Methodology, data citations, inclusion criteria, and issue template submission.
 - `src/components/Map.astro` & `src/components/MunicipalityMap.astro`: Client-side MapLibre GL JS islands with TopoJSON boundary rendering, cooperative gestures, island jump buttons, and dark mode support.
 - `public/geo/prefectures.topojson`: Optimized national prefecture boundaries (<240 KB).

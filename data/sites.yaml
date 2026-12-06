@@ -21,7 +21,7 @@
   assembly_level: prefectural
   name: みらい議会＠奈良県
   url: https://mirai-gikai-nara-web.vercel.app/
-  repo: ~
+  repo: https://github.com/shinya-chigita/mirai-gikai-nara
   based_on: fork
   added_on: 2026-09-30
   status: active
@@ -39,6 +39,20 @@
   operator_x: https://x.com/m_gikai_fukuoka
   notes: "Operator display name and launch date are not yet verified."
 
+- id: oita-pref
+  assembly_code5: "44000"
+  assembly_level: prefectural
+  name: みらい議会＠大分県
+  url: https://mirai-gikai-oitapref-web.vercel.app/
+  repo: https://github.com/shiosasa/mirai-gikai-oitapref
+  based_on: fork
+  launched_on: 2026-12-04
+  added_on: 2026-12-07
+  status: active
+  operator: となりの政治（しおぱん）
+  operator_x: https://x.com/shiopan_222
+  notes: "Site title: みらいぎかいっち＠大分県. Operator: となりの政治（しおぱん） (@shiopan_222, same operator as 大分市)."
+
 # ── 市区 ─────────────────────────────────────────────────────────────────────
 
 - id: maebashi-shi
@@ -52,6 +66,28 @@
   added_on: 2026-11-23
   status: active
   notes: "Operator display name not yet verified. Standalone static HTML exported from Muse workspace covering Reiwa 8 sessions."
+
+- id: takasaki-shi
+  assembly_code5: "10202"
+  assembly_level: municipal
+  name: みらい議会＠高崎市
+  url: https://web-olive-ten-47.vercel.app/takasaki
+  repo: https://github.com/Doppelar/yoshiokacho
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  notes: "Hosted on Doppelar/yoshiokacho multi-municipality Next.js deployment. Operator display name and launch date are not yet verified."
+
+- id: ota-shi
+  assembly_code5: "10205"
+  assembly_level: municipal
+  name: みらい議会＠太田市
+  url: https://web-olive-ten-47.vercel.app/ota
+  repo: https://github.com/Doppelar/yoshiokacho
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  notes: "Hosted on Doppelar/yoshiokacho multi-municipality Next.js deployment. Operator display name and launch date are not yet verified."
 
 - id: tokorozawa-shi
   assembly_code5: "11208"
@@ -196,6 +232,18 @@
   status: active
   notes: "Second independent instance for 相模原市 (forked via mirai-gikai-sumida; preset title: さがみはら市議会ナウ！). Operator display name and launch date are not yet verified."
 
+- id: zushi-shi
+  assembly_code5: "14208"
+  assembly_level: municipal
+  name: みらい議会＠逗子市
+  url: https://zushi-mirai-gikai.vercel.app/
+  repo: https://github.com/sakusakucoding/zushi-mirai-gikai
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  operator: お茶の間みらい会議のさく
+  notes: "Operator: お茶の間みらい会議のさく (per web/src/config/site.ts). Launch date not yet verified."
+
 - id: komoro-shi
   assembly_code5: "20208"
   assembly_level: municipal
@@ -279,6 +327,18 @@
   status: active
   notes: "Single-file static HTML build modeled on みらい議会. Operator display name not yet verified."
 
+- id: higashihiroshima-shi
+  assembly_code5: "34212"
+  assembly_level: municipal
+  name: みらい議会＠東広島市
+  url: https://mirai-gikai-higashihiroshima-shi.vercel.app/
+  url_alt: https://mirai-gikai-rouge.vercel.app/
+  repo: https://github.com/kanshakangekiamearashi-cloud/mirai-gikai
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  notes: "Operator display name and launch date are not yet verified. Production URL per README; OG tags also reference mirai-gikai-rouge.vercel.app."
+
 - id: akitakata-shi
   assembly_code5: "34214"
   assembly_level: municipal
@@ -338,6 +398,17 @@
   operator: シビックテック唐津
   notes: "Operator: シビックテック唐津. Launch date not yet verified."
 
+- id: yatsushiro-shi
+  assembly_code5: "43202"
+  assembly_level: municipal
+  name: みらい議会＠八代市
+  url: https://mirai-gikai-yatsushiro-web.vercel.app/
+  repo: https://github.com/chieko-iwasaki/mirai-gikai-yatsushiro
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  notes: "Site title: 八代ぎかいナビ＠八代市. Forked from shiosasa/mirai-gikai-template. Operator display name and launch date are not yet verified."
+
 - id: oita-shi
   assembly_code5: "44201"
   assembly_level: municipal
@@ -386,6 +457,19 @@
   added_on: 2026-09-30
   status: active
   notes: "Operator display name and launch date are not yet verified."
+
+- id: matsukawa-mura
+  assembly_code5: "20482"
+  assembly_level: municipal
+  name: みらい議会＠松川村
+  url: https://mirai-gikai-matsukawa.vercel.app/
+  repo: https://github.com/yoshiharumatsumoto-newtral/mirai-gikai-matsukawa
+  based_on: fork
+  added_on: 2026-12-07
+  status: active
+  operator: これからの地方議会ラボ
+  counts_for_coverage: false
+  notes: "AI-interview-only site covering 12 community issue themes without assembly bill summaries yet; excluded from coverage metrics per about.astro criteria. Launch date not yet verified."
 
 - id: onga-machi
   assembly_code5: "40384"

@@ -4,6 +4,14 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-07T08:00:00+09:00] - Add 7 Sites, Backfill Nara Repo & Candidate Triage
+- **Action**: Synced `origin/main` bot commit `8730184` (discovery). Verified and registered 6 coverage-counting sites (大分県 `oita-pref`, 高崎市 `takasaki-shi`, 太田市 `ota-shi`, 逗子市 `zushi-shi`, 東広島市 `higashihiroshima-shi`, 八代市 `yatsushiro-shi`) and 1 directory-only AI-interview site (松川村 `matsukawa-mura` with `counts_for_coverage: false`). Deliberately excluded bulk provisional `muse.ai` pages (`暫定公開・運営者募集中`) linked from `Doppelar/yoshiokacho`. Backfilled `repo` for `nara-pref` (`shinya-chigita/mirai-gikai-nara`). Recorded initial active statuses in `data/status.json`. Pruned 4 newly registered repos (`kanshakangekiamearashi-cloud/mirai-gikai`, `sakusakucoding/zushi-mirai-gikai`, `yoshiharumatsumoto-newtral/mirai-gikai-matsukawa`, `shiosasa/mirai-gikai-oitapref`) and rejected 3 non-site repos (`shiosasa/mirai-gikai-template`, `bakumon-mirai/local-mirai-gikai-sim`, `shiosasa/mirai-gikai-portal`) in `data/candidates.json`. Total registered sites increased from 34 to 41 (40 coverage-counting sites across 39 unique covered assemblies in 19/47 prefectures, plus 1 directory-only site).
+- **Files Modified**:
+  - `data/sites.yaml`: Added 7 sites and backfilled `repo` for `nara-pref` (41 sites total).
+  - `data/status.json`: Added initial active status for the 7 new sites and updated `repo_pushed_at` for `nara-pref`.
+  - `data/candidates.json`: Pruned 4 registered repos and appended 3 rejected repos to `rejected`.
+  - `README.md`, `_handoff.md`, `knowledge/handoff.md`: Updated registered site count to 41.
+
 ### [2026-11-30T15:23:00+09:00] - Weekly Update Check & Candidate Triage
 - **Action**: Synced `origin/main` bot commits `5c178a5` (discovery) and `2025adf` (health check). Rejected false-positive candidates `Sugar731-sato/tenjo-ai-interview` (unrelated AI interview fork) and `bakumon-mirai/local-mirai-gikai` (generic base template, not a running service). Skipped registering `yoshiharumatsumoto-newtral/mirai-gikai-matsukawa` (user could not access) and kept it alongside WIP candidates `kanshakangekiamearashi-cloud/mirai-gikai` and `sakusakucoding/zushi-mirai-gikai` in `data/candidates.json`. Left 404 entries `kanagawa-pref` and `kawasaki-shi` (2 consecutive failures in `data/status.json`) for the healthcheck bot to continue tracking. Total registered sites remains 34.
 - **Files Modified**:

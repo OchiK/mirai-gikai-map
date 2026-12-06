@@ -1,5 +1,5 @@
 # Session State: Mirai Gikai Map (みらい議会マップ)
-**Date:** 2026-11-23
+**Date:** 2026-12-07
 
 ## 1. Objective Context
 Build, verify, automate, and deploy an unofficial civic-tech portal (みらい議会マップ) tracking and visualizing the rollout of local assembly AI "みらい議会" instances across Japan. The portal covers all 47 prefectures and 1,741 municipal assemblies with population and assembly coverage calculations.
@@ -15,14 +15,14 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 ## 3. File Map (What Changed & Why)
 - `src/pages/index.astro`: Home page with headline metrics bar, interactive MapLibre choropleth, sortable 47-prefecture ranking table, and recent additions.
 - `src/pages/pref/[code].astro`: Dynamic detail route for each of the 47 prefectures featuring municipality-level MapLibre choropleth, covered/uncovered lists, and CTA.
-- `src/pages/sites.astro`: Searchable and filterable directory of all 34 registered local assembly sites.
+- `src/pages/sites.astro`: Searchable and filterable directory of all 41 registered local assembly sites.
 - `src/pages/about.astro` & `src/pages/submit.astro`: Methodology, data citations, inclusion criteria, and issue template submission.
 - `src/components/Map.astro` & `src/components/MunicipalityMap.astro`: Client-side MapLibre GL JS islands with TopoJSON boundary rendering, cooperative gestures, island jump buttons, and dark mode support.
 - `public/geo/prefectures.topojson`: Optimized national prefecture boundaries (<240 KB).
 - `public/geo/municipalities/*.topojson`: 47 per-prefecture municipality boundary files with designated-city wards dissolved into parent cities.
 - `scripts/healthcheck.ts` & `.github/workflows/healthcheck.yml`: Weekly site liveness and repo activity checker bot writing `data/status.json`.
 - `scripts/discover.ts` & `.github/workflows/discover.yml`: Weekly fork and repository discovery crawler writing `data/candidates.json` and managing GitHub issues.
-- `data/sites.yaml`: 34 active local assembly sites registered (33 unique assemblies across 18/47 prefectures), including newly confirmed sites (前橋市, 君津市, 相模原市 2nd site, 小諸市, 宝塚市, 吉岡町, 遠賀町).
+- `data/sites.yaml`: 41 registered local assembly sites (40 coverage-counting sites across 39 unique covered assemblies: 4/47 prefectural + 35/1,741 municipal in 19/47 prefectures; plus 1 directory-only AI-interview site for 松川村). Newly added: 大分県, 高崎市, 太田市, 逗子市, 東広島市, 八代市, 松川村.
 - `astro.config.mjs`, `vercel.json`, `public/robots.txt`: Production deployment config for Vercel with automatic XML sitemap (`@astrojs/sitemap`) and robots.txt.
 - `README.md`, `LICENSE`, `.github/pull_request_template.md`: Open-source standards, MIT license, live CI badges, and PR guidelines.
 
