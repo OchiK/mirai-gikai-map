@@ -479,6 +479,126 @@
       "detected_at": "2026-12-05T22:12:17.842Z",
       "stars": 0,
       "pushed_at": "2026-12-04T11:49:19Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai",
+      "name": "伊勢原市",
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T14:07:43Z"
+    },
+    {
+      "repo": "tadashinji1983-bot/mirai-gikai",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-13T01:12:27Z"
+    },
+    {
+      "repo": "kuwaenokibou-san/mirai-gikai",
+      "name": "我孫子市",
+      "url": "https://www.city.abiko.chiba.jp/shisei/shigikai/index.html",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-10T08:55:54Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai",
+      "name": "仙台市",
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-11T09:16:11Z"
+    },
+    {
+      "repo": "code-for-matsumoto/mirai-gikai-shinshu",
+      "name": "長野県",
+      "url": "https://nagano-pref.gikai.io",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T14:45:08Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-ebina",
+      "name": "海老名市",
+      "url": "https://mirai-gikai-ebina.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-13T00:31:05Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-atsugi",
+      "name": "厚木市",
+      "url": "https://mirai-gikai-atsugi.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T23:41:45Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-kakogawa",
+      "name": "加古川市",
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T17:30:06Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-natori",
+      "name": "名取市",
+      "url": "https://mirai-gikai-shiogama-neon.vercel.app/",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T17:29:44Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-shiogama",
+      "name": "塩釜市",
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T17:23:00Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-miyagi-ken",
+      "name": "宮城県",
+      "url": null,
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T17:18:18Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-rikubetsu",
+      "name": null,
+      "url": "https://mirai-gikai-rikubetsu.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-12T15:49:21Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-tagajyo",
+      "name": "多賀城市",
+      "url": "https://mirai-gikai-tagajo.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-11T09:16:23Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-koriyama",
+      "name": "郡山市",
+      "url": "https://mirai-gikai-koriyama.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-10T16:32:09Z"
+    },
+    {
+      "repo": "hidetanaami-tech/mirai-gikai-template",
+      "name": null,
+      "url": "https://mirai-gikai-template.vercel.app",
+      "detected_at": "2026-12-13T05:51:19.530Z",
+      "stars": 0,
+      "pushed_at": "2026-12-07T11:02:04Z"
     }
   ],
   "rejected": [
