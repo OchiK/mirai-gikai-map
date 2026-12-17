@@ -1,4 +1,12 @@
 {
+  "miyagi-pref": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-12T17:18:18Z",
+    "status": "active"
+  },
   "kanagawa-pref": {
     "http": 404,
     "last_checked": "2026-12-14T09:17:00.608Z",
@@ -7,13 +15,21 @@
     "repo_pushed_at": null,
     "status": "dead"
   },
+  "nagano-pref": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:27:41Z",
+    "status": "active"
+  },
   "nara-pref": {
     "http": 200,
-    "last_checked": "2026-12-14T09:17:00.608Z",
+    "last_checked": "2026-12-17T00:10:00.000Z",
     "last_ok": "2026-12-14T09:17:00.608Z",
     "consecutive_failures": 0,
     "repo_pushed_at": "2026-06-16T20:20:36Z",
-    "status": "stale"
+    "status": "dead"
   },
   "fukuoka-pref": {
     "http": 200,
@@ -29,6 +45,62 @@
     "last_ok": "2026-12-14T09:17:00.608Z",
     "consecutive_failures": 0,
     "repo_pushed_at": "2026-12-13T02:22:36Z",
+    "status": "active"
+  },
+  "ishikari-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T06:52:00Z",
+    "status": "active"
+  },
+  "sendai-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-11T09:16:11Z",
+    "status": "active"
+  },
+  "shiogama-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-12T17:23:00Z",
+    "status": "active"
+  },
+  "natori-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-12T17:29:44Z",
+    "status": "active"
+  },
+  "tagajo-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-11T09:16:23Z",
+    "status": "active"
+  },
+  "yamagata-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-10T16:24:44Z",
+    "status": "active"
+  },
+  "koriyama-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-10T16:32:09Z",
     "status": "active"
   },
   "maebashi-shi": {
@@ -151,6 +223,14 @@
     "repo_pushed_at": "2026-11-11T02:50:38Z",
     "status": "active"
   },
+  "hiratsuka-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T04:47:47Z",
+    "status": "active"
+  },
   "zushi-shi": {
     "http": 200,
     "last_checked": "2026-12-14T09:17:00.608Z",
@@ -159,12 +239,84 @@
     "repo_pushed_at": "2026-12-04T11:11:37Z",
     "status": "active"
   },
+  "hadano-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T01:13:09Z",
+    "status": "active"
+  },
+  "atsugi-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:17:01Z",
+    "status": "active"
+  },
+  "yamato-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:54:23Z",
+    "status": "active"
+  },
+  "isehara-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:20:51Z",
+    "status": "active"
+  },
+  "ebina-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:18:39Z",
+    "status": "active"
+  },
+  "zama-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T01:08:00Z",
+    "status": "active"
+  },
+  "minamiashigara-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T04:47:07Z",
+    "status": "active"
+  },
+  "ayase-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-14T00:51:07Z",
+    "status": "active"
+  },
   "komoro-shi": {
     "http": 200,
     "last_checked": "2026-12-14T09:17:00.608Z",
     "last_ok": "2026-12-14T09:17:00.608Z",
     "consecutive_failures": 0,
     "repo_pushed_at": "2026-11-10T21:31:51Z",
+    "status": "active"
+  },
+  "takayama-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-16T11:07:28Z",
     "status": "active"
   },
   "kusatsu-shi": {
@@ -207,6 +359,14 @@
     "repo_pushed_at": "2026-10-16T06:58:06Z",
     "status": "active"
   },
+  "kakogawa-shi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-12T17:30:06Z",
+    "status": "active"
+  },
   "takarazuka-shi": {
     "http": 200,
     "last_checked": "2026-12-14T09:17:00.608Z",
@@ -217,11 +377,11 @@
   },
   "higashihiroshima-shi": {
     "http": 503,
-    "last_checked": "2026-12-14T09:17:00.608Z",
+    "last_checked": "2026-12-17T00:10:00.000Z",
     "last_ok": "2026-12-07T02:11:15.875Z",
-    "consecutive_failures": 1,
+    "consecutive_failures": 3,
     "repo_pushed_at": "2026-12-09T17:33:26Z",
-    "status": "active"
+    "status": "dead"
   },
   "akitakata-shi": {
     "http": 200,
@@ -287,6 +447,14 @@
     "repo_pushed_at": "2026-10-12T10:13:38Z",
     "status": "active"
   },
+  "rikubetsu-cho": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-12T15:49:21Z",
+    "status": "active"
+  },
   "yoshioka-machi": {
     "http": 200,
     "last_checked": "2026-12-14T09:17:00.608Z",
@@ -301,6 +469,46 @@
     "last_ok": "2026-12-14T09:17:00.608Z",
     "consecutive_failures": 0,
     "repo_pushed_at": "2026-09-17T03:09:55Z",
+    "status": "active"
+  },
+  "hakone-machi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T14:10:05Z",
+    "status": "active"
+  },
+  "manazuru-machi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T13:53:51Z",
+    "status": "active"
+  },
+  "yugawara-machi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T08:04:57Z",
+    "status": "active"
+  },
+  "aikawa-machi": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T13:35:38Z",
+    "status": "active"
+  },
+  "kiyokawa-mura": {
+    "http": 200,
+    "last_checked": "2026-12-17T00:10:00.000Z",
+    "last_ok": "2026-12-17T00:10:00.000Z",
+    "consecutive_failures": 0,
+    "repo_pushed_at": "2026-12-15T08:22:41Z",
     "status": "active"
   },
   "matsukawa-mura": {

@@ -4,6 +4,17 @@
 
 # ── 都道府県 ─────────────────────────────────────────────────────────────────
 
+- id: miyagi-pref
+  assembly_code5: "04000"
+  assembly_level: prefectural
+  name: みらい議会＠宮城県
+  url: https://mirai-gikai-miyagi-ken.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-miyagi-ken
+  based_on: independent
+  added_on: 2026-12-17
+  status: active
+  notes: "Static DB-less HTML/JSON build modeled on みらい議会. Operator display name and launch date are not yet verified."
+
 - id: kanagawa-pref
   assembly_code5: "14000"
   assembly_level: prefectural
@@ -12,9 +23,21 @@
   repo: ~
   based_on: fork
   added_on: 2026-09-30
-  status: active
+  status: dead
   operator_x: https://x.com/GondowTakashi
   notes: "Operator display name and launch date are not yet verified."
+
+- id: nagano-pref
+  assembly_code5: "20000"
+  assembly_level: prefectural
+  name: みらい議会＠長野県
+  url: https://nagano-pref.gikai.io/
+  repo: https://github.com/code-for-matsumoto/mirai-gikai-shinshu
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  operator: Code for Matsumoto
+  notes: "Operator: Code for Matsumoto (per README). Launch date not yet verified."
 
 - id: nara-pref
   assembly_code5: "29000"
@@ -24,7 +47,7 @@
   repo: https://github.com/shinya-chigita/mirai-gikai-nara
   based_on: fork
   added_on: 2026-09-30
-  status: active
+  status: dead
   notes: "Operator display name and launch date are not yet verified."
 
 - id: fukuoka-pref
@@ -54,6 +77,84 @@
   notes: "Site title: みらいぎかいっち＠大分県. Operator: となりの政治（しおぱん） (@shiopan_222, same operator as 大分市)."
 
 # ── 市区 ─────────────────────────────────────────────────────────────────────
+
+- id: ishikari-shi
+  assembly_code5: "01235"
+  assembly_level: municipal
+  name: みらい議会＠石狩市
+  url: https://mirai-gikai-ishikari.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-ishikari
+  based_on: independent
+  added_on: 2026-12-17
+  status: active
+  notes: "Static DB-less HTML/JSON build modeled on みらい議会. Operator display name and launch date are not yet verified."
+
+- id: sendai-shi
+  assembly_code5: "04100"
+  assembly_level: municipal
+  name: みらい議会＠仙台市
+  url: https://mirai-gikai-sendai.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: shiogama-shi
+  assembly_code5: "04203"
+  assembly_level: municipal
+  name: みらい議会＠塩竈市
+  url: https://mirai-gikai-shiogama.vercel.app/
+  url_alt: https://mirai-gikai-shiogama-neon.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-shiogama
+  based_on: independent
+  added_on: 2026-12-17
+  status: active
+  notes: "Site title: みらい議会＠塩釜市. Static DB-less HTML/JSON build modeled on みらい議会; mirror also live at mirai-gikai-shiogama-neon.vercel.app. Operator display name and launch date are not yet verified."
+
+- id: natori-shi
+  assembly_code5: "04207"
+  assembly_level: municipal
+  name: みらい議会＠名取市
+  url: https://mirai-gikai-natori.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-natori
+  based_on: independent
+  added_on: 2026-12-17
+  status: active
+  notes: "Static DB-less HTML/JSON build modeled on みらい議会. Operator display name and launch date are not yet verified."
+
+- id: tagajo-shi
+  assembly_code5: "04209"
+  assembly_level: municipal
+  name: みらい議会＠多賀城市
+  url: https://mirai-gikai-tagajo.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-tagajyo
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: yamagata-shi
+  assembly_code5: "06201"
+  assembly_level: municipal
+  name: みらい議会＠山形市
+  url: https://mirai-gikai-yamagata.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-yamagata
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: koriyama-shi
+  assembly_code5: "07203"
+  assembly_level: municipal
+  name: みらい議会＠郡山市
+  url: https://mirai-gikai-koriyama.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-koriyama
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
 
 - id: maebashi-shi
   assembly_code5: "10201"
@@ -206,7 +307,7 @@
   repo: ~
   based_on: fork
   added_on: 2026-09-30
-  status: active
+  status: dead
   operator_x: https://x.com/GondowTakashi
   notes: "Operator display name and launch date are not yet verified."
 
@@ -232,6 +333,17 @@
   status: active
   notes: "Second independent instance for 相模原市 (forked via mirai-gikai-sumida; preset title: さがみはら市議会ナウ！). Operator display name and launch date are not yet verified."
 
+- id: hiratsuka-shi
+  assembly_code5: "14203"
+  assembly_level: municipal
+  name: みらい議会＠平塚市
+  url: https://mirai-gikai-hiratsuka.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-hiratsuka
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
 - id: zushi-shi
   assembly_code5: "14208"
   assembly_level: municipal
@@ -244,6 +356,94 @@
   operator: お茶の間みらい会議のさく
   notes: "Operator: お茶の間みらい会議のさく (per web/src/config/site.ts). Launch date not yet verified."
 
+- id: hadano-shi
+  assembly_code5: "14211"
+  assembly_level: municipal
+  name: みらい議会＠秦野市
+  url: https://mirai-gikai-hadano.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-hadano
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: atsugi-shi
+  assembly_code5: "14212"
+  assembly_level: municipal
+  name: みらい議会＠厚木市
+  url: https://mirai-gikai-atsugi.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-atsugi
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: yamato-shi
+  assembly_code5: "14213"
+  assembly_level: municipal
+  name: みらい議会＠大和市
+  url: https://mirai-gikai-yamato.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-yamato
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: isehara-shi
+  assembly_code5: "14214"
+  assembly_level: municipal
+  name: みらい議会＠伊勢原市
+  url: https://mirai-gikai-isehara.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: ebina-shi
+  assembly_code5: "14215"
+  assembly_level: municipal
+  name: みらい議会＠海老名市
+  url: https://mirai-gikai-ebina.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-ebina
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: zama-shi
+  assembly_code5: "14216"
+  assembly_level: municipal
+  name: みらい議会＠座間市
+  url: https://mirai-gikai-zama.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-zama
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: minamiashigara-shi
+  assembly_code5: "14217"
+  assembly_level: municipal
+  name: みらい議会＠南足柄市
+  url: https://mirai-gikai-minamiashigara.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-minamiashigara
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: ayase-shi
+  assembly_code5: "14218"
+  assembly_level: municipal
+  name: みらい議会＠綾瀬市
+  url: https://mirai-gikai-ayase.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-ayase
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
 - id: komoro-shi
   assembly_code5: "20208"
   assembly_level: municipal
@@ -255,6 +455,18 @@
   status: active
   operator: 山田雄司
   notes: "Operator: 山田雄司. Launch date not yet verified."
+
+- id: takayama-shi
+  assembly_code5: "21203"
+  assembly_level: municipal
+  name: みらい議会＠高山市
+  url: https://mirai-gikai-takayama.vercel.app/
+  repo: https://github.com/tomato-hida/mirai-gikai-takayama
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  operator: とまと
+  notes: "Operator: とまと (per README). Launch date not yet verified."
 
 - id: kusatsu-shi
   assembly_code5: "25206"
@@ -315,6 +527,17 @@
   operator_x: https://x.com/huchanmaru
   notes: "Operator: @huchanmaru. Launch date not yet verified."
 
+- id: kakogawa-shi
+  assembly_code5: "28210"
+  assembly_level: municipal
+  name: みらい議会＠加古川市
+  url: https://mirai-gikai-kakogawa.vercel.app/
+  repo: https://github.com/masa8-mirai/mirai-gikai-kakogawa
+  based_on: independent
+  added_on: 2026-12-17
+  status: active
+  notes: "Static DB-less HTML/JSON build modeled on みらい議会. Operator display name and launch date are not yet verified."
+
 - id: takarazuka-shi
   assembly_code5: "28214"
   assembly_level: municipal
@@ -336,7 +559,7 @@
   repo: https://github.com/kanshakangekiamearashi-cloud/mirai-gikai
   based_on: fork
   added_on: 2026-12-07
-  status: active
+  status: dead
   notes: "Operator display name and launch date are not yet verified. Production URL per README; OG tags also reference mirai-gikai-rouge.vercel.app."
 
 - id: akitakata-shi
@@ -435,6 +658,17 @@
 
 # ── 町村 ─────────────────────────────────────────────────────────────────────
 
+- id: rikubetsu-cho
+  assembly_code5: "01648"
+  assembly_level: municipal
+  name: みらい議会＠陸別町
+  url: https://mirai-gikai-rikubetsu.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-rikubetsu
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
 - id: yoshioka-machi
   assembly_code5: "10345"
   assembly_level: municipal
@@ -455,6 +689,61 @@
   repo: https://github.com/miuradaiki-kouenkai/hayama-gikai
   based_on: fork
   added_on: 2026-09-30
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: hakone-machi
+  assembly_code5: "14382"
+  assembly_level: municipal
+  name: みらい議会＠箱根町
+  url: https://mirai-gikai-hakone.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-hakone
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: manazuru-machi
+  assembly_code5: "14383"
+  assembly_level: municipal
+  name: みらい議会＠真鶴町
+  url: https://mirai-gikai-manazuru.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-manazuru
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: yugawara-machi
+  assembly_code5: "14384"
+  assembly_level: municipal
+  name: みらい議会＠湯河原町
+  url: https://mirai-gikai-yugawara.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-yugawara
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: aikawa-machi
+  assembly_code5: "14401"
+  assembly_level: municipal
+  name: みらい議会＠愛川町
+  url: https://mirai-gikai-aikawa.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-aikawa
+  based_on: fork
+  added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: kiyokawa-mura
+  assembly_code5: "14402"
+  assembly_level: municipal
+  name: みらい議会＠清川村
+  url: https://mirai-gikai-kiyokawa.vercel.app/
+  repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-kiyokawa
+  based_on: fork
+  added_on: 2026-12-17
   status: active
   notes: "Operator display name and launch date are not yet verified."
 
