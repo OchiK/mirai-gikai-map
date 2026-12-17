@@ -8,11 +8,14 @@ import {
   calculateNationalMetrics,
   calculatePrefectureDetail,
   calculatePrefectureMetrics,
+  calculateSiteCounts,
   computeRate,
+  countsTowardCoverageNow,
   formatPercent,
   formatPopulation,
   getCoveredAssemblyCodes,
   isCoveredStatus,
+  positionSites,
 } from '../src/lib/metrics';
 
 const muni = (
@@ -66,6 +69,25 @@ const MUNIS: Municipality[] = [
 ];
 
 describe('status and helpers', () => {
+  it('counts every status without excluding directory-only or duplicate entries', () => {
+    const entries = [
+      site('a', '01001'),
+      site('b', '01001', 'stale'),
+      site('c', '01002', 'dead'),
+      site('d', '01003', 'building'),
+      site('topic', '01001', 'active', 'municipal', false),
+    ];
+    expect(calculateSiteCounts(entries)).toEqual({
+      total: 5,
+      statuses: { active: 2, stale: 1, dead: 1, building: 1 },
+    });
+    expect(entries.map(countsTowardCoverageNow)).toEqual([true, true, false, false, false]);
+    expect(positionSites(entries).map(({ position }) => position)).toEqual([1, 2, 3, 4, 5]);
+    expect(calculateSiteCounts([])).toEqual({
+      total: 0,
+      statuses: { active: 0, stale: 0, dead: 0, building: 0 },
+    });
+  });
   it('identifies covered statuses', () => {
     expect(isCoveredStatus('active')).toBe(true);
     expect(isCoveredStatus('stale')).toBe(true);

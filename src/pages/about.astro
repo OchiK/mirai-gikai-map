@@ -1,6 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { loadMunicipalities, loadSites } from '../lib/data';
+import {
+  formatRegistryDate,
+  loadMunicipalities,
+  loadRegistryUpdatedOn,
+  loadSites,
+} from '../lib/data';
 import { calculateNationalMetrics, formatPopulation } from '../lib/metrics';
 import {
   GEO_SOURCE_URL,
@@ -13,10 +18,10 @@ import {
   UPSTREAM_DIET_URL,
 } from '../lib/site';
 
-const national = calculateNationalMetrics(
-  loadSites('data/sites.yaml'),
-  loadMunicipalities('data/municipalities.csv'),
-);
+const municipalities = loadMunicipalities('data/municipalities.csv');
+const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
+const populationReferenceDate = municipalities[0].populationRefDate;
+const national = calculateNationalMetrics(loadSites('data/sites.yaml'), municipalities);
 const totalMunicipal = formatPopulation(national.totalMunicipalitiesCount);
 ---
 
@@ -129,11 +134,15 @@ const totalMunicipal = formatPopulation(national.totalMunicipalitiesCount);
     </p>
 
     <h2>更新について</h2>
+    <p>掲載データ更新日：<time datetime={registryUpdatedOn}>{formatRegistryDate(registryUpdatedOn)}</time>。登録簿への追加と、記録された稼働確認結果に基づく日付です。登録済み項目の編集や人口・自治体情報の変更をすべて示すものではありません。人口は{formatRegistryDate(populationReferenceDate)}時点の数値です。</p>
     <ul>
       <li>掲載サイトは、登録申請の内容を管理者が確認したうえで追加します。自動では追加しません。</li>
-      <li>各サイトの稼働状況を毎日自動で確認し、状態（稼働中・更新停止・停止）に反映する仕組みを準備中です。</li>
+      <li data-healthcheck-rule>各サイトの稼働状況は毎週月曜の朝（日本時間）に自動で確認します。3回連続で確認に失敗すると「停止」とし、それ未満の失敗では前の状態を保ちます。応答するサイトで、リポジトリの更新情報があり、最後の更新から120日を超えている場合は「更新停止」とします。リポジトリの更新情報がない場合は応答のみで判断します。「準備中」は手動で設定し、自動では変更しません。明らかに運営を終了したサイトなどは、管理者が手動で状態を設定する場合もあります。</li>
       <li>人口・自治体コードは、総務省の新しいデータが公表された時点で更新します。</li>
     </ul>
+
+    <h2>データの再利用</h2>
+    <p>掲載データは登録簿と自治体データからビルド時に生成しています。概要は<a href="/llms.txt">llms.txt</a>、全都道府県の指標と全掲載サイトは<a href="/llms-full.txt">llms-full.txt</a>で確認できます。JSON形式では<a href="/api/coverage.json">カバー率API</a>と<a href="/api/sites.json">掲載サイトAPI</a>を公開しています。</p>
 
     <h2>しくみ</h2>
     <p>

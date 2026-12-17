@@ -161,3 +161,26 @@ export function loadSites(yamlPath: string, statusJsonPath = 'data/status.json')
     notes: r.notes,
   }));
 }
+
+/** Latest registry addition or recorded health-check change; not a complete modification date. */
+export function loadRegistryUpdatedOn(sitesYamlPath: string, statusJsonPath: string): string {
+  const rows = (yaml.load(fs.readFileSync(sitesYamlPath, 'utf-8')) ?? []) as SiteRow[];
+  const dates = rows.map((row) => toDateString(row.added_on)).filter(Boolean) as string[];
+  const tokyoDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  for (const record of loadStatusRecords(statusJsonPath).values()) {
+    dates.push(tokyoDate.format(new Date(record.lastChecked)));
+  }
+  const latest = dates.sort().at(-1);
+  if (!latest) throw new Error('Cannot determine registry_updated_on: no registry or status dates');
+  return latest;
+}
+
+export function formatRegistryDate(date: string): string {
+  const [year, month, day] = date.split('-');
+  return `${year}年${Number(month)}月${Number(day)}日`;
+}

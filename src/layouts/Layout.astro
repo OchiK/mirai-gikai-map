@@ -1,4 +1,5 @@
 ---
+import { DISCLAIMER, serializeJsonLd, siteOrigin } from '../lib/ai-export';
 import {
   GEO_SOURCE_URL,
   GLOBAL_MAP_JAPAN_URL,
@@ -13,10 +14,12 @@ import {
 interface Props {
   title?: string;
   description?: string;
+  jsonLd?: object[];
 }
 
 const {
   title,
+  jsonLd = [],
   description = '全国の地方議会ごとに立ち上がった「みらい議会」サイトの開設状況やリンクをまとめた非公式ポータルです。全国・都道府県別の人口カバー率ランキングや開設サイト一覧をまとめています。',
 } = Astro.props;
 
@@ -24,9 +27,7 @@ const pageTitle = title
   ? `${title} | ${SITE_TITLE}（非公式）`
   : `${SITE_TITLE} | 全国の地方議会サイト一覧・まとめ（非公式）`;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const siteUrl = Astro.site
-  ? Astro.site.toString().replace(/\/$/, '')
-  : 'https://mirai-gikai-map.vercel.app';
+const siteUrl = siteOrigin(Astro.site);
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 const navItems = [
@@ -73,9 +74,14 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content={new URL('/og.png', siteUrl).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="みらい議会マップ：全国の地方議会サイトまとめ（非公式）" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={new URL('/og.png', siteUrl).href} />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -83,7 +89,8 @@ const structuredData = {
     <meta name="google-site-verification" content="ZWBAdiv-s3vO9lgW4elAD490nEeuwrwbYZvV9MrDOwY" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
+    {jsonLd.map((block) => <script type="application/ld+json" set:html={serializeJsonLd(block)} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">本文へスキップ</a>
@@ -115,9 +122,7 @@ const structuredData = {
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p class="disclaimer">
-          当サイトは有志が運営する非公式のポータルサイトです。チームみらい、および各地方議会の公式サービスではなく、これらの団体とは一切関係ありません。
-        </p>
+        <p class="disclaimer">{DISCLAIMER}</p>
         <ul class="footer-links">
           <li>
             <a href={UPSTREAM_DIET_URL} rel="noopener" target="_blank">みらい議会（国会版）</a>

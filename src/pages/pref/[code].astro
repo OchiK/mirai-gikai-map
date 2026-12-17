@@ -2,6 +2,7 @@
 import MunicipalityMap, { type MunicipalityMapDatum } from '../../components/MunicipalityMap.astro';
 import SiteCard from '../../components/SiteCard.astro';
 import Layout from '../../layouts/Layout.astro';
+import { buildBreadcrumb, siteOrigin } from '../../lib/ai-export';
 import { loadMunicipalities, loadSites } from '../../lib/data';
 import {
   TOTAL_PREFECTURES_NATIONAL,
@@ -45,6 +46,7 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
 ---
 
 <Layout
+  jsonLd={[buildBreadcrumb(siteOrigin(Astro.site), code, m.prefName)]}
   title={m.prefName}
   description={`${m.prefName}の「みらい議会」開設状況です。人口カバー率 ${formatPercent(m.populationCoverageRate)}、${m.coveredMunicipalitiesCount} / ${m.totalMunicipalitiesCount} 自治体。`}
 >

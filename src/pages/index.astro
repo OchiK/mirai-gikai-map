@@ -4,12 +4,25 @@ import MetricCards from '../components/MetricCards.astro';
 import RankingTable from '../components/RankingTable.astro';
 import SiteCard from '../components/SiteCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { loadMunicipalities, loadSites } from '../lib/data';
+import { buildDataset, siteOrigin } from '../lib/ai-export';
+import {
+  formatRegistryDate,
+  loadMunicipalities,
+  loadRegistryUpdatedOn,
+  loadSites,
+} from '../lib/data';
 import { calculateNationalMetrics, calculatePrefectureMetrics } from '../lib/metrics';
 import { ZENKOKU_GIKAI_URL } from '../lib/site';
 
 const sites = loadSites('data/sites.yaml');
 const municipalities = loadMunicipalities('data/municipalities.csv');
+const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
+const dataset = buildDataset({
+  sites,
+  municipalities,
+  origin: siteOrigin(Astro.site),
+  registryUpdatedOn,
+});
 const national = calculateNationalMetrics(sites, municipalities);
 const prefectures = calculatePrefectureMetrics(sites, municipalities);
 const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
@@ -22,7 +35,7 @@ const recentSites = sites
   .map(({ site }) => site);
 ---
 
-<Layout>
+<Layout jsonLd={[dataset]}>
   <section class="hero">
     <h1>全国の「みらい議会」マップ・まとめ</h1>
     <p>
@@ -32,6 +45,7 @@ const recentSites = sites
 
   <h2 class="visually-hidden">全国の状況</h2>
   <MetricCards metrics={national} />
+  <p>掲載データ更新日：<time datetime={registryUpdatedOn}>{formatRegistryDate(registryUpdatedOn)}</time></p>
 
   <div class="map-wrap">
     <CoverageMap prefectures={prefectures} />

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f6f4ef"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#ffffff" stroke="#d7dce4" stroke-width="2"/>
+  <rect x="104" y="112" width="136" height="60" rx="30" fill="#253b64"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">
+    <text x="172" y="153" text-anchor="middle" fill="#ffffff" font-size="32" font-weight="600">非公式</text>
+    <text x="104" y="310" fill="#253b64" font-size="76" font-weight="700">みらい議会マップ</text>
+    <text x="108" y="395" fill="#46566e" font-size="32">全国の地方議会「みらい議会」サイトまとめ</text>
+  </g>
+  <path d="M108 466 H1092" stroke="#c9a45c" stroke-width="8"/>
+</svg>

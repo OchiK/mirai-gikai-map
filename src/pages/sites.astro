@@ -1,30 +1,30 @@
 ---
 import SiteCard from '../components/SiteCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { loadMunicipalities, loadSites } from '../lib/data';
+import { buildItemList, siteOrigin, sortSitesForDirectory } from '../lib/ai-export';
+import { loadMunicipalities, loadRegistryUpdatedOn, loadSites } from '../lib/data';
 import { LEVEL_LABELS, STATUS_LABELS } from '../lib/site';
 
 const sites = loadSites('data/sites.yaml');
 const municipalities = loadMunicipalities('data/municipalities.csv');
 const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
+const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
+const itemList = buildItemList({
+  sites,
+  municipalities,
+  origin: siteOrigin(Astro.site),
+  registryUpdatedOn,
+});
 
 // Prefectural assembly first within each prefecture, then by code.
-const entries = [...sites]
-  .sort(
-    (a, b) =>
-      a.assemblyCode5.slice(0, 2).localeCompare(b.assemblyCode5.slice(0, 2)) ||
-      (a.assemblyLevel === b.assemblyLevel ? 0 : a.assemblyLevel === 'prefectural' ? -1 : 1) ||
-      a.assemblyCode5.localeCompare(b.assemblyCode5) ||
-      a.id.localeCompare(b.id),
-  )
-  .map((site) => {
-    const assembly = assemblies.get(site.assemblyCode5);
-    const searchText = [site.name, assembly?.name, assembly?.prefName, site.operator]
-      .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return { site, assembly, searchText };
-  });
+const entries = sortSitesForDirectory(sites).map((site) => {
+  const assembly = assemblies.get(site.assemblyCode5);
+  const searchText = [site.name, assembly?.name, assembly?.prefName, site.operator]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+  return { site, assembly, searchText };
+});
 
 const levelFilters = [
   { value: 'all', label: 'すべて' },
@@ -40,6 +40,7 @@ const statusFilters = [
 ---
 
 <Layout
+  jsonLd={[itemList]}
   title="掲載一覧・まとめ"
   description="全国の地方議会で立ち上がった「みらい議会」サイトの掲載一覧・まとめです。議会名・自治体名での検索や、稼働状況による絞り込みができます。"
 >

@@ -18,6 +18,23 @@
 - **ランキング**: 都道府県ごとの議会カバー率・人口カバー率ランキング
 - **掲載申請**: GitHub Issue テンプレートから新しいサイトの掲載を申請可能
 
+## Machine-readable data
+
+The build generates these public files from the registry and municipality data:
+
+- [llms.txt](https://mirai-gikai-map.vercel.app/llms.txt): Japanese overview and links.
+- [llms-full.txt](https://mirai-gikai-map.vercel.app/llms-full.txt): All prefecture metrics and registered sites.
+- [coverage.json](https://mirai-gikai-map.vercel.app/api/coverage.json): National and ranked prefecture metrics.
+- [sites.json](https://mirai-gikai-map.vercel.app/api/sites.json): All entries, including stopped and directory-only sites, with explicit coverage flags. Internal curator notes are excluded.
+
+`registry_updated_on` reflects registry additions and recorded health-check results in Asia/Tokyo. It does not track every edit to existing entries or municipality/population data; population has its own `population_reference_date`. Vercel is configured for public CORS on these files. These local changes take effect after deployment.
+
+To rasterize `public/og.svg` to `public/og.png`, run this exact command from the repository root with the installed transitive `sharp@0.34.5`. It uses the SVG's font stack: Hiragino Sans, then Noto Sans CJK JP, then sans-serif. Use the same installed fonts to reproduce the image; different fonts may change the output.
+
+```bash
+rtk proxy node -e 'require("./node_modules/.pnpm/sharp@0.34.5/node_modules/sharp")("public/og.svg").png({palette:true}).toFile("public/og.png").catch(e=>{console.error(e);process.exitCode=1})'
+```
+
 ## アーキテクチャ
 
 | 項目 | 内容 |
@@ -65,7 +82,7 @@ pnpm dev
 | `pnpm build` | 型チェック（`astro check`）と静的ビルド |
 | `pnpm preview` | ビルド結果をローカルで確認 |
 | `pnpm validate` | `data/sites.yaml` のスキーマと自治体コードの整合性を検証 |
-| `pnpm test` | ユニットテストを実行（Vitest、165件） |
+| `pnpm test` | ユニットテストを実行（Vitest） |
 | `pnpm lint` | Biome による lint / フォーマットチェック |
 | `pnpm typecheck` | `astro check` と `tsc --noEmit` |
 | `pnpm build:data` | 総務省の住民基本台帳人口・全国地方公共団体コードから `data/municipalities.csv` を再生成 |

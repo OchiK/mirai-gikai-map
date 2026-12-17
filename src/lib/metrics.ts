@@ -48,6 +48,22 @@ export function isCoveredStatus(status: SiteStatus): boolean {
   return status === 'active' || status === 'stale';
 }
 
+/** Whether this entry currently contributes to coverage (assemblies are still deduplicated). */
+export function countsTowardCoverageNow(site: SiteEntry): boolean {
+  return site.countsForCoverage && isCoveredStatus(site.status);
+}
+
+export function calculateSiteCounts(sites: SiteEntry[]) {
+  const statuses: Record<SiteStatus, number> = { active: 0, stale: 0, dead: 0, building: 0 };
+  for (const site of sites) statuses[site.status] += 1;
+  return { total: sites.length, statuses };
+}
+
+/** Structural list positions, kept here so exports contain no counting logic. */
+export function positionSites(sites: SiteEntry[]) {
+  return sites.map((site, index) => ({ site, position: index + 1 }));
+}
+
 export interface NationalMetrics {
   coveredMunicipalitiesCount: number;
   totalMunicipalitiesCount: number;

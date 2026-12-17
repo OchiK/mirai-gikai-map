@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { loadMunicipalities, loadSites } from '../src/lib/data';
+import { loadMunicipalities, loadRegistryUpdatedOn, loadSites } from '../src/lib/data';
 import { calculateNationalMetrics } from '../src/lib/metrics';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mirai-status-'));
@@ -49,6 +49,38 @@ const statusRow = (status: string) => ({
 });
 
 describe('loadSites with status.json', () => {
+  it.each([
+    ['2026-12-17T00:10:00.000Z', '2026-12-17'],
+    ['2026-12-13T21:00:00Z', '2026-12-14'],
+  ])('derives registry date in Tokyo from %s', (timestamp, date) => {
+    const statusPath = path.join(dir, 'date-status.json');
+    fs.writeFileSync(
+      statusPath,
+      JSON.stringify({ a: { ...statusRow('active'), last_checked: timestamp } }),
+    );
+    expect(loadRegistryUpdatedOn(yamlPath, statusPath)).toBe(date);
+  });
+
+  it('uses the latest addition with missing or empty status data', () => {
+    const emptyStatus = path.join(dir, 'empty-status.json');
+    fs.writeFileSync(emptyStatus, '{}');
+    expect(loadRegistryUpdatedOn(yamlPath, path.join(dir, 'missing.json'))).toBe('2026-09-30');
+    expect(loadRegistryUpdatedOn(yamlPath, emptyStatus)).toBe('2026-09-30');
+  });
+
+  it('throws with no date and rejects malformed status timestamps', () => {
+    const emptyYaml = path.join(dir, 'empty.yaml');
+    const statusPath = path.join(dir, 'invalid-date.json');
+    fs.writeFileSync(emptyYaml, '[]');
+    expect(() => loadRegistryUpdatedOn(emptyYaml, path.join(dir, 'missing.json'))).toThrow(
+      'no registry or status dates',
+    );
+    fs.writeFileSync(
+      statusPath,
+      JSON.stringify({ a: { ...statusRow('active'), last_checked: 'invalid' } }),
+    );
+    expect(() => loadRegistryUpdatedOn(yamlPath, statusPath)).toThrow('malformed fields');
+  });
   it('overrides status from status.json but keeps building from sites.yaml', () => {
     const statusPath = path.join(dir, 'status.json');
     fs.writeFileSync(
