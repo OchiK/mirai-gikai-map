@@ -26,31 +26,17 @@ const {
 const pageTitle = title
   ? `${title} | ${SITE_TITLE}（非公式）`
   : `${SITE_TITLE} | 全国の地方議会サイト一覧・まとめ（非公式）`;
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pathname = Astro.url.pathname;
+const currentPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
 const siteUrl = siteOrigin(Astro.site);
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const canonicalUrl = new URL(pathname, siteUrl).href;
 
 const navItems = [
   { href: '/', label: 'ホーム' },
-  { href: '/sites', label: '掲載一覧' },
-  { href: '/about', label: 'このサイトについて' },
-  { href: '/submit', label: '登録申請' },
+  { href: '/sites/', label: '掲載一覧' },
+  { href: '/about/', label: 'このサイトについて' },
+  { href: '/submit/', label: '登録申請' },
 ];
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_TITLE,
-  alternateName: [
-    'みらい議会まとめ',
-    'みらい議会 一覧',
-    'みらい議会ポータル',
-    '全国みらい議会まとめ',
-    '地方版みらい議会まとめ',
-  ],
-  url: siteUrl,
-  description: description,
-};
 ---
 
 <!doctype html>
@@ -89,7 +75,6 @@ const structuredData = {
     <meta name="google-site-verification" content="ZWBAdiv-s3vO9lgW4elAD490nEeuwrwbYZvV9MrDOwY" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
     {jsonLd.map((block) => <script type="application/ld+json" set:html={serializeJsonLd(block)} />)}
   </head>
   <body>
@@ -128,7 +113,7 @@ const structuredData = {
             <a href={UPSTREAM_DIET_URL} rel="noopener" target="_blank">みらい議会（国会版）</a>
           </li>
           <li><a href={REPO_URL} rel="noopener" target="_blank">GitHub リポジトリ</a></li>
-          <li><a href="/about">データ出典・算出方法</a></li>
+          <li><a href="/about/">データ出典・算出方法</a></li>
         </ul>
         <p class="attribution">
           地図データ出典：<a href={GLOBAL_MAP_JAPAN_URL} rel="noopener" target="_blank"

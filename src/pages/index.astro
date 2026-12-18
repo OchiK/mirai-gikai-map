@@ -4,26 +4,32 @@ import MetricCards from '../components/MetricCards.astro';
 import RankingTable from '../components/RankingTable.astro';
 import SiteCard from '../components/SiteCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { buildDataset, siteOrigin } from '../lib/ai-export';
+import { buildDataset, buildWebSite, siteOrigin } from '../lib/ai-export';
 import {
   formatRegistryDate,
   loadMunicipalities,
   loadRegistryUpdatedOn,
   loadSites,
 } from '../lib/data';
-import { calculateNationalMetrics, calculatePrefectureMetrics } from '../lib/metrics';
-import { ZENKOKU_GIKAI_URL } from '../lib/site';
+import {
+  calculateNationalMetrics,
+  calculatePrefectureMetrics,
+  formatPercent,
+} from '../lib/metrics';
+import { SITE_TITLE, ZENKOKU_GIKAI_URL } from '../lib/site';
 
 const sites = loadSites('data/sites.yaml');
 const municipalities = loadMunicipalities('data/municipalities.csv');
 const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
+const origin = siteOrigin(Astro.site);
 const dataset = buildDataset({
   sites,
   municipalities,
-  origin: siteOrigin(Astro.site),
+  origin,
   registryUpdatedOn,
 });
 const national = calculateNationalMetrics(sites, municipalities);
+const description = `${SITE_TITLE}は、全国の地方議会の「みらい議会」サイトをまとめた非公式ポータルです。人口カバー率 ${formatPercent(national.populationCoverageRate)}、${national.coveredMunicipalitiesCount} / ${national.totalMunicipalitiesCount} 自治体で開設。都道府県別ランキングと地図で確認できます。`;
 const prefectures = calculatePrefectureMetrics(sites, municipalities);
 const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
 
@@ -35,12 +41,10 @@ const recentSites = sites
   .map(({ site }) => site);
 ---
 
-<Layout jsonLd={[dataset]}>
+<Layout description={description} jsonLd={[buildWebSite(origin), dataset]}>
   <section class="hero">
-    <h1>全国の「みらい議会」マップ・まとめ</h1>
-    <p>
-      全国各地の地方議会ごとに立ち上がった「みらい議会」サイトを一覧でまとめ、開設状況と人口カバー率を可視化しています。
-    </p>
+    <h1>{SITE_TITLE}</h1>
+    <p>{SITE_TITLE}は、全国の地方議会ごとに立ち上がった「みらい議会」サイトをまとめた、有志による非公式の一覧です。開設状況と人口カバー率を地図とランキングで可視化しています。</p>
   </section>
 
   <h2 class="visually-hidden">全国の状況</h2>
@@ -68,7 +72,7 @@ const recentSites = sites
     }
   </ul>
   <p class="all-sites-link">
-    <a href="/sites">すべてのみらい議会掲載サイト・まとめ一覧を見る →</a>
+    <a href="/sites/">すべてのみらい議会掲載サイト・まとめ一覧を見る →</a>
   </p>
 
   <section class="related-section">

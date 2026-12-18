@@ -189,6 +189,25 @@ export function buildLlmsFull(input: ExportInput): string {
   ].join('\n');
 }
 
+export function buildWebSite(origin: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_TITLE,
+    alternateName: [
+      'Mirai Gikai Map',
+      'みらい議会まとめ',
+      'みらい議会 一覧',
+      '全国みらい議会まとめ',
+      '地方版みらい議会まとめ',
+    ],
+    url: absolute(origin, '/'),
+    inLanguage: 'ja',
+    description:
+      'みらい議会マップは、全国の地方議会ごとに立ち上がった「みらい議会」サイトの開設状況とリンクをまとめた、有志による非公式ポータルです。',
+  };
+}
+
 export function buildDataset(input: ExportInput) {
   return {
     '@context': 'https://schema.org',

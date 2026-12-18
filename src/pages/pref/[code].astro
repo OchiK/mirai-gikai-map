@@ -26,7 +26,7 @@ if (!detail) throw new Error(`Unknown prefecture code: ${code}`);
 
 const { metrics: m, prefecturalSites, covered, uncovered } = detail;
 const assemblies = new Map(municipalities.map((x) => [x.code5, x]));
-const ctaHref = `/submit?pref=${code}`;
+const ctaHref = `/submit/?pref=${code}`;
 
 // Prefectural assembly first, then municipalities in code order.
 const siteEntries = [...detail.sites].sort(

@@ -10,6 +10,7 @@ import {
   buildBreadcrumb,
   buildDataset,
   buildItemList,
+  buildWebSite,
   sortSitesForDirectory,
 } from '../src/lib/ai-export';
 import {
@@ -18,7 +19,12 @@ import {
   loadRegistryUpdatedOn,
   loadSites,
 } from '../src/lib/data';
-import { calculatePrefectureMetrics, formatPercent, formatPopulation } from '../src/lib/metrics';
+import {
+  calculateNationalMetrics,
+  calculatePrefectureMetrics,
+  formatPercent,
+  formatPopulation,
+} from '../src/lib/metrics';
 import AboutPage from '../src/pages/about.astro';
 import IndexPage from '../src/pages/index.astro';
 import PrefPage, { getStaticPaths } from '../src/pages/pref/[code].astro';
@@ -77,7 +83,7 @@ describe('public/geo/municipalities', () => {
   });
 });
 
-describe('page-specific structured data and freshness', () => {
+describe('page routes, structured data, and freshness', () => {
   const origin = 'https://example.test';
   const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
   const input = { sites, municipalities, origin, registryUpdatedOn };
@@ -106,11 +112,11 @@ describe('page-specific structured data and freshness', () => {
     expect(disclaimer?.trim()).toBe(DISCLAIMER);
     const blocks = parseBlocks(html);
     expect(blocks).toHaveLength(2);
-    expect(blocks[0]['@type']).toBe('WebSite');
+    expect(blocks[0]).toEqual(buildWebSite(productionInput.origin));
     expect(blocks[0].alternateName).toEqual([
+      'Mirai Gikai Map',
       'みらい議会まとめ',
       'みらい議会 一覧',
-      'みらい議会ポータル',
       '全国みらい議会まとめ',
       '地方版みらい議会まとめ',
     ]);
@@ -134,15 +140,23 @@ describe('page-specific structured data and freshness', () => {
   it('renders every directory entry in the exact ItemList order', async () => {
     const html = await render(SitesPage, '/sites');
     const blocks = parseBlocks(html);
-    expect(blocks).toHaveLength(2);
-    expect(blocks[0]['@type']).toBe('WebSite');
-    expect(blocks[1]).toEqual(buildItemList(productionInput));
-    const names = sortSitesForDirectory(sites).map((s) => s.name);
-    expect(blocks[1].itemListElement.map((entry: { name: string }) => entry.name)).toEqual(names);
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]).toEqual(buildItemList(productionInput));
+    const sortedSites = sortSitesForDirectory(sites);
+    const names = sortedSites.map((s) => s.name);
+    expect(blocks[0].itemListElement.map((entry: { name: string }) => entry.name)).toEqual(names);
     const cardNames = [...html.matchAll(/<h3\b[^>]*class="site-name"[^>]*>(.*?)<\/h3>/g)].map(
       (match) => match[1],
     );
     expect(cardNames).toEqual(names);
+    const cardLinks = [...html.matchAll(/<a class="pref-link" href="([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(cardLinks.length).toBeGreaterThan(0);
+    expect(cardLinks).toEqual(sortedSites.map((s) => `/pref/${s.assemblyCode5.slice(0, 2)}/`));
+    expect(html).toMatch(
+      /<p class="submit-hint"[^>]*>[^<]*<a href="\/submit\/"[^>]*>登録申請<\/a>/,
+    );
   });
 
   it.each(prefectures.map((p) => [p.prefCode, p] as const))(
@@ -150,22 +164,20 @@ describe('page-specific structured data and freshness', () => {
     async (code, p) => {
       const html = await render(PrefPage, `/pref/${code}/`, { code });
       const blocks = parseBlocks(html);
-      expect(blocks).toHaveLength(2);
-      expect(blocks[0]['@type']).toBe('WebSite');
-      expect(blocks[1]).toEqual(buildBreadcrumb(productionInput.origin, code, p.prefName));
+      expect(blocks).toHaveLength(1);
+      expect(blocks[0]).toEqual(buildBreadcrumb(productionInput.origin, code, p.prefName));
       const canonical = `${productionInput.origin}/pref/${code}/`;
       expect(html).toContain(`rel="canonical" href="${canonical}"`);
-      expect(blocks[1].itemListElement[1].item).toBe(canonical);
+      expect(blocks[0].itemListElement[1].item).toBe(canonical);
     },
   );
 
-  it('keeps about/submit at one parsed WebSite block and explains all status qualifications', async () => {
+  it('omits JSON-LD from about/submit and explains all status qualifications', async () => {
     const about = await render(AboutPage, '/about');
     const submit = await render(SubmitPage, '/submit');
     for (const html of [about, submit]) {
       const blocks = parseBlocks(html);
-      expect(blocks).toHaveLength(1);
-      expect(blocks[0]['@type']).toBe('WebSite');
+      expect(blocks).toHaveLength(0);
     }
     const bullet = about.match(/<li[^>]*data-healthcheck-rule[^>]*>([\s\S]*?)<\/li>/)?.[1] ?? '';
     for (const text of [
@@ -193,6 +205,39 @@ describe('page-specific structured data and freshness', () => {
     );
     for (const path of ['/llms.txt', '/llms-full.txt', '/api/coverage.json', '/api/sites.json'])
       expect(about).toContain(`href="${path}"`);
+  });
+
+  it.each([
+    ['/', IndexPage, 'ホーム'],
+    ['/sites/', SitesPage, '掲載一覧'],
+    ['/sites', SitesPage, '掲載一覧'],
+    ['/about/', AboutPage, 'このサイトについて'],
+    ['/about', AboutPage, 'このサイトについて'],
+    ['/submit/', SubmitPage, '登録申請'],
+    ['/submit', SubmitPage, '登録申請'],
+    ['/pref/13/', PrefPage, undefined],
+  ] as const)('sets the main-menu current page for %s', async (path, page, currentLabel) => {
+    const html = await render(page, path, page === PrefPage ? { code: '13' } : undefined);
+    const menu = html.match(/<nav\b[^>]*aria-label="メインメニュー"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    expect(menu).toBeDefined();
+    const links = [...(menu ?? '').matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+    expect(links.map(([, attrs]) => attrs.match(/\bhref="([^"]*)"/)?.[1])).toEqual([
+      '/',
+      '/sites/',
+      '/about/',
+      '/submit/',
+    ]);
+    expect(
+      links
+        .filter(([, attrs]) => attrs.includes('aria-current="page"'))
+        .map(([, , label]) => label.trim()),
+    ).toEqual(currentLabel ? [currentLabel] : []);
+    if (page === PrefPage) {
+      const breadcrumb = html.match(
+        /<nav\b[^>]*aria-label="パンくずリスト"[^>]*>([\s\S]*?)<\/nav>/,
+      )?.[1];
+      expect(breadcrumb).toMatch(/<li aria-current="page"[^>]*>東京都<\/li>/);
+    }
   });
 });
 
@@ -226,7 +271,17 @@ describe('/pref/[code] routes', () => {
       expect(html).toMatch(new RegExp(`全国 <strong[^>]*>${p.rank}</strong> 位 / 47`));
       expect(html).toContain(p.hasPrefecturalAssembly ? '開設済' : '未開設');
       expect(html).toContain('data-muni-map-root');
-      expect(html).toContain(`/submit?pref=${code}`);
+      const expectedCta = `/submit/?pref=${code}`;
+      const ctaLinks = [...html.matchAll(/<a\b[^>]*\shref="(\/submit\/\?[^"]*)"/g)].map(
+        (match) => match[1],
+      );
+      expect(ctaLinks).toEqual(
+        p.hasPrefecturalAssembly ? [expectedCta] : [expectedCta, expectedCta],
+      );
+      const mapConfig = html.match(
+        /<script\b[^>]*data-muni-map-config[^>]*>([\s\S]*?)<\/script>/,
+      )?.[1];
+      expect(JSON.parse(mapConfig ?? '{}')).toHaveProperty('ctaHref', expectedCta);
       expect(html).toContain('非公式のポータルサイト');
     },
   );
@@ -239,7 +294,7 @@ describe('SEO and search metadata', () => {
     container = await AstroContainer.create();
   });
 
-  it('renders home page with "まとめ" in title, meta description, and keywords', async () => {
+  it('renders the home brand, summary metadata, and canonical destination links', async () => {
     const html = await container.renderToString(indexPage);
     expect(html).toContain(
       '<title>みらい議会マップ | 全国の地方議会サイト一覧・まとめ（非公式）</title>',
@@ -248,9 +303,34 @@ describe('SEO and search metadata', () => {
     expect(html).not.toContain(
       'name="keywords" content="みらい議会, みらい議会 まとめ, みらい議会 一覧, 地方議会, 議会AI, チームみらい',
     );
-    expect(html).toMatch(/<h1[^>]*>全国の「みらい議会」マップ・まとめ<\/h1>/);
-    expect(html).toContain('alternateName');
-    expect(html).toContain('みらい議会まとめ');
+    const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
+    expect(headings.map((match) => match[1])).toEqual(['みらい議会マップ']);
+    const lead = html.match(
+      /<section class="hero"[^>]*>\s*<h1[^>]*>[^<]*<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/,
+    )?.[1];
+    expect(lead).toMatch(/^みらい議会マップは/);
+    for (const term of ['全国', 'まとめ', '非公式']) expect(lead).toContain(term);
+
+    const national = calculateNationalMetrics(sites, municipalities);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+    expect(description).toMatch(/^みらい議会マップは/);
+    for (const term of [
+      'まとめ',
+      '非公式',
+      formatPercent(national.populationCoverageRate),
+      `${national.coveredMunicipalitiesCount} / ${national.totalMunicipalitiesCount} 自治体`,
+    ])
+      expect(description).toContain(term);
+    expect(description.length).toBeGreaterThanOrEqual(70);
+    expect(description.length).toBeLessThanOrEqual(120);
+    expect(html.match(/<meta property="og:description" content="([^"]*)"/)?.[1]).toBe(description);
+    expect(html.match(/<meta name="twitter:description" content="([^"]*)"/)?.[1]).toBe(description);
+
+    expect(html).toMatch(/<p class="all-sites-link"[^>]*>\s*<a href="\/sites\/"/);
+    expect(html).toMatch(
+      /<th scope="row" class="pref-name"[^>]*>\s*<a href="\/pref\/01\/"[^>]*>北海道/,
+    );
+    expect(html).toMatch(/<a href="\/about\/"[^>]*>データ出典・算出方法<\/a>/);
   });
 
   it('renders home page with related project link to みらい議会＠全国地方議会', async () => {

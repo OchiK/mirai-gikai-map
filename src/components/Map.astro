@@ -254,7 +254,7 @@ const config = { data: mapData, ramp: RAMP, stops: STOPS, legend };
       // Click or tap opens the prefecture page.
       map.on('click', 'pref-fill', (e) => {
         const code = e.features?.[0]?.properties?.pref_code;
-        if (code && byCode.has(String(code))) window.location.href = `/pref/${code}`;
+        if (code && byCode.has(String(code))) window.location.href = `/pref/${code}/`;
       });
       map.on('mouseleave', 'pref-fill', () => {
         map.getCanvas().style.cursor = '';

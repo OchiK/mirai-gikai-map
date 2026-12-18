@@ -4,6 +4,11 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-18] - Align site branding and canonical navigation
+- **Action**: Aligned the home heading with the site name, described the site as a volunteer-run unofficial directory in the lead, and clarified what the municipality count measures in the coverage metadata. Scoped `WebSite` JSON-LD to the homepage and retained page-specific structured data. Aligned internal links and map navigation with trailing-slash canonicals and added a permanent sitemap redirect in Vercel.
+- **Files**: `src/components/Map.astro`, `src/components/RankingTable.astro`, `src/components/SiteCard.astro`, `src/layouts/Layout.astro`, `src/lib/ai-export.ts`, `src/pages/index.astro`, `src/pages/pref/[code].astro`, `src/pages/sites.astro`, `tests/ai-export.test.ts`, `tests/pages.test.ts`, `tests/vercel-config.test.ts`, `vercel.json`, `knowledge/log.md`, and `implementation_plan-20261218-seo-brand.md`.
+- **Delivery**: Local working-tree changes only. All five gates passed, all 51 canonical URLs matched the sitemap, and the footer disclaimers and public exports were preserved. The live Vercel redirect remains unverified.
+
 ### [2026-12-17] - Add static machine-readable exports and page metadata
 - **Action**: Added build-time llms summaries and JSON APIs, page-specific Dataset/ItemList/BreadcrumbList JSON-LD, a registry-derived date, accurate weekly health-check copy, data reuse links, and one static Japanese OGP card. Public exports omit internal notes and distinguish coverage eligibility from current contribution. Added Vercel CORS/MIME rules and consistency, endpoint wiring, structured-data, and artifact checks.
 - **Files**: `src/lib/{metrics,data,ai-export}.ts`, four static endpoint modules, `src/layouts/Layout.astro`, home/directory/prefecture/about pages, `public/og.{svg,png}`, `vercel.json`, the four affected test files, and `README.md`.

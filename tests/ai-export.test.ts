@@ -8,6 +8,7 @@ import {
   buildLlms,
   buildLlmsFull,
   buildSites,
+  buildWebSite,
   serializeJsonLd,
   sortSitesForDirectory,
 } from '../src/lib/ai-export';
@@ -20,7 +21,7 @@ import {
   formatPercent,
   formatPopulation,
 } from '../src/lib/metrics';
-import { STATUS_LABELS } from '../src/lib/site';
+import { SITE_TITLE, STATUS_LABELS } from '../src/lib/site';
 import { GET as coverageGET } from '../src/pages/api/coverage.json';
 import { GET as sitesGET } from '../src/pages/api/sites.json';
 import { GET as fullGET } from '../src/pages/llms-full.txt';
@@ -155,6 +156,27 @@ describe('public export consistency', () => {
         return `- [${s.name}](${s.url}): 議会：${m?.name}（${s.assemblyLevel === 'prefectural' ? '都道府県議会' : '市区町村議会'}）、都道府県：${m?.prefName}、状態：${STATUS_LABELS[s.status]}、集計対象：${s.countsForCoverage ? 'はい' : 'いいえ'}、現在カバー率に算入：${countsTowardCoverageNow(s) ? 'はい' : 'いいえ'}`;
       }),
     );
+  });
+
+  it('builds the exact site-level WebSite object with the same root URL as Dataset', () => {
+    const website = buildWebSite(input.origin);
+    expect(website).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE_TITLE,
+      alternateName: [
+        'Mirai Gikai Map',
+        'みらい議会まとめ',
+        'みらい議会 一覧',
+        '全国みらい議会まとめ',
+        '地方版みらい議会まとめ',
+      ],
+      url: `${input.origin}/`,
+      inLanguage: 'ja',
+      description:
+        'みらい議会マップは、全国の地方議会ごとに立ち上がった「みらい議会」サイトの開設状況とリンクをまとめた、有志による非公式ポータルです。',
+    });
+    expect(website.url).toBe(buildDataset(input).url);
   });
 
   it('builds a free unofficial Dataset without deciding a license', () => {

@@ -24,7 +24,7 @@ const displayUrl = site.url.replace(/^https:\/\//, '').replace(/\/$/, '');
     {
       prefName ? (
         <>
-          <a class="pref-link" href={`/pref/${prefCode}`}>
+          <a class="pref-link" href={`/pref/${prefCode}/`}>
             {prefName}
           </a>
           {municipalityName && ` ${municipalityName}`}
