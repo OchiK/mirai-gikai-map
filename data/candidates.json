@@ -495,6 +495,166 @@
       "detected_at": "2026-12-13T05:51:19.530Z",
       "stars": 0,
       "pushed_at": "2026-12-10T08:55:54Z"
+    },
+    {
+      "repo": "ka60tiger24-oss/mirai-gikai",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T16:16:09Z"
+    },
+    {
+      "repo": "tamuchi76/mirai-gikai",
+      "name": "大泉町",
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T14:12:22Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai",
+      "name": "石巻市",
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T12:45:04Z"
+    },
+    {
+      "repo": "HiroWickerpark/mirai-gikai",
+      "name": "奈良市",
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-18T14:49:38Z"
+    },
+    {
+      "repo": "takara45/mirai-gikai",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-14T05:54:40Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-onagawa",
+      "name": "女川町",
+      "url": "https://mirai-gikai-onagawa.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:53:09Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-higashimatsushima",
+      "name": "東松島市",
+      "url": "https://mirai-gikai-higashimatsushima.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:25:08Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tome",
+      "name": "登米市",
+      "url": "https://mirai-gikai-tome.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:14:47Z"
+    },
+    {
+      "repo": "iine-matsudo/mirai-gikai-matsudo",
+      "name": "松戸市",
+      "url": "https://mirai-gikai-matsudo.iine-matsudo.workers.dev",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T13:10:40Z"
+    },
+    {
+      "repo": "HiroWickerpark/mirai-gikai-ikoma",
+      "name": "生駒市",
+      "url": "https://mirai-gikai-ikoma.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T11:07:45Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-ishinomaki",
+      "name": "石巻市",
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T05:41:46Z"
+    },
+    {
+      "repo": "mirai-gikai-saitama/soka",
+      "name": null,
+      "url": "https://mirai-gikai-saitama.github.io/soka/",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T02:32:58Z"
+    },
+    {
+      "repo": "yasumorishima/yasumorishima",
+      "name": null,
+      "url": "https://www.linkedin.com/in/yasunori-morishima-b70229241/",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-19T00:36:08Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-sakata",
+      "name": "酒田市",
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-18T08:30:29Z"
+    },
+    {
+      "repo": "mirai-gikai-hitachi-city/mirai-gikai-hitachi",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-17T16:59:42Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-yonezawa",
+      "name": "米沢市",
+      "url": "https://mirai-gikai-yonezawa.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-17T14:45:25Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-iwaki",
+      "name": "いわき市",
+      "url": "https://mirai-gikai-iwaki.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-17T14:34:40Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-tsuruoka",
+      "name": "鶴岡市",
+      "url": "https://mirai-gikai-tsuruoka.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-17T12:41:58Z"
+    },
+    {
+      "repo": "NaomichiSatake/mirai-gikai-fukushima",
+      "name": "福島市",
+      "url": "https://mirai-gikai-fukushima.vercel.app",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-17T04:12:27Z"
+    },
+    {
+      "repo": "mirai-gikai-saitama/koshigaya",
+      "name": "越谷市",
+      "url": "https://mirai-gikai-saitama.github.io/koshigaya/",
+      "detected_at": "2026-12-19T19:01:12.767Z",
+      "stars": 0,
+      "pushed_at": "2026-12-15T14:09:04Z"
     }
   ],
   "rejected": [
