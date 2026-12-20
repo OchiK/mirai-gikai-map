@@ -4,6 +4,15 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-21] - Add 13 Active Sites (Issues #3 & #4 + Discovery) & Triage Candidates
+- **Action**: Fast-forwarded `origin/main` discovery commit `4f71fa6`. Verified and registered 13 new active municipal sites (`added_on: 2026-12-21`): 12 cities (登米市 `tome-shi`, 東松島市 `higashimatsushima-shi`, 米沢市 `yonezawa-shi`, 鶴岡市 `tsuruoka-shi`, 福島市 `fukushima-shi`, いわき市 `iwaki-shi`, 笠間市 `kasama-shi` via issue #3, 草加市 `soka-shi`, 越谷市 `koshigaya-shi`, 松戸市 `matsudo-shi`, 生駒市 `ikoma-shi`, 北九州市 `kitakyushu-shi` via issue #4) and 1 town (女川町 `onagawa-cho`). Recorded initial active statuses in `data/status.json` matching `data/sites.yaml` order 1:1. Pruned 12 registered repos and rejected 2 repos (`mirai-gikai-kasama-city/mirai-gikai-kasama-city`, `yasumorishima/yasumorishima`) in `data/candidates.json`. Total registered sites increased from 67 to 80 (75 active coverage-counting sites across 74 unique covered assemblies: 4/47 prefectural + 70/1,741 municipal [4.0%] in 25/47 prefectures, 14.7% population coverage [18,247,403 / 123,767,642]; plus 4 `dead` sites and 1 directory-only site).
+- **Files Modified**:
+  - `data/sites.yaml`: Added 13 active sites (80 sites total).
+  - `data/status.json`: Added 13 initial active records (80 records total).
+  - `data/candidates.json`: Pruned 12 registered repos and appended 2 rejected repos (68 candidates, 15 rejected).
+  - `README.md`, `_handoff.md`, `knowledge/handoff.md`: Updated registered site count to 80, test count to 240, and coverage metrics.
+- **Delivery**: Local working-tree changes only; no commit, push, or issue closure.
+
 ### [2026-12-18] - Align site branding and canonical navigation
 - **Action**: Aligned the home heading with the site name, described the site as a volunteer-run unofficial directory in the lead, and clarified what the municipality count measures in the coverage metadata. Scoped `WebSite` JSON-LD to the homepage and retained page-specific structured data. Aligned internal links and map navigation with trailing-slash canonicals and added a permanent sitemap redirect in Vercel.
 - **Files**: `src/components/Map.astro`, `src/components/RankingTable.astro`, `src/components/SiteCard.astro`, `src/layouts/Layout.astro`, `src/lib/ai-export.ts`, `src/pages/index.astro`, `src/pages/pref/[code].astro`, `src/pages/sites.astro`, `tests/ai-export.test.ts`, `tests/pages.test.ts`, `tests/vercel-config.test.ts`, `vercel.json`, `knowledge/log.md`, and `implementation_plan-20261218-seo-brand.md`.

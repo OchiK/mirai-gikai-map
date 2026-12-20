@@ -134,6 +134,28 @@
   status: active
   notes: "Operator display name and launch date are not yet verified."
 
+- id: tome-shi
+  assembly_code5: "04212"
+  assembly_level: municipal
+  name: みらい議会＠登米市
+  url: https://mirai-gikai-tome.vercel.app/
+  repo: https://github.com/Mihoko311/mirai-gikai-tome
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: higashimatsushima-shi
+  assembly_code5: "04214"
+  assembly_level: municipal
+  name: みらい議会＠東松島市
+  url: https://mirai-gikai-higashimatsushima.vercel.app/
+  repo: https://github.com/Mihoko311/mirai-gikai-higashimatsushima
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
 - id: yamagata-shi
   assembly_code5: "06201"
   assembly_level: municipal
@@ -142,6 +164,39 @@
   repo: https://github.com/NaomichiSatake/mirai-gikai-yamagata
   based_on: fork
   added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: yonezawa-shi
+  assembly_code5: "06202"
+  assembly_level: municipal
+  name: みらい議会＠米沢市
+  url: https://mirai-gikai-yonezawa.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-yonezawa
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: tsuruoka-shi
+  assembly_code5: "06203"
+  assembly_level: municipal
+  name: みらい議会＠鶴岡市
+  url: https://mirai-gikai-tsuruoka.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-tsuruoka
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: fukushima-shi
+  assembly_code5: "07201"
+  assembly_level: municipal
+  name: みらい議会＠福島市
+  url: https://mirai-gikai-fukushima.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-fukushima
+  based_on: fork
+  added_on: 2026-12-21
   status: active
   notes: "Operator display name and launch date are not yet verified."
 
@@ -155,6 +210,30 @@
   added_on: 2026-12-17
   status: active
   notes: "Operator display name and launch date are not yet verified."
+
+- id: iwaki-shi
+  assembly_code5: "07204"
+  assembly_level: municipal
+  name: みらい議会＠いわき市
+  url: https://mirai-gikai-iwaki.vercel.app/
+  repo: https://github.com/NaomichiSatake/mirai-gikai-iwaki
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: kasama-shi
+  assembly_code5: "08216"
+  assembly_level: municipal
+  name: みらい議会＠笠間市
+  url: https://kasama-gikai-note.jp/
+  repo: https://github.com/mirai-gikai-kasama-city/mirai-gikai-kasama
+  based_on: fork
+  launched_on: 2026-12-06
+  added_on: 2026-12-21
+  status: active
+  operator: 菅野裕一（すがのゆういち）
+  notes: "Site title: かさま議会ノート. Submitted via issue #3; forked from Suuuisui/mirai-gikai-tagawa and covers ~20 years of Kasama City assembly records since merger."
 
 - id: maebashi-shi
   assembly_code5: "10201"
@@ -200,6 +279,41 @@
   added_on: 2026-09-30
   status: active
   notes: "Operator display name and launch date are not yet verified."
+
+- id: soka-shi
+  assembly_code5: "11221"
+  assembly_level: municipal
+  name: みらい議会＠草加市
+  url: https://mirai-gikai-saitama.github.io/soka/
+  repo: https://github.com/mirai-gikai-saitama/soka
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  operator: mirai-gikai-saitama
+  notes: "Powered by mirai-gikai-lite/local-mirai-gikai. Launch date not yet verified."
+
+- id: koshigaya-shi
+  assembly_code5: "11222"
+  assembly_level: municipal
+  name: みらい議会＠越谷市
+  url: https://mirai-gikai-saitama.github.io/koshigaya/
+  repo: https://github.com/mirai-gikai-saitama/koshigaya
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  operator: mirai-gikai-saitama
+  notes: "Powered by mirai-gikai-lite/local-mirai-gikai. Live site currently displays a 準備中 note while listing Reiwa 5-8 sessions; registered active per maintainer ruling. Launch date not yet verified."
+
+- id: matsudo-shi
+  assembly_code5: "12207"
+  assembly_level: municipal
+  name: みらい議会＠松戸市
+  url: https://mirai-gikai-matsudo.iine-matsudo.workers.dev/
+  repo: https://github.com/iine-matsudo/mirai-gikai-matsudo
+  based_on: independent
+  added_on: 2026-12-21
+  status: active
+  notes: "Cloudflare Workers + static bills.json build modeled on みらい議会 (AGPL-3.0). Operator display name and launch date are not yet verified."
 
 - id: kimitsu-shi
   assembly_code5: "12225"
@@ -550,6 +664,17 @@
   status: active
   notes: "Single-file static HTML build modeled on みらい議会. Operator display name not yet verified."
 
+- id: ikoma-shi
+  assembly_code5: "29209"
+  assembly_level: municipal
+  name: みらい議会＠生駒市
+  url: https://mirai-gikai-ikoma.vercel.app/
+  repo: https://github.com/HiroWickerpark/mirai-gikai-ikoma
+  based_on: fork
+  added_on: 2026-12-21
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
 - id: higashihiroshima-shi
   assembly_code5: "34212"
   assembly_level: municipal
@@ -573,6 +698,19 @@
   status: active
   operator_x: https://x.com/bakumon0907
   notes: "Operator display name and launch date are not yet verified."
+
+- id: kitakyushu-shi
+  assembly_code5: "40100"
+  assembly_level: municipal
+  name: みらい議会＠北九州市
+  url: https://miraigikai-kitakyushu-three.vercel.app/
+  repo: https://github.com/ruft4-hub/miraigikai-kitakyushu
+  based_on: fork
+  launched_on: 2026-12-10
+  added_on: 2026-12-21
+  status: active
+  operator: ルフト
+  notes: "Submitted via issue #4."
 
 - id: fukuoka-shi
   assembly_code5: "40130"
@@ -666,6 +804,17 @@
   repo: https://github.com/miraiouen20250508-ship-it/mirai-gikai-rikubetsu
   based_on: fork
   added_on: 2026-12-17
+  status: active
+  notes: "Operator display name and launch date are not yet verified."
+
+- id: onagawa-cho
+  assembly_code5: "04581"
+  assembly_level: municipal
+  name: みらい議会＠女川町
+  url: https://mirai-gikai-onagawa.vercel.app/
+  repo: https://github.com/Mihoko311/mirai-gikai-onagawa
+  based_on: fork
+  added_on: 2026-12-21
   status: active
   notes: "Operator display name and launch date are not yet verified."
 
