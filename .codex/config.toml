@@ -1,9 +1,5 @@
-# Project-only routing; leave global settings unchanged.
-model = "gpt-6.1-sol"
-model_reasoning_effort = "medium"
+# Inherit model and reasoning settings from the global Codex configuration.
 
 [agents]
-default_subagent_model = "gpt-6.1-sol"
-default_subagent_reasoning_effort = "medium"
 enabled = true
 max_concurrent_threads_per_session = 3
