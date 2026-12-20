@@ -12,11 +12,12 @@
 
 ## 主な機能
 
-- **全国マップ**: 都道府県ごとの議会カバー率・人口カバー率を塗り分け表示（MapLibre GL JS + TopoJSON）
-- **都道府県別ページ（47ページ）**: 市区町村単位のドリルダウンマップと、その都道府県内のサイト一覧
-- **サイトディレクトリ**: 登録済みの「みらい議会」サイト（現在80件）の一覧・検索
+- **[全国マップ](https://mirai-gikai-map.vercel.app/)**: 都道府県ごとの議会カバー率・人口カバー率を塗り分け表示（MapLibre GL JS + TopoJSON）
+- **都道府県別ページ（47ページ）**: 市区町村単位のドリルダウンマップと、その都道府県内のサイト一覧（例: [宮城県](https://mirai-gikai-map.vercel.app/pref/04/) / [東京都](https://mirai-gikai-map.vercel.app/pref/13/)）
+- **[掲載一覧](https://mirai-gikai-map.vercel.app/sites/)**: 登録済みの「みらい議会」サイト（現在80件）の一覧・検索・絞り込み
 - **ランキング**: 都道府県ごとの議会カバー率・人口カバー率ランキング
-- **掲載申請**: GitHub Issue テンプレートから新しいサイトの掲載を申請可能
+- **[このサイトについて](https://mirai-gikai-map.vercel.app/about/)**: カバー率の定義・母数・データ出典・自動更新ルール
+- **[登録申請](https://mirai-gikai-map.vercel.app/submit/)**: 掲載基準の確認と GitHub Issue テンプレートからの申請
 
 ## Machine-readable data
 
