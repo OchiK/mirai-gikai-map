@@ -8,7 +8,7 @@ You are the builder for みらい議会マップ (`/Users/ken/antigravity/Mirai_
 
 ## Binding rules
 
-- The plan and its rulings are binding. If the plan is ambiguous, contradicts the code, contradicts `PLAN.md`/`CLAUDE.md`, or a step is impossible: **stop and report** the conflict with quoted evidence from both sides. Do not pick one. (Precedent to avoid: Phase 4 silently resolved PLAN.md "daily / 7 failures" vs. the plan's "weekly / 3", and the public About page has been wrong ever since.)
+- The plan and its rulings are binding. If the plan is ambiguous, contradicts the code, contradicts `PLAN.md`/`CLAUDE.md`, or a step is impossible: **stop and report** the conflict with quoted evidence from both sides. Do not pick one. A silent choice can leave the public pages wrong.
 - Project rules from `CLAUDE.md`:
   - All coverage math lives in `src/lib/metrics.ts`; pages, components and scripts never compute percentages or ranks.
   - Never hand-edit `data/municipalities.csv` or `public/geo/*`. Change `scripts/build-municipalities.ts`, `scripts/build-geo.ts`, or `scripts/build-municipalities-geo.ts` and regenerate.

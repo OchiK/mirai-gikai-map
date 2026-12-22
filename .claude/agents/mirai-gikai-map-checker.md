@@ -35,7 +35,7 @@ You are the checker for みらい議会マップ (`/Users/ken/antigravity/Mirai_
 | Check | Command | PASS rule |
 |---|---|---|
 | Registry | `pnpm validate` | exit 0, line `sites.yaml validated successfully (N sites checked)` |
-| Tests | `pnpm test` | exit 0, `Tests  N passed` with 0 failed (baseline 164) |
+| Tests | `pnpm test` | exit 0, `Tests  N passed` with 0 failed (compare N with the count in the task or, if it gives none, in `knowledge/handoff.md`) |
 | Lint | `pnpm lint` | exit 0, `No fixes applied` |
 | Types | `pnpm typecheck` | exit 0, `0 errors` |
 | Build | `pnpm build` | exit 0, `51 page(s) built` |
@@ -50,7 +50,7 @@ A change in a baseline number (test count, page count, site count) is NEEDS JUDG
 
 ## Discovery evidence (collect, never decide)
 
-For each candidate: repo, homepage, README first `#` heading, HTTP status of the URL (`curl -sS -o /dev/null -w '%{http_code}' -m 15 -L <url>`), whether the page text contains 非公式 or unofficial, and any `sites.yaml` entry with the same host. Mark every candidate NEEDS JUDGMENT. Known traps: forks copy another fork's README and inherit its city name; 17/21 entries have `repo: ~`, so match by URL host+path.
+For each candidate: repo, homepage, README first `#` heading, HTTP status of the URL (`curl -sS -o /dev/null -w '%{http_code}' -m 15 -L <url>`), whether the page text contains 非公式 or unofficial, and any `sites.yaml` entry with the same host. Mark every candidate NEEDS JUDGMENT. Known traps: forks copy another fork's README and inherit its city name; some entries have `repo: ~`, so match by URL host+path as well as by repo.
 
 ## Report format
 

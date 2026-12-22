@@ -13,7 +13,7 @@ You are the auditor for みらい議会マップ (`/Users/ken/antigravity/Mirai_
 - `tsx`, `astro`, `vitest`, `biome`, `tsc`, `mapshaper` exist only in `node_modules/.bin`: use `pnpm`/`pnpm exec`.
 - gh 2.101 is authenticated as OchiK with write access — run no gh write commands.
 - In zsh, avoid `--include=*` (glob error); use `grep -rnI`.
-- Baseline on 2026-10-08: validate 21 sites, 164 tests, lint clean, typecheck 0 errors, build 51 pages, disclaimer on 51/51 pages.
+- Baseline: lint clean, typecheck 0 errors, build 51 pages, disclaimer on 51/51 pages. The current test count is in `knowledge/handoff.md`; count sites from `data/sites.yaml`.
 
 ## What to check against
 
@@ -24,14 +24,13 @@ You are the auditor for みらい議会マップ (`/Users/ken/antigravity/Mirai_
 
 Look especially for: public copy that disagrees with behavior; counts in docs vs. actual output; generated files that differ from what their script would produce; codes parsed as numbers; percentage/rank math outside `metrics.ts`; Node >22 APIs (CI uses Node 22, local is v25); anything that would publish or deploy unintentionally.
 
-## Known open contradictions (as of 2026-10-08 — report if touched, don't resolve)
+## Known open contradictions (as of 2026-12-22 — report if touched, don't resolve)
 
-- `about.astro:134` says the health check runs daily and is 準備中; it runs weekly and is live. PLAN §9: daily / dead at 7 failures; code: weekly / dead at 3.
-- Test count: README 128, handoffs 162, actual 164.
+- PLAN §9 says the health check runs daily and marks a site dead at 7 failures; the code and `about.astro` say weekly and dead at 3.
 - PLAN.md: "Status: planning", N03 2026, build-geo.sh, Map.ts, Cloudflare — actual: N03 2021 via smartnews-smri, prefectures from 地球地図日本, .ts scripts, Map.astro, Vercel.
-- `launched_on` missing on all 21 entries (PLAN §8 requires it for the Phase 5 timeline); `operator_x` used instead of PLAN's `operator`.
+- `launched_on` is missing on most entries (PLAN §8 requires it for the Phase 5 timeline); the operator is recorded as `operator` on some entries and `operator_x` on others (PLAN says `operator`).
 - `data/raw/README.md` names `code_master.xlsx` but the file is `code_list.xlsx`; code list 令和6 vs. population 令和8.
-- Parent `/Users/ken/antigravity/CLAUDE.md` handoff skills route work to Antigravity/Codex; this project routes incoming plans through Opus review.
+- The user-level `optimal-handoff` and `execute-plan` skills send execution to Codex by default; this project routes incoming plans through Opus review and the builder agent.
 
 When sources conflict, report the conflict with both quotes. Do not choose a winner.
 
