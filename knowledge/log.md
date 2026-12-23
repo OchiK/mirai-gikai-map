@@ -4,6 +4,15 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-23] - Add Yokohama City (Issue #5)
+- **Action**: Verified issue #5 (`OchiK/mirai-gikai-map#5`, `https://mirai-gikai-yokohama.vercel.app/` HTTP 200 with 横浜市会 bills Reiwa 1–8 and unofficial disclaimer; public fork `https://github.com/yasumorishima/mirai-gikai`, default branch `yokohama/develop`, pushed `2026-12-23T01:37:29Z`). Registered `yokohama-shi` (`assembly_code5: "14100"`, `launched_on: 2026-12-14`, `added_on: 2026-12-23`, `operator: YM`, `status: active`) in `data/sites.yaml` and inserted its initial active record in `data/status.json` matching `data/sites.yaml` order 1:1. Pruned `yasumorishima/mirai-gikai` from `data/candidates.json` (67 candidates, 15 rejected unchanged). Total registered sites increased from 80 to 81. With the current `data/status.json` overlay (which records `nara-pref` as `stale` since the 2026-12-21 health check), coverage is 77 counting sites (76 `active` + 1 `stale`) across 76 unique covered assemblies: 5/47 prefectural + 71/1,741 municipal (4.1%) in 25/47 prefectures, 17.8% population coverage (22,000,718 / 123,767,642); plus 3 `dead` sites (`kanagawa-pref`, `kawasaki-shi`, `higashihiroshima-shi`) and 1 directory-only site (`matsukawa-mura`). Kanagawa (`14`) is now 18/33 municipalities (54.5%), 6,015,722 / 9,194,723 population (65.4%), rank 1/47.
+- **Files Modified**:
+  - `data/sites.yaml`: Added `yokohama-shi` (81 sites total).
+  - `data/status.json`: Added initial active record for `yokohama-shi` (81 records total).
+  - `data/candidates.json`: Pruned `yasumorishima/mirai-gikai` (67 candidates, 15 rejected).
+  - `README.md`, `_handoff.md`, `knowledge/handoff.md`: Updated registered site count to 81 and coverage metrics.
+- **Delivery**: Local working-tree changes only; no commit, push, or issue closure.
+
 ### [2026-12-21] - Add 13 Active Sites (Issues #3 & #4 + Discovery) & Triage Candidates
 - **Action**: Fast-forwarded `origin/main` discovery commit `4f71fa6`. Verified and registered 13 new active municipal sites (`added_on: 2026-12-21`): 12 cities (登米市 `tome-shi`, 東松島市 `higashimatsushima-shi`, 米沢市 `yonezawa-shi`, 鶴岡市 `tsuruoka-shi`, 福島市 `fukushima-shi`, いわき市 `iwaki-shi`, 笠間市 `kasama-shi` via issue #3, 草加市 `soka-shi`, 越谷市 `koshigaya-shi`, 松戸市 `matsudo-shi`, 生駒市 `ikoma-shi`, 北九州市 `kitakyushu-shi` via issue #4) and 1 town (女川町 `onagawa-cho`). Recorded initial active statuses in `data/status.json` matching `data/sites.yaml` order 1:1. Pruned 12 registered repos and rejected 2 repos (`mirai-gikai-kasama-city/mirai-gikai-kasama-city`, `yasumorishima/yasumorishima`) in `data/candidates.json`. Total registered sites increased from 67 to 80 (75 active coverage-counting sites across 74 unique covered assemblies: 4/47 prefectural + 70/1,741 municipal [4.0%] in 25/47 prefectures, 14.7% population coverage [18,247,403 / 123,767,642]; plus 4 `dead` sites and 1 directory-only site).
 - **Files Modified**:

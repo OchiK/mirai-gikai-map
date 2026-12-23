@@ -413,6 +413,19 @@
   operator_x: https://x.com/miraigikai_tckw
   notes: "Operator: ぷれ (@miraigikai_tckw)."
 
+- id: yokohama-shi
+  assembly_code5: "14100"
+  assembly_level: municipal
+  name: みらい議会＠横浜市
+  url: https://mirai-gikai-yokohama.vercel.app/
+  repo: https://github.com/yasumorishima/mirai-gikai
+  based_on: fork
+  launched_on: 2026-12-14
+  added_on: 2026-12-23
+  status: active
+  operator: YM
+  notes: "Submitted via issue #5."
+
 - id: kawasaki-shi
   assembly_code5: "14130"
   assembly_level: municipal
