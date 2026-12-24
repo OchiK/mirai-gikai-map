@@ -4,6 +4,11 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-24] - Redirect slashless HTML routes to canonical URLs
+- **Action**: Added permanent Vercel redirects for `/about`, `/sites`, `/submit`, and two-digit prefecture paths. Kept the sitemap redirect and response header rules. Extended the configuration tests to pin the redirects and require coverage for each non-root Astro page.
+- **Files**: `vercel.json`, `tests/vercel-config.test.ts`, `_handoff.md`, `knowledge/handoff.md`, `knowledge/log.md`, and `implementation_plan-20261224-trailing-slash.md`.
+- **Delivery**: Local working-tree changes only. Independent review round 1 returned **PASS WITH CONCERNS**. The local implementation passed. Live redirect behavior remains unverified until deployment.
+
 ### [2026-12-23] - Add Yokohama City (Issue #5)
 - **Action**: Verified issue #5 (`OchiK/mirai-gikai-map#5`, `https://mirai-gikai-yokohama.vercel.app/` HTTP 200 with 横浜市会 bills Reiwa 1–8 and unofficial disclaimer; public fork `https://github.com/yasumorishima/mirai-gikai`, default branch `yokohama/develop`, pushed `2026-12-23T01:37:29Z`). Registered `yokohama-shi` (`assembly_code5: "14100"`, `launched_on: 2026-12-14`, `added_on: 2026-12-23`, `operator: YM`, `status: active`) in `data/sites.yaml` and inserted its initial active record in `data/status.json` matching `data/sites.yaml` order 1:1. Pruned `yasumorishima/mirai-gikai` from `data/candidates.json` (67 candidates, 15 rejected unchanged). Total registered sites increased from 80 to 81. With the current `data/status.json` overlay (which records `nara-pref` as `stale` since the 2026-12-21 health check), coverage is 77 counting sites (76 `active` + 1 `stale`) across 76 unique covered assemblies: 5/47 prefectural + 71/1,741 municipal (4.1%) in 25/47 prefectures, 17.8% population coverage (22,000,718 / 123,767,642); plus 3 `dead` sites (`kanagawa-pref`, `kawasaki-shi`, `higashihiroshima-shi`) and 1 directory-only site (`matsukawa-mura`). Kanagawa (`14`) is now 18/33 municipalities (54.5%), 6,015,722 / 9,194,723 population (65.4%), rank 1/47.
 - **Files Modified**:

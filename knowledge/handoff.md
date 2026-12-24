@@ -36,7 +36,7 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 - `README.md`, `LICENSE`, `.github/pull_request_template.md`: Open-source standards, MIT license, live CI badges, and PR guidelines.
 
 ## 4. Pending Blockers & Known Issues
-- None. Full test suite (240 tests), Biome linter, TypeScript check, and static build pass cleanly with 0 errors.
+- None. Full test suite (241 tests), Biome linter, TypeScript check, and static build pass cleanly with 0 errors.
 - Production is live and verified on Vercel at `https://mirai-gikai-map.vercel.app/`.
 - Site ownership is verified on Google Search Console with `sitemap-index.xml` active.
 - Phase 5 optional extras (OGP social preview cards, public JSON API `/api/coverage.json`) remain available for future sessions if desired.
