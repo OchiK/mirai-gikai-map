@@ -535,6 +535,1406 @@
       "detected_at": "2026-12-19T19:01:12.767Z",
       "stars": 0,
       "pushed_at": "2026-12-17T16:59:42Z"
+    },
+    {
+      "repo": "iine-matsudo/mirai-gikai-matsudo-fork",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T22:47:57Z"
+    },
+    {
+      "repo": "390akina-afk/mirai-gikai-nagi",
+      "name": null,
+      "url": null,
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T06:11:07Z"
+    },
+    {
+      "repo": "tomato-hida/kyozai",
+      "name": null,
+      "url": "https://tomato-hida.github.io/kyozai/",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-26T06:10:50Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nakatsugawa",
+      "name": "中津川市",
+      "url": null,
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T06:30:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-seki",
+      "name": "関市",
+      "url": "https://mirai-gikai-seki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T06:25:01Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tajimi",
+      "name": "多治見市",
+      "url": "https://mirai-gikai-tajimi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T06:18:01Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ogaki",
+      "name": "大垣市",
+      "url": "https://mirai-gikai-ogaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T06:11:26Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-gifu",
+      "name": "岐阜市",
+      "url": "https://mirai-gikai-gifu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T06:00:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-higashiyoshino",
+      "name": "東吉野村",
+      "url": "https://mirai-gikai-higashiyoshino.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T05:29:10Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawakami",
+      "name": "川上村",
+      "url": "https://mirai-gikai-kawakami.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T05:19:05Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kamikitayama",
+      "name": "上北山村",
+      "url": "https://mirai-gikai-kamikitayama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T05:10:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shimokitayama",
+      "name": "下北山村",
+      "url": "https://mirai-gikai-shimokitayama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:59:50Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-totsukawa",
+      "name": "十津川村",
+      "url": "https://mirai-gikai-totsukawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:51:12Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nosegawa",
+      "name": "野迫川村",
+      "url": "https://mirai-gikai-nosegawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:42:07Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tenkawa",
+      "name": "天川村",
+      "url": "https://mirai-gikai-tenkawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:34:55Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kurotaki",
+      "name": "黒滝村",
+      "url": "https://mirai-gikai-kurotaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:20:50Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-asuka",
+      "name": "明日香村",
+      "url": "https://mirai-gikai-asuka.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:12:43Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-mitsue",
+      "name": "御杖村",
+      "url": "https://mirai-gikai-mitsue.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T04:01:58Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-soni",
+      "name": "曽爾村",
+      "url": "https://mirai-gikai-soni.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:54:10Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yamazoe",
+      "name": "山添村",
+      "url": "https://mirai-gikai-yamazoe.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:46:35Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shimoichi",
+      "name": "下市町",
+      "url": "https://mirai-gikai-shimoichi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:39:43Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-oyodo",
+      "name": "大淀町",
+      "url": "https://mirai-gikai-oyodo.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:33:03Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yoshino",
+      "name": "吉野町",
+      "url": "https://mirai-gikai-yoshino.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:25:51Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawai",
+      "name": "河合町",
+      "url": "https://mirai-gikai-kawai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:18:55Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-koryo",
+      "name": "広陵町",
+      "url": "https://mirai-gikai-koryo.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:11:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-oji",
+      "name": "王寺町",
+      "url": "https://mirai-gikai-oji.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T03:05:11Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kanmaki",
+      "name": "上牧町",
+      "url": "https://mirai-gikai-kanmaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:58:34Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-takatori",
+      "name": "高取町",
+      "url": "https://mirai-gikai-takatori.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:51:53Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tawaramoto",
+      "name": "田原本町",
+      "url": "https://mirai-gikai-tawaramoto.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:45:13Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-miyake",
+      "name": "三宅町",
+      "url": "https://mirai-gikai-miyake.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:38:34Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawanishi",
+      "name": "川西町",
+      "url": "https://mirai-gikai-kawanishi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:32:15Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ando",
+      "name": "安堵町",
+      "url": "https://mirai-gikai-ando.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:24:47Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ikaruga",
+      "name": "斑鳩町",
+      "url": "https://mirai-gikai-ikaruga.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:18:09Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-sango",
+      "name": "三郷町",
+      "url": "https://mirai-gikai-sango.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:10:36Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-heguri",
+      "name": "平群町",
+      "url": "https://mirai-gikai-heguri.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T02:03:59Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-uda",
+      "name": "宇陀市",
+      "url": "https://mirai-gikai-uda.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:57:12Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-katsuragi",
+      "name": "葛城市",
+      "url": "https://mirai-gikai-katsuragi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:50:42Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kashiba",
+      "name": "香芝市",
+      "url": "https://mirai-gikai-kashiba.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:40:14Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-gose",
+      "name": "御所市",
+      "url": "https://mirai-gikai-gose.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:32:38Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-gojo",
+      "name": "五條市",
+      "url": "https://mirai-gikai-gojo.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:26:53Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-sakurai",
+      "name": "桜井市",
+      "url": "https://mirai-gikai-sakurai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:20:05Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kashihara",
+      "name": "橿原市",
+      "url": "https://mirai-gikai-kashihara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:13:53Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tenri",
+      "name": "天理市",
+      "url": "https://mirai-gikai-tenri.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:07:28Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yamatokoriyama",
+      "name": "大和郡山市",
+      "url": "https://mirai-gikai-yamatokoriyama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T01:01:11Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yamatotakada",
+      "name": "大和高田市",
+      "url": "https://mirai-gikai-yamatotakada.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-25T00:54:43Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-mori",
+      "name": "森町",
+      "url": "https://mirai-gikai-mori.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T09:12:38Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawanehon",
+      "name": "川根本町",
+      "url": "https://mirai-gikai-kawanehon.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:55:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yoshida",
+      "name": "吉田町",
+      "url": "https://mirai-gikai-yoshida.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:44:06Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-oyama",
+      "name": "小山町",
+      "url": "https://mirai-gikai-oyama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:38:06Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nagaizumi",
+      "name": "長泉町",
+      "url": "https://mirai-gikai-nagaizumi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:31:33Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shimizu",
+      "name": "清水町",
+      "url": "https://mirai-gikai-shimizu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:21:00Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kannami",
+      "name": "函南町",
+      "url": "https://mirai-gikai-kannami.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:13:43Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nishiizu",
+      "name": "西伊豆町",
+      "url": "https://mirai-gikai-nishiizu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T08:05:54Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-matsuzaki",
+      "name": "松崎町",
+      "url": "https://mirai-gikai-matsuzaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:59:40Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-minamiizu",
+      "name": "南伊豆町",
+      "url": "https://mirai-gikai-minamiizu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:52:14Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawazu",
+      "name": "河津町",
+      "url": "https://mirai-gikai-kawazu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:45:54Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-higashiizu",
+      "name": "東伊豆町",
+      "url": "https://mirai-gikai-higashiizu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:40:35Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-makinohara",
+      "name": "牧之原市",
+      "url": "https://mirai-gikai-makinohara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:26:43Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-izunokuni",
+      "name": "伊豆の国市",
+      "url": "https://mirai-gikai-izunokuni.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:21:11Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kikugawa",
+      "name": "菊川市",
+      "url": "https://mirai-gikai-kikugawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:06:53Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-omaezaki",
+      "name": "御前崎市",
+      "url": "https://mirai-gikai-omaezaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T07:00:35Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-izu",
+      "name": "伊豆市",
+      "url": "https://mirai-gikai-izu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T06:50:00Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kosai",
+      "name": "湖西市",
+      "url": "https://mirai-gikai-kosai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T06:49:58Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-susono",
+      "name": "裾野市",
+      "url": "https://mirai-gikai-susono.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T06:49:55Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shimoda",
+      "name": "下田市",
+      "url": "https://mirai-gikai-shimoda.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T05:05:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-fukuroi",
+      "name": "袋井市",
+      "url": "https://mirai-gikai-fukuroi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T04:51:19Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-gotemba",
+      "name": "御殿場市",
+      "url": "https://mirai-gikai-gotemba.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T04:41:23Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-numazu",
+      "name": "沼津市",
+      "url": "https://mirai-gikai-numazu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T04:30:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-fujieda",
+      "name": "藤枝市",
+      "url": "https://mirai-gikai-fujieda.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T03:34:23Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kakegawa",
+      "name": "掛川市",
+      "url": "https://mirai-gikai-kakegawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T03:20:40Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yaizu",
+      "name": "焼津市",
+      "url": "https://mirai-gikai-yaizu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T03:04:02Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-iwata",
+      "name": "磐田市",
+      "url": "https://mirai-gikai-iwata.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T02:48:08Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-fuji",
+      "name": "富士市",
+      "url": "https://mirai-gikai-fuji.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T02:32:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shimada",
+      "name": "島田市",
+      "url": "https://mirai-gikai-shimada.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T02:13:54Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ito",
+      "name": "伊東市",
+      "url": "https://mirai-gikai-ito.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:58:34Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-fujinomiya",
+      "name": "富士宮市",
+      "url": "https://mirai-gikai-fujinomiya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:48:51Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-mishima",
+      "name": "三島市",
+      "url": "https://mirai-gikai-mishima.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:30:58Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-atami",
+      "name": "熱海市",
+      "url": "https://mirai-gikai-atami.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:20:22Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-hamamatsu",
+      "name": "浜松市",
+      "url": "https://mirai-gikai-hamamatsu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:09:40Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shizuoka",
+      "name": "静岡市",
+      "url": "https://mirai-gikai-shizuoka.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-24T01:00:14Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyota",
+      "name": "豊田市",
+      "url": "https://mirai-gikai-toyota.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T13:56:47Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyone",
+      "name": "豊根村",
+      "url": "https://mirai-gikai-toyone.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T10:20:12Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tobishima",
+      "name": "飛島村",
+      "url": "https://mirai-gikai-tobishima.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T10:09:25Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toei",
+      "name": "東栄町",
+      "url": "https://mirai-gikai-toei.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T09:54:32Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shitara",
+      "name": "設楽町",
+      "url": "https://mirai-gikai-shitara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T09:31:24Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kota",
+      "name": "幸田町",
+      "url": "https://mirai-gikai-kota.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T09:24:07Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-taketoyo",
+      "name": "武豊町",
+      "url": "https://mirai-gikai-taketoyo.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T09:12:44Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-mihama",
+      "name": "美浜町",
+      "url": "https://mirai-gikai-mihama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T08:59:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-minamichita",
+      "name": "南知多町",
+      "url": "https://mirai-gikai-minamichita.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T08:50:16Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-higashiura",
+      "name": "東浦町",
+      "url": "https://mirai-gikai-higashiura.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T08:37:30Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-agui",
+      "name": "阿久比町",
+      "url": "https://mirai-gikai-agui.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T08:24:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kanie",
+      "name": "蟹江町",
+      "url": "https://mirai-gikai-kanie.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T08:07:24Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-oharu",
+      "name": "大治町",
+      "url": "https://mirai-gikai-oharu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T07:50:11Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-fuso",
+      "name": "扶桑町",
+      "url": "https://mirai-gikai-fuso.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T07:38:07Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-oguchi",
+      "name": "大口町",
+      "url": "https://mirai-gikai-oguchi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T07:24:09Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyoyama",
+      "name": "豊山町",
+      "url": "https://mirai-gikai-toyoyama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T07:06:58Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-togo",
+      "name": "東郷町",
+      "url": "https://mirai-gikai-togo.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T06:47:44Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nagakute",
+      "name": "長久手市",
+      "url": "https://mirai-gikai-nagakute.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T06:35:57Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ama",
+      "name": "あま市",
+      "url": "https://mirai-gikai-ama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T06:18:30Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-miyoshi",
+      "name": "みよし市",
+      "url": "https://mirai-gikai-miyoshi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T05:41:28Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yatomi",
+      "name": "弥富市",
+      "url": "https://mirai-gikai-yatomi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T05:27:51Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kitanagoya",
+      "name": "北名古屋市",
+      "url": "https://mirai-gikai-kitanagoya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T05:06:29Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kiyosu",
+      "name": "清須市",
+      "url": "https://mirai-gikai-kiyosu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T04:55:30Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-aisai",
+      "name": "愛西市",
+      "url": "https://mirai-gikai-aisai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T04:40:34Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tahara",
+      "name": "田原市",
+      "url": "https://mirai-gikai-tahara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T04:22:15Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nisshin",
+      "name": "日進市",
+      "url": "https://mirai-gikai-nisshin.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T04:13:33Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyoake",
+      "name": "豊明市",
+      "url": "https://mirai-gikai-toyoake.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T03:50:44Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-iwakura",
+      "name": "岩倉市",
+      "url": "https://mirai-gikai-iwakura.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T03:33:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-takahama",
+      "name": "高浜市",
+      "url": "https://mirai-gikai-takahama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T03:23:16Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-owariasahi",
+      "name": "尾張旭市",
+      "url": "https://mirai-gikai-owariasahi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T03:13:14Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-chiryu",
+      "name": "知立市",
+      "url": "https://mirai-gikai-chiryu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T03:02:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-chita",
+      "name": "知多市",
+      "url": "https://mirai-gikai-chita.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T02:36:56Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-obu",
+      "name": "大府市",
+      "url": "https://mirai-gikai-obu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T02:25:23Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tokai",
+      "name": "東海市",
+      "url": "https://mirai-gikai-tokai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T02:10:00Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shinshiro",
+      "name": "新城市",
+      "url": "https://mirai-gikai-shinshiro.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T01:48:32Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-inazawa",
+      "name": "稲沢市",
+      "url": "https://mirai-gikai-inazawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T01:31:34Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-komaki",
+      "name": "小牧市",
+      "url": "https://mirai-gikai-komaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T01:13:21Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-konan",
+      "name": "江南市",
+      "url": "https://mirai-gikai-konan.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:56:56Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tokoname",
+      "name": "常滑市",
+      "url": "https://mirai-gikai-tokoname.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:40:26Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-inuyama",
+      "name": "犬山市",
+      "url": "https://mirai-gikai-inuyama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:34:22Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-gamagori",
+      "name": "蒲郡市",
+      "url": "https://mirai-gikai-gamagori.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:24:22Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-nishio",
+      "name": "西尾市",
+      "url": "https://mirai-gikai-nishio.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:14:10Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-anjo",
+      "name": "安城市",
+      "url": "https://mirai-gikai-anjo-pi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-23T00:04:46Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kariya",
+      "name": "刈谷市",
+      "url": "https://mirai-gikai-kariya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T07:14:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-hekinan",
+      "name": "碧南市",
+      "url": "https://mirai-gikai-hekinan.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T07:02:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tsushima",
+      "name": "津島市",
+      "url": "https://mirai-gikai-tsushima.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T06:43:56Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyokawa",
+      "name": "豊川市",
+      "url": "https://mirai-gikai-toyokawa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T06:26:57Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kasugai",
+      "name": "春日井市",
+      "url": "https://mirai-gikai-kasugai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T06:09:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-handa",
+      "name": "半田市",
+      "url": "https://mirai-gikai-handa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T05:39:35Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-seto",
+      "name": "瀬戸市",
+      "url": "https://mirai-gikai-seto.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T05:16:13Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ichinomiya",
+      "name": "一宮市",
+      "url": "https://mirai-gikai-ichinomiya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T05:02:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-okazaki",
+      "name": "岡崎市",
+      "url": "https://mirai-gikai-okazaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T04:32:18Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-toyohashi",
+      "name": "豊橋市",
+      "url": "https://mirai-gikai-toyohashi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T04:19:52Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-misato",
+      "name": "美里町",
+      "url": "https://mirai-gikai-misato.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T03:45:50Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-wakuya",
+      "name": "涌谷町",
+      "url": "https://mirai-gikai-wakuya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T03:35:48Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kami",
+      "name": "加美町",
+      "url": "https://mirai-gikai-kami.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T03:20:58Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shikama",
+      "name": "色麻町",
+      "url": "https://mirai-gikai-shikama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T03:11:38Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shichigahama",
+      "name": "七ヶ浜町",
+      "url": "https://mirai-gikai-shichigahama.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T03:02:19Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-matsushima",
+      "name": "松島町",
+      "url": "https://mirai-gikai-matsushima.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T02:47:10Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shibata",
+      "name": "柴田町",
+      "url": "https://mirai-gikai-shibata.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T02:37:12Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-murata",
+      "name": "村田町",
+      "url": "https://mirai-gikai-murata.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T02:26:04Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-iwanuma",
+      "name": "岩沼市",
+      "url": "https://mirai-gikai-iwanuma-eta.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T01:55:40Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ogawara",
+      "name": "大河原町",
+      "url": "https://mirai-gikai-ogawara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T01:40:42Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-osaki",
+      "name": "大崎市",
+      "url": "https://mirai-gikai-osaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T01:00:38Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-ohira",
+      "name": "大衡村",
+      "url": "https://mirai-gikai-ohira.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T00:51:18Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shiroishi",
+      "name": "白石市",
+      "url": "https://mirai-gikai-shiroishi-rust.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T00:25:17Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kawasaki",
+      "name": "川崎町",
+      "url": "https://mirai-gikai-kawasaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-22T00:13:32Z"
+    },
+    {
+      "repo": "ogukazu7627-sys/setagaya-yosan",
+      "name": null,
+      "url": "https://yosan.civictech-setagaya.org",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T19:04:41Z"
+    },
+    {
+      "repo": "ogukazu7627-sys/setagaya-keiyaku",
+      "name": null,
+      "url": "https://keiyaku.civictech-setagaya.org",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T19:04:32Z"
+    },
+    {
+      "repo": "ogukazu7627-sys/setagaya-shisetsu",
+      "name": null,
+      "url": "https://shisetsu.civictech-setagaya.org",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T19:04:22Z"
+    },
+    {
+      "repo": "ogukazu7627-sys/ogukazu7627-sys",
+      "name": null,
+      "url": "https://seimu.civictech-setagaya.org/",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T19:03:08Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-miura",
+      "name": "三浦市",
+      "url": "https://mirai-gikai-miura.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T13:48:48Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-chigasaki",
+      "name": "茅ヶ崎市",
+      "url": "https://mirai-gikai-chigasaki.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T13:32:02Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-odawara",
+      "name": "小田原市",
+      "url": "https://mirai-gikai-odawara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T13:20:07Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-kamakura",
+      "name": "鎌倉市",
+      "url": "https://mirai-gikai-kamakura.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T13:08:10Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-yokosuka",
+      "name": "横須賀市",
+      "url": "https://mirai-gikai-yokosuka.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T12:54:13Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-watari",
+      "name": "亘理町",
+      "url": "https://mirai-gikai-watari.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T08:53:21Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-yamamoto",
+      "name": "山元町",
+      "url": "https://mirai-gikai-yamamoto.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T08:13:02Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-marumori",
+      "name": "丸森町",
+      "url": "https://mirai-gikai-marumori.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T07:30:37Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-shichikashuku",
+      "name": "七ヶ宿町",
+      "url": "https://mirai-gikai-shichikashuku.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T07:14:49Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-zao",
+      "name": "蔵王町",
+      "url": "https://mirai-gikai-zao.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T07:00:23Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kurihara",
+      "name": "栗原市",
+      "url": "https://mirai-gikai-kurihara.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T06:16:17Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kakuda",
+      "name": "角田市",
+      "url": "https://mirai-gikai-kakuda.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T05:59:19Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-taiwa",
+      "name": "大和町",
+      "url": "https://mirai-gikai-taiwa.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T05:30:57Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-osato",
+      "name": "大郷町",
+      "url": "https://mirai-gikai-osato.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T04:58:16Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-tomiya",
+      "name": "富谷市",
+      "url": "https://mirai-gikai-tomiya.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T04:30:55Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-rifu",
+      "name": "利府町",
+      "url": "https://mirai-gikai-rifu.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T04:20:55Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-minamisanriku",
+      "name": "南三陸町",
+      "url": "https://mirai-gikai-minamisanriku.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T04:10:30Z"
+    },
+    {
+      "repo": "masa8-mirai/mirai-gikai-himeji",
+      "name": "姫路市",
+      "url": "https://mirai-gikai-himeji.vercel.app/",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T04:02:02Z"
+    },
+    {
+      "repo": "Mihoko311/mirai-gikai-kesennuma",
+      "name": "気仙沼市",
+      "url": "https://mirai-gikai-kesennuma.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-21T03:04:35Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-oi",
+      "name": "大井町",
+      "url": "https://mirai-gikai-oi.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-20T05:41:45Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-nakai",
+      "name": "中井町",
+      "url": "https://mirai-gikai-nakai.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-20T05:07:53Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-yamakita",
+      "name": "山北町",
+      "url": "https://mirai-gikai-yamakita.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-20T04:55:43Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-matsuda",
+      "name": "松田町",
+      "url": "https://mirai-gikai-matsuda.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-20T04:37:19Z"
+    },
+    {
+      "repo": "miraiouen20250508-ship-it/mirai-gikai-kaisei",
+      "name": "開成町",
+      "url": "https://mirai-gikai-kaisei.vercel.app",
+      "detected_at": "2026-12-26T19:18:26.581Z",
+      "stars": 0,
+      "pushed_at": "2026-12-20T04:21:18Z"
     }
   ],
   "rejected": [
