@@ -4,6 +4,11 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-29] - Replace Prefecture-Page Site Cards with a Grouped Index
+- **Action**: Replaced the card grid under 「〇〇の掲載サイト」 on `/pref/[code]/` with a compact index grouped as 都道府県議会, 市 (or 特別区), and 町・村, because long card lists were hard to scan (maintainer decision). Headings count sites; a municipality with several sites lists each link under one name; badges appear only for exceptions. Operator, repository, and URL stay on `/sites/`, linked with the prefecture filter. Links keep the 「（外部サイト）」 screen-reader text. The municipality map's label now promises only listing status in the lists below, since the index omits population. Removed the unused `onPrefecturePage` prop from `SiteCard.astro` and amended `PLAN.md`.
+- **Files Modified**: `src/components/PrefectureSiteIndex.astro` (new), `src/components/{SiteCard,MunicipalityMap}.astro`, `src/pages/pref/[code].astro`, `tests/pages.test.ts`, `PLAN.md`, `_handoff.md`, `knowledge/handoff.md`, `knowledge/log.md`.
+- **Validation**: All five gates passed (258/258 tests, 51 pages). All 245 links matched the source data in the correct group; `/` and `/sites/` content is unchanged. Checked with browser emulation at phone and desktop widths; a real phone remains unchecked.
+
 ### [2026-12-29] - Merge the Covered-Municipality List into Prefecture-Page Site Cards
 - **Action**: Removed the 「集計対象の掲載サイトがある市区町村」 list from `/pref/[code]/`, which duplicated the site cards (maintainer decision; supersedes the deferral in `implementation_plan-20261229-ux-clarity-finder.md`). Site headings now show the site count, for example 「静岡県の掲載サイト（36件）」. On prefecture pages only, municipal cards show the municipality and its population, and cards no longer link to the page they are on. The collapsed 「集計対象のサイトがない市区町村」 list is unchanged. Added a regression test covering all 47 pages and amended `PLAN.md` §8.
 - **Files Modified**: `src/components/SiteCard.astro`, `src/pages/pref/[code].astro`, `tests/pages.test.ts`, `PLAN.md`, `_handoff.md`, `knowledge/handoff.md`, `knowledge/log.md`.

@@ -1,5 +1,5 @@
 ---
-import { type Municipality, type SiteEntry, formatPopulation } from '../lib/metrics';
+import type { Municipality, SiteEntry } from '../lib/metrics';
 import {
   EXCLUDED_BADGE_LABEL,
   LEVEL_LABELS,
@@ -10,10 +10,9 @@ import {
 interface Props {
   site: SiteEntry;
   assembly?: Municipality;
-  onPrefecturePage?: boolean;
 }
 
-const { site, assembly, onPrefecturePage = false } = Astro.props;
+const { site, assembly } = Astro.props;
 const prefCode = site.assemblyCode5.slice(0, 2);
 const prefName = assembly?.prefName;
 const municipalityName = assembly && assembly.kind !== 'prefecture' ? assembly.name : undefined;
@@ -27,26 +26,20 @@ const displayUrl = site.url.replace(/^https:\/\//, '').replace(/\/$/, '');
     {!site.countsForCoverage && <span class="badge badge-excluded">{EXCLUDED_BADGE_LABEL}</span>}
   </div>
   <h3 class="site-name">{site.name}</h3>
-  {
-    onPrefecturePage && assembly ? (
-      assembly.kind !== 'prefecture' && (
-        <p class="site-location">{assembly.name}・人口 {formatPopulation(assembly.population)} 人</p>
+  <p class="site-location">
+    {
+      prefName ? (
+        <>
+          <a class="pref-link" href={`/pref/${prefCode}/`}>
+            {prefName}
+          </a>
+          {municipalityName && ` ${municipalityName}`}
+        </>
+      ) : (
+        site.assemblyCode5
       )
-    ) : (
-      <p class="site-location">
-        {prefName ? (
-          <>
-            <a class="pref-link" href={`/pref/${prefCode}/`}>
-              {prefName}
-            </a>
-            {municipalityName && ` ${municipalityName}`}
-          </>
-        ) : (
-          site.assemblyCode5
-        )}
-      </p>
-    )
-  }
+    }
+  </p>
   <ul class="site-links">
     <li>
       <a href={site.url} target="_blank" rel="noopener">

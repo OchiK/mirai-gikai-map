@@ -29,6 +29,7 @@ import {
   COVERAGE_OPERATOR_NOTE,
   EXCLUDED_BADGE_LABEL,
   OPERATOR_UNLISTED_LABEL,
+  STATUS_LABELS,
 } from '../src/lib/site';
 import AboutPage from '../src/pages/about.astro';
 import IndexPage from '../src/pages/index.astro';
@@ -300,30 +301,85 @@ describe('/pref/[code] routes', () => {
     },
   );
 
-  it('lists sites once, as cards with population and no link back to the same page', async () => {
+  it('renders every prefecture site once in the appropriate index group and order', async () => {
     const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
     for (const { prefCode, prefName } of prefectures) {
       const html = await container.renderToString(prefPage, { params: { code: prefCode } });
-      const prefSites = sites.filter((s) => s.assemblyCode5.startsWith(prefCode));
-      expect(html).toContain(`${prefName}の掲載サイト（${prefSites.length}件）</h2>`);
+      const prefSites = sites
+        .filter((s) => s.assemblyCode5.startsWith(prefCode))
+        .sort((a, b) => a.assemblyCode5.localeCompare(b.assemblyCode5) || a.id.localeCompare(b.id));
+      const index =
+        html.match(/<section\b[^>]*data-site-index[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      expect(index).toContain(`${prefName}の掲載サイト（${prefSites.length}件）</h2>`);
       expect(html).not.toContain('id="covered"');
       expect(html).not.toContain('data-covered-list');
       expect(html).toContain('id="uncovered"');
+      expect(index).not.toMatch(/site-card|人口|運営：|リポジトリ|href="\/pref\//);
+      if (prefSites.length === 0) {
+        expect(index).toContain(`${prefName}のサイトはまだ登録されていません。`);
+        expect(index).not.toContain('href="/sites/?pref=');
+      } else {
+        expect(index).toContain(`href="/sites/?pref=${prefCode}"`);
+      }
 
-      const cards = html.match(/<article\b[^>]*site-card[\s\S]*?<\/article>/g) ?? [];
-      expect(cards).toHaveLength(prefSites.length);
-      for (const site of prefSites) {
-        const card = cards.find((c) => c.includes(`href="${site.url}"`));
-        expect(card, site.id).toBeDefined();
-        expect(card).not.toContain('href="/pref/');
-        const assembly = assemblies.get(site.assemblyCode5);
-        if (!assembly || assembly.kind === 'prefecture') {
-          expect(card).not.toContain('site-location');
-        } else {
-          expect(card).toContain(
-            `${assembly.name}・人口 ${formatPopulation(assembly.population)} 人`,
+      const citiesAndWards = prefSites.filter((s) =>
+        ['city', 'designated_city', 'special_ward'].includes(
+          assemblies.get(s.assemblyCode5)?.kind ?? '',
+        ),
+      );
+      const cityWardKinds = citiesAndWards.map((s) => assemblies.get(s.assemblyCode5)?.kind);
+      const cityWardLabel = cityWardKinds.includes('special_ward')
+        ? cityWardKinds.every((kind) => kind === 'special_ward')
+          ? '特別区'
+          : '市・特別区'
+        : '市';
+      const expectedGroups = [
+        {
+          label: '都道府県議会',
+          groupSites: prefSites.filter((s) => s.assemblyLevel === 'prefectural'),
+        },
+        { label: cityWardLabel, groupSites: citiesAndWards },
+        {
+          label: '町・村',
+          groupSites: prefSites.filter((s) =>
+            ['town', 'village'].includes(assemblies.get(s.assemblyCode5)?.kind ?? ''),
+          ),
+        },
+      ].filter(({ groupSites }) => groupSites.length > 0);
+      const groups = index.split(/<div\b[^>]*data-site-group[^>]*>/).slice(1);
+      expect(groups).toHaveLength(expectedGroups.length);
+      for (const [i, { label, groupSites }] of expectedGroups.entries()) {
+        const group = groups[i];
+        expect(group).toContain(`${label}（${groupSites.length}件）</h3>`);
+        const links = [...group.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+        expect(links.map((link) => link[1])).toEqual(groupSites.map((site) => site.url));
+        for (const [j, site] of groupSites.entries()) {
+          const link = links[j][2];
+          const assembly = assemblies.get(site.assemblyCode5);
+          const sameAssembly = groupSites.filter(
+            (entry) => entry.assemblyCode5 === site.assemblyCode5,
           );
+          const assemblyName = `${assembly?.name}${assembly?.kind === 'prefecture' ? '議会' : ''}`;
+          expect(link).toContain(sameAssembly.length > 1 ? site.name : assemblyName);
+          expect(link).toContain('（外部サイト）');
+          expect(link.includes(`badge badge-${site.status}`)).toBe(site.status !== 'active');
+          if (site.status !== 'active') expect(link).toContain(STATUS_LABELS[site.status]);
+          expect(link.includes(EXCLUDED_BADGE_LABEL)).toBe(!site.countsForCoverage);
         }
+        const repeatedAssemblyNames = [...group.matchAll(/<h4\b[^>]*>([^<]+)<\/h4>/g)].map(
+          (match) => match[1],
+        );
+        const repeatedCodes = new Set(
+          groupSites
+            .map((s) => s.assemblyCode5)
+            .filter((code, index, codes) => codes.indexOf(code) !== index),
+        );
+        expect(repeatedAssemblyNames).toEqual(
+          [...repeatedCodes].map((code) => {
+            const assembly = assemblies.get(code);
+            return `${assembly?.name}${assembly?.kind === 'prefecture' ? '議会' : ''}`;
+          }),
+        );
       }
     }
   });

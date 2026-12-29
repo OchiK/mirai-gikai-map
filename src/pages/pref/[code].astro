@@ -1,6 +1,6 @@
 ---
 import MunicipalityMap, { type MunicipalityMapDatum } from '../../components/MunicipalityMap.astro';
-import SiteCard from '../../components/SiteCard.astro';
+import PrefectureSiteIndex from '../../components/PrefectureSiteIndex.astro';
 import Layout from '../../layouts/Layout.astro';
 import { buildBreadcrumb, siteOrigin } from '../../lib/ai-export';
 import { loadMunicipalities, loadSites } from '../../lib/data';
@@ -39,16 +39,7 @@ const {
   prefecturalListingState,
   uncovered,
 } = detail;
-const assemblies = new Map(municipalities.map((x) => [x.code5, x]));
 const ctaHref = `/submit/?pref=${code}`;
-
-// Prefectural assembly first, then municipalities in code order.
-const siteEntries = [...detail.sites].sort(
-  (a, b) =>
-    (a.assemblyLevel === b.assemblyLevel ? 0 : a.assemblyLevel === 'prefectural' ? -1 : 1) ||
-    a.assemblyCode5.localeCompare(b.assemblyCode5) ||
-    a.id.localeCompare(b.id),
-);
 
 const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
   code5: row.municipality.code5,
@@ -183,20 +174,7 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
     />
   </div>
 
-  <h2 class="section-title" id="sites">{m.prefName}の掲載サイト（{siteEntries.length}件）</h2>
-  {
-    siteEntries.length > 0 ? (
-      <ul class="site-grid" data-site-list>
-        {siteEntries.map((site) => (
-          <li>
-            <SiteCard site={site} assembly={assemblies.get(site.assemblyCode5)} onPrefecturePage />
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="empty">{m.prefName}のサイトはまだ登録されていません。</p>
-    )
-  }
+  <PrefectureSiteIndex detail={detail} />
 
   <h2 class="section-title" id="uncovered">集計対象のサイトがない市区町村</h2>
   {
@@ -361,15 +339,6 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
 
   .map-wrap {
     margin-top: 1.5rem;
-  }
-
-  .site-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .muni-list {

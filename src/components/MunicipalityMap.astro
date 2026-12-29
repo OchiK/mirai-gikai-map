@@ -153,7 +153,7 @@ const config = {
     map.touchZoomRotate.disableRotation();
     map
       .getCanvas()
-      .setAttribute('aria-label', '市区町村ごとの開設状況の地図。同じ内容は下の一覧で確認できます。');
+      .setAttribute('aria-label', '市区町村ごとの開設状況の地図。掲載状況は下の一覧でも確認できます。');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
     const statusLine = (d: Datum) => `みらい議会：${config.stateLabels[d.listingState]}`;

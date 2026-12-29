@@ -1,0 +1,195 @@
+---
+import type { PrefectureDetail, SiteEntry } from '../lib/metrics';
+import { EXCLUDED_BADGE_LABEL, STATUS_LABELS } from '../lib/site';
+
+interface Props {
+  detail: PrefectureDetail;
+}
+
+interface AssemblyLinks {
+  name: string;
+  sites: SiteEntry[];
+}
+
+const { detail } = Astro.props;
+const { prefCode, prefName } = detail.metrics;
+const prefecturalSites = detail.sites.filter((s) => s.assemblyLevel === 'prefectural');
+const listedMunicipalities = detail.municipalities.filter((row) => row.sites.length > 0);
+const townsAndVillages = listedMunicipalities.filter(
+  ({ municipality }) => municipality.kind === 'town' || municipality.kind === 'village',
+);
+const citiesAndWards = listedMunicipalities.filter(({ municipality }) =>
+  ['designated_city', 'city', 'special_ward'].includes(municipality.kind),
+);
+const hasWards = citiesAndWards.some(({ municipality }) => municipality.kind === 'special_ward');
+const hasCities = citiesAndWards.some(({ municipality }) => municipality.kind !== 'special_ward');
+const cityWardLabel = hasWards ? (hasCities ? '市・特別区' : '特別区') : '市';
+
+const toAssemblyLinks = ({ municipality, sites }: (typeof listedMunicipalities)[number]) => ({
+  name: municipality.name,
+  sites,
+});
+const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
+  {
+    label: '都道府県議会',
+    assemblies: prefecturalSites.length
+      ? [{ name: `${prefName}議会`, sites: prefecturalSites }]
+      : [],
+  },
+  { label: cityWardLabel, assemblies: citiesAndWards.map(toAssemblyLinks) },
+  { label: '町・村', assemblies: townsAndVillages.map(toAssemblyLinks) },
+];
+---
+
+<section aria-labelledby="sites" data-site-index>
+  <header class="index-header">
+    <h2 class="section-title" id="sites">{prefName}の掲載サイト（{detail.sites.length}件）</h2>
+    {detail.sites.length > 0 && (
+      <a class="directory-link" href={`/sites/?pref=${prefCode}`}>掲載一覧で詳細を見る →</a>
+    )}
+  </header>
+  {detail.sites.length === 0 && <p class="empty">{prefName}のサイトはまだ登録されていません。</p>}
+  {
+    groups.filter(({ assemblies }) => assemblies.length > 0).map(({ label, assemblies }) => (
+      <div class="site-group" data-site-group>
+        <h3>{label}（{assemblies.reduce((count, assembly) => count + assembly.sites.length, 0)}件）</h3>
+        <ul class="site-index-list" role="list">
+          {assemblies.map(({ name, sites }) => {
+            const multiple = sites.length > 1;
+            return (
+              <li class:list={['site-index-entry', { 'wide-entry': multiple }]}>
+                {multiple && <h4 class="assembly-name">{name}</h4>}
+                <div class:list={{ 'multiple-links': multiple }}>
+                  {[...sites].sort((a, b) => a.id.localeCompare(b.id)).map((site) => {
+                    const sameName = sites.some((other) => other.id !== site.id && other.name === site.name);
+                    return (
+                      <a class="site-index-link" href={site.url} target="_blank" rel="noopener">
+                        <span class="link-name">
+                          {multiple ? site.name : name}
+                          {sameName && `（${site.url.replace(/^https:\/\//, '')}）`}
+                          <span aria-hidden="true"> ↗</span>
+                          <span class="sr-only">（外部サイト）</span>
+                        </span>
+                        {site.status !== 'active' && (
+                          <span class={`badge badge-${site.status}`}>{STATUS_LABELS[site.status]}</span>
+                        )}
+                        {!site.countsForCoverage && (
+                          <span class="badge badge-excluded">{EXCLUDED_BADGE_LABEL}</span>
+                        )}
+                      </a>
+                    );
+                  })}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .index-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin: 2.5rem 0 1rem;
+  }
+
+  .index-header h2 {
+    margin: 0;
+  }
+
+  .directory-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+
+  .empty {
+    color: var(--color-muted);
+  }
+
+  .site-group + .site-group {
+    margin-top: 1.35rem;
+  }
+
+  .site-group h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+  }
+
+  .site-index-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 22.5em) {
+    .site-index-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 40em) {
+    .site-index-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .multiple-links {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 57.5em) {
+    .site-index-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .site-index-entry {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .wide-entry {
+    grid-column: 1 / -1;
+  }
+
+  .assembly-name {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+
+  .site-index-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    min-height: 44px;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
+  }
+
+  .link-name {
+    overflow-wrap: anywhere;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

@@ -166,8 +166,9 @@ Remote islands: MapLibre uses a real projection, so 沖縄 and 小笠原 sit far
 
 - The prefecture's numbers and rank.
 - Municipality-level map: covered municipalities filled, uncovered ones outlined. Tap a municipality to see its sites.
-- Site cards for every registered site in the prefecture, with the site count in the heading and each municipality's population on its card, then a collapsed list of municipalities without a coverage-counting site, with a "start one here" link to the fork guidelines and the registration form.
+- A compact, grouped index of every registered site in the prefecture (prefectural assembly, cities and wards, towns and villages), with site counts in the headings and a link to the filtered directory for details, then a collapsed list of municipalities without a coverage-counting site, with a "start one here" link to the fork guidelines and the registration form.
 - Decision (2026-12-29, maintainer): the separate covered-municipality list was removed because it duplicated the site cards. Coverage totals stay in the metric cards.
+- Decision (2026-12-29, maintainer): the grouped index replaced the site cards on prefecture pages because long card lists were hard to scan. Population, operator, repository, and full URL are omitted there; `/sites/` keeps the cards.
 
 **Directory (`/sites`)**
 
