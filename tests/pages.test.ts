@@ -299,6 +299,34 @@ describe('/pref/[code] routes', () => {
       expect(html).toContain('非公式のポータルサイト');
     },
   );
+
+  it('lists sites once, as cards with population and no link back to the same page', async () => {
+    const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
+    for (const { prefCode, prefName } of prefectures) {
+      const html = await container.renderToString(prefPage, { params: { code: prefCode } });
+      const prefSites = sites.filter((s) => s.assemblyCode5.startsWith(prefCode));
+      expect(html).toContain(`${prefName}の掲載サイト（${prefSites.length}件）</h2>`);
+      expect(html).not.toContain('id="covered"');
+      expect(html).not.toContain('data-covered-list');
+      expect(html).toContain('id="uncovered"');
+
+      const cards = html.match(/<article\b[^>]*site-card[\s\S]*?<\/article>/g) ?? [];
+      expect(cards).toHaveLength(prefSites.length);
+      for (const site of prefSites) {
+        const card = cards.find((c) => c.includes(`href="${site.url}"`));
+        expect(card, site.id).toBeDefined();
+        expect(card).not.toContain('href="/pref/');
+        const assembly = assemblies.get(site.assemblyCode5);
+        if (!assembly || assembly.kind === 'prefecture') {
+          expect(card).not.toContain('site-location');
+        } else {
+          expect(card).toContain(
+            `${assembly.name}・人口 ${formatPopulation(assembly.population)} 人`,
+          );
+        }
+      }
+    }
+  });
 });
 
 describe('SEO and search metadata', () => {

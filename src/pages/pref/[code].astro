@@ -37,7 +37,6 @@ const {
   prefecturalSites,
   otherPrefecturalSites,
   prefecturalListingState,
-  covered,
   uncovered,
 } = detail;
 const assemblies = new Map(municipalities.map((x) => [x.code5, x]));
@@ -184,42 +183,18 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
     />
   </div>
 
-  <h2 class="section-title" id="sites">{m.prefName}の掲載サイト</h2>
+  <h2 class="section-title" id="sites">{m.prefName}の掲載サイト（{siteEntries.length}件）</h2>
   {
     siteEntries.length > 0 ? (
       <ul class="site-grid" data-site-list>
         {siteEntries.map((site) => (
           <li>
-            <SiteCard site={site} assembly={assemblies.get(site.assemblyCode5)} />
+            <SiteCard site={site} assembly={assemblies.get(site.assemblyCode5)} onPrefecturePage />
           </li>
         ))}
       </ul>
     ) : (
       <p class="empty">{m.prefName}のサイトはまだ登録されていません。</p>
-    )
-  }
-
-  <h2 class="section-title" id="covered">集計対象の掲載サイトがある市区町村（{covered.length}）</h2>
-  {
-    covered.length > 0 ? (
-      <ul class="muni-list" data-covered-list>
-        {covered.map((row) => (
-          <li>
-            <span class="muni-name">
-              {row.municipality.name}
-              {row.sites.map((s) => (
-                <a class="muni-site" href={s.url} target="_blank" rel="noopener">
-                  {s.name}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-              ))}
-            </span>
-            <span class="muni-pop num">{formatPopulation(row.municipality.population)} 人</span>
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="empty">まだありません。</p>
     )
   }
 

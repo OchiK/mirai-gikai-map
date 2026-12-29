@@ -4,6 +4,12 @@ All modifications, creations, and updates to the knowledge documents within this
 
 ---
 
+### [2026-12-29] - Merge the Covered-Municipality List into Prefecture-Page Site Cards
+- **Action**: Removed the 「集計対象の掲載サイトがある市区町村」 list from `/pref/[code]/`, which duplicated the site cards (maintainer decision; supersedes the deferral in `implementation_plan-20261229-ux-clarity-finder.md`). Site headings now show the site count, for example 「静岡県の掲載サイト（36件）」. On prefecture pages only, municipal cards show the municipality and its population, and cards no longer link to the page they are on. The collapsed 「集計対象のサイトがない市区町村」 list is unchanged. Added a regression test covering all 47 pages and amended `PLAN.md` §8.
+- **Files Modified**: `src/components/SiteCard.astro`, `src/pages/pref/[code].astro`, `tests/pages.test.ts`, `PLAN.md`, `_handoff.md`, `knowledge/handoff.md`, `knowledge/log.md`.
+- **Validation**: All five gates passed (258/258 tests, 51 pages). All 245 cards matched the source data; `/`, `/sites/`, `/about/`, and `/submit/` render unchanged. Checked in a desktop browser at desktop and phone widths, dark mode only; light mode and a real phone remain unchecked.
+- **Delivery**: Local working-tree changes only; no commit, push, or deployment.
+
 ### [2026-12-29] - Review Fixes for the Municipality Finder, Coverage Wording, Map Popup, and Mobile Ranking
 - **Action**: Applied the fixes from the independent review of the entry below. Moved finder matching into `src/lib/finder.ts`: prefecture plus name works without a space, ヶ/ケ are equivalent, designated-city wards resolve to their city with an explanatory message, and exact matches rank first. Replaced the remaining 「みらい議会がある」 metric-card notes and the national map's 「未開設」 legend label with 「集計対象の掲載」 wording. The prefecture map popup now shows the start-a-site link only for unlisted municipalities. The mobile ranking toggle sorts by the selected metric. Also fixed two earlier issues: clicking another municipality while a map popup is open now moves the popup instead of closing it, and a prefectural assembly whose only site is stopped or excluded (神奈川県) shows its listing state and link instead of 「未開設」.
 - **Files Modified**: `src/lib/finder.ts` (new), `tests/finder.test.ts` (new), `src/components/{MunicipalityFinder,MetricCards,Map,MunicipalityMap,RankingTable}.astro`, `src/lib/metrics.ts`, `src/pages/pref/[code].astro`, `tests/metrics.test.ts`, `tests/pages.test.ts`, `knowledge/log.md`, `_handoff.md`, `knowledge/handoff.md`.
