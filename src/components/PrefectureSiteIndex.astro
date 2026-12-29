@@ -13,8 +13,13 @@ interface AssemblyLinks {
 
 const { detail } = Astro.props;
 const { prefCode, prefName } = detail.metrics;
-const prefecturalSites = detail.sites.filter((s) => s.assemblyLevel === 'prefectural');
-const listedMunicipalities = detail.municipalities.filter((row) => row.sites.length > 0);
+const isVisible = (site: SiteEntry) => site.status !== 'dead';
+const visibleSites = detail.sites.filter(isVisible);
+const stoppedCount = detail.sites.length - visibleSites.length;
+const prefecturalSites = visibleSites.filter((s) => s.assemblyLevel === 'prefectural');
+const listedMunicipalities = detail.municipalities
+  .map(({ municipality, sites }) => ({ municipality, sites: sites.filter(isVisible) }))
+  .filter(({ sites }) => sites.length > 0);
 const townsAndVillages = listedMunicipalities.filter(
   ({ municipality }) => municipality.kind === 'town' || municipality.kind === 'village',
 );
@@ -43,8 +48,8 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
 
 <section aria-labelledby="sites" data-site-index>
   <header class="index-header">
-    <h2 class="section-title" id="sites">{prefName}の掲載サイト（{detail.sites.length}件）</h2>
-    {detail.sites.length > 0 && (
+    <h2 class="section-title" id="sites">{prefName}の掲載サイト（{visibleSites.length}件）</h2>
+    {visibleSites.length > 0 && (
       <a class="directory-link" href={`/sites/?pref=${prefCode}`}>掲載一覧で詳細を見る →</a>
     )}
   </header>
@@ -99,6 +104,12 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
       </div>
     ))
   }
+  {stoppedCount > 0 && (
+    <p class="stopped-note">
+      {visibleSites.length > 0 ? 'ほかに' : ''}停止中のサイトが{stoppedCount}件あります。
+      <a class="directory-link" href={`/sites/?pref=${prefCode}&status=dead`}>停止中のサイトを見る</a>
+    </p>
+  )}
 </section>
 
 <style>
@@ -122,7 +133,8 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
     font-size: 0.9rem;
   }
 
-  .empty {
+  .empty,
+  .stopped-note {
     color: var(--color-muted);
   }
 

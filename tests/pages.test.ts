@@ -5,6 +5,7 @@ import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DEAD_FAILURE_THRESHOLD, STALE_DAYS } from '../scripts/healthcheck';
+import PrefectureSiteIndex from '../src/components/PrefectureSiteIndex.astro';
 import {
   DISCLAIMER,
   buildBreadcrumb,
@@ -21,6 +22,7 @@ import {
 } from '../src/lib/data';
 import {
   calculateNationalMetrics,
+  calculatePrefectureDetail,
   calculatePrefectureMetrics,
   formatPercent,
   formatPopulation,
@@ -301,12 +303,14 @@ describe('/pref/[code] routes', () => {
     },
   );
 
-  it('renders every prefecture site once in the appropriate index group and order', async () => {
+  it('renders every prefecture site except stopped sites once in the appropriate index group and order', async () => {
     const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
     for (const { prefCode, prefName } of prefectures) {
       const html = await container.renderToString(prefPage, { params: { code: prefCode } });
-      const prefSites = sites
-        .filter((s) => s.assemblyCode5.startsWith(prefCode))
+      const registeredSites = sites.filter((s) => s.assemblyCode5.startsWith(prefCode));
+      const stoppedSites = registeredSites.filter((s) => s.status === 'dead');
+      const prefSites = registeredSites
+        .filter((s) => s.status !== 'dead')
         .sort((a, b) => a.assemblyCode5.localeCompare(b.assemblyCode5) || a.id.localeCompare(b.id));
       const index =
         html.match(/<section\b[^>]*data-site-index[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
@@ -315,12 +319,22 @@ describe('/pref/[code] routes', () => {
       expect(html).not.toContain('data-covered-list');
       expect(html).toContain('id="uncovered"');
       expect(index).not.toMatch(/site-card|人口|運営：|リポジトリ|href="\/pref\//);
-      if (prefSites.length === 0) {
-        expect(index).toContain(`${prefName}のサイトはまだ登録されていません。`);
-        expect(index).not.toContain('href="/sites/?pref=');
-      } else {
-        expect(index).toContain(`href="/sites/?pref=${prefCode}"`);
+      expect(index.includes(`${prefName}のサイトはまだ登録されていません。`)).toBe(
+        registeredSites.length === 0,
+      );
+      expect(index.includes(`href="/sites/?pref=${prefCode}"`)).toBe(prefSites.length > 0);
+      const stoppedNotes = [...index.matchAll(/停止中のサイトが(\d+)件あります。/g)];
+      expect(stoppedNotes.map(([, count]) => Number(count))).toEqual(
+        stoppedSites.length ? [stoppedSites.length] : [],
+      );
+      const stoppedLinks = [...index.matchAll(/href="([^"]+)"[^>]*>停止中のサイトを見る<\/a>/g)];
+      expect(stoppedLinks.map(([, href]) => href.replace(/&(?:amp|#38);/g, '&'))).toEqual(
+        stoppedSites.length ? [`/sites/?pref=${prefCode}&status=dead`] : [],
+      );
+      for (const site of stoppedSites) {
+        expect(index).not.toContain(`href="${site.url}"`);
       }
+      expect(index).not.toContain('badge-dead');
 
       const citiesAndWards = prefSites.filter((s) =>
         ['city', 'designated_city', 'special_ward'].includes(
@@ -391,6 +405,43 @@ describe('/pref/[code] routes', () => {
           }
         }
       }
+    }
+  });
+
+  it.each([
+    { scenario: 'the only registered site has stopped', visibleSibling: false },
+    { scenario: 'an assembly has one stopped site and one stale site', visibleSibling: true },
+  ])('renders the site index when $scenario', async ({ visibleSibling }) => {
+    const stoppedSite = sites.find((site) => site.id === 'kawasaki-shi');
+    if (!stoppedSite) throw new Error('Kawasaki site required for this fixture');
+    const visibleSite = {
+      ...stoppedSite,
+      id: 'kawasaki-shi-stale-fixture',
+      status: 'stale' as const,
+      url: 'https://example.com/kawasaki/',
+    };
+    const detail = calculatePrefectureDetail(
+      '14',
+      [{ ...stoppedSite, status: 'dead' }, ...(visibleSibling ? [visibleSite] : [])],
+      municipalities,
+    );
+    const index = await container.renderToString(PrefectureSiteIndex, { props: { detail } });
+
+    expect(index).toContain(`神奈川県の掲載サイト（${visibleSibling ? 1 : 0}件）`);
+    expect(index).toContain('停止中のサイトが1件あります。');
+    expect(index.includes('ほかに停止中のサイト')).toBe(visibleSibling);
+    expect(index).toMatch(/href="\/sites\/\?pref=14&(?:amp|#38);status=dead"/);
+    expect(index).not.toContain('まだ登録されていません');
+    expect(index).not.toContain(`href="${stoppedSite.url}"`);
+    expect(index).not.toContain('multiple-links');
+    expect(index).not.toContain('<h4');
+    expect(index.includes('data-site-group')).toBe(visibleSibling);
+    if (visibleSibling) {
+      expect(index).toContain('市（1件）');
+      expect(index).toContain(`href="${visibleSite.url}"`);
+      expect(index).toContain('川崎市');
+      expect(index).toContain('badge badge-stale');
+      expect(index).toContain('更新停止');
     }
   });
 });
