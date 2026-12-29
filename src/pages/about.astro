@@ -8,11 +8,13 @@ import {
 } from '../lib/data';
 import { calculateNationalMetrics, formatPopulation } from '../lib/metrics';
 import {
+  COVERAGE_OPERATOR_NOTE,
   GEO_SOURCE_URL,
   GLOBAL_MAP_JAPAN_URL,
   MUNICIPALITY_GEO_SOURCE_URL,
   N03_TERMS_URL,
   N03_URL,
+  OPERATOR_UNLISTED_LABEL,
   REPO_URL,
   STATUS_LABELS,
   UPSTREAM_DIET_URL,
@@ -32,7 +34,7 @@ const totalMunicipal = formatPopulation(national.totalMunicipalitiesCount);
   <article class="prose">
     <h1>このサイトについて</h1>
     <p>
-      みらい議会マップは、全国の地方議会（都道府県議会・市区町村議会）ごとに立ち上がった「みらい議会」サイトを一覧でまとめ、どれだけの議会・人口をカバーしているかを示す非公式のポータルサイトです。有志が運営しており、チームみらい、および各地方議会の公式サービスではありません。
+      みらい議会マップは、全国の地方議会（都道府県議会・市区町村議会）ごとに立ち上がった「みらい議会」サイトを一覧でまとめ、どれだけの議会・人口をカバーしているかを示す非公式のポータルサイトです。各サイトでは、地方議会の議案や審議内容をAI等も活用してわかりやすく閲覧できます。有志が運営しており、チームみらい、および各地方議会の公式サービスではありません。
     </p>
     <p>
       国会を対象とする<a href={UPSTREAM_DIET_URL} target="_blank" rel="noopener">みらい議会（国会版）</a>は地方議会ではないため、集計には含めていません。
@@ -70,6 +72,7 @@ const totalMunicipal = formatPopulation(national.totalMunicipalitiesCount);
     <p>
       ランキングは人口カバー率の高い順で、同率の場合は自治体数カバー率、次に都道府県コードの順に並べます。1つの市区町村に複数のサイトがある場合、カバー率では1つとして数え、掲載一覧にはすべて載せます。
     </p>
+    <p>{COVERAGE_OPERATOR_NOTE}</p>
 
     <h2>母数</h2>
     <p>
@@ -152,7 +155,7 @@ const totalMunicipal = formatPopulation(national.totalMunicipalitiesCount);
 
     <h2>掲載情報の修正・削除</h2>
     <p>
-      運営者名は各サイトに表示されているものだけを載せています。掲載内容の修正や削除のご希望は、<a
+      運営者名は各サイトに表示されているものだけを載せています。表示が確認できないサイトは「{OPERATOR_UNLISTED_LABEL}」と表記しています。掲載内容の修正や削除のご希望は、<a
         href={`${REPO_URL}/issues`}
         target="_blank"
         rel="noopener">GitHub の Issue</a

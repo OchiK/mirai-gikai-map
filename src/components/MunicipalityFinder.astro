@@ -1,0 +1,293 @@
+---
+import type { MunicipalityFinderItem, MunicipalityListingState } from '../lib/metrics';
+import { EXCLUDED_BADGE_LABEL, LISTING_STATE_LABELS, STATUS_LABELS } from '../lib/site';
+
+interface Props {
+  items: MunicipalityFinderItem[];
+}
+
+const { items } = Astro.props;
+
+type StateKey = 'c' | 'e' | 'i' | 'u';
+const STATE_KEY: Record<MunicipalityListingState, StateKey> = {
+  covered: 'c',
+  excluded: 'e',
+  inactive: 'i',
+  unlisted: 'u',
+};
+
+const prefs: Record<string, string> = {};
+const compactItems: [string, string, string, StateKey][] = [];
+const sitesByCode: Record<string, [string, string, string, boolean][]> = {};
+
+for (const item of items) {
+  if (!prefs[item.prefCode]) prefs[item.prefCode] = item.prefName;
+  compactItems.push([item.code5, item.prefCode, item.name, STATE_KEY[item.listingState]]);
+  if (item.sites.length > 0) {
+    sitesByCode[item.code5] = item.sites.map((s) => [
+      s.name,
+      s.url,
+      STATUS_LABELS[s.status],
+      s.countsForCoverage,
+    ]);
+  }
+}
+
+const config = {
+  prefs,
+  items: compactItems,
+  sites: sitesByCode,
+  labels: {
+    c: LISTING_STATE_LABELS.covered,
+    e: LISTING_STATE_LABELS.excluded,
+    i: LISTING_STATE_LABELS.inactive,
+    u: LISTING_STATE_LABELS.unlisted,
+  },
+  excludedLabel: EXCLUDED_BADGE_LABEL,
+};
+---
+
+<section class="finder card" aria-labelledby="finder-heading" data-municipality-finder>
+  <h2 id="finder-heading" class="finder-heading">自分の市区町村を探す</h2>
+  <label class="finder-field">
+    <span class="visually-hidden">市区町村名または都道府県名</span>
+    <input
+      type="search"
+      placeholder="例：新宿区、伊達市、松川村"
+      autocomplete="off"
+      data-finder-input
+    />
+  </label>
+  <p class="finder-hint" data-finder-status aria-live="polite">
+    全国1,741市区町村から検索できます。同名の自治体は都道府県名とあわせて表示します。
+  </p>
+  <ul class="finder-results" data-finder-results hidden></ul>
+  <noscript>
+    <p class="finder-hint">
+      市区町村の検索には JavaScript が必要です。<a href="/sites/">掲載一覧</a>または下の都道府県ランキングからご確認ください。
+    </p>
+  </noscript>
+  <script type="application/json" data-finder-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  import { searchMunicipalities } from '../lib/finder';
+
+  type StateKey = 'c' | 'e' | 'i' | 'u';
+  interface FinderConfig {
+    prefs: Record<string, string>;
+    items: [string, string, string, StateKey][];
+    sites: Record<string, [string, string, string, boolean][]>;
+    labels: Record<StateKey, string>;
+    excludedLabel: string;
+  }
+
+  const MAX_RESULTS = 12;
+  const DEFAULT_HINT =
+    '全国1,741市区町村から検索できます。同名の自治体は都道府県名とあわせて表示します。';
+
+  const BADGE_CLASS: Record<StateKey, string> = {
+    c: 'badge-active',
+    e: 'badge-excluded',
+    i: 'badge-dead',
+    u: 'badge-no',
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-municipality-finder]');
+  const input = root?.querySelector<HTMLInputElement>('[data-finder-input]');
+  const statusEl = root?.querySelector<HTMLElement>('[data-finder-status]');
+  const resultsEl = root?.querySelector<HTMLUListElement>('[data-finder-results]');
+  const configEl = root?.querySelector('[data-finder-config]');
+
+  if (root && input && statusEl && resultsEl && configEl?.textContent) {
+    const config = JSON.parse(configEl.textContent) as FinderConfig;
+    const searchable = config.items.map(([code5, prefCode, name, state]) => {
+      const prefName = config.prefs[prefCode] ?? prefCode;
+      return { code5, prefCode, prefName, name, state };
+    });
+
+    const render = () => {
+      resultsEl.replaceChildren();
+
+      if (input.value.trim() === '') {
+        resultsEl.hidden = true;
+        statusEl.textContent = DEFAULT_HINT;
+        return;
+      }
+
+      const { matches, wardFallback } = searchMunicipalities(searchable, input.value);
+      if (matches.length === 0) {
+        resultsEl.hidden = true;
+        statusEl.textContent = '該当する市区町村が見つかりませんでした。';
+        return;
+      }
+
+      const shown = matches.slice(0, MAX_RESULTS);
+      if (wardFallback) {
+        statusEl.textContent = '政令指定都市の行政区には議会がないため、市を表示しています。';
+      } else if (matches.length > MAX_RESULTS) {
+        statusEl.textContent = `全 ${matches.length} 件中 ${MAX_RESULTS} 件を表示中。都道府県名も入力して絞り込めます。`;
+      } else {
+        statusEl.textContent = `${matches.length} 件の市区町村が見つかりました。`;
+      }
+
+      for (const entry of shown) {
+        const li = document.createElement('li');
+        li.className = 'finder-item';
+
+        const header = document.createElement('div');
+        header.className = 'finder-item-head';
+        const title = document.createElement('span');
+        title.className = 'finder-item-name';
+        title.textContent = `${entry.prefName} ${entry.name}`;
+        const badge = document.createElement('span');
+        badge.className = `badge ${BADGE_CLASS[entry.state]}`;
+        badge.textContent = config.labels[entry.state];
+        header.append(title, badge);
+        li.append(header);
+
+        const siteRows = config.sites[entry.code5] ?? [];
+        if (siteRows.length > 0) {
+          const siteList = document.createElement('ul');
+          siteList.className = 'finder-sites';
+          for (const [siteName, url, statusLabel, countsForCoverage] of siteRows) {
+            const siteLi = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = `${siteName} ↗`;
+            siteLi.append(link);
+            if (!countsForCoverage || statusLabel !== '稼働中') {
+              const tags: string[] = [];
+              if (statusLabel !== '稼働中') tags.push(statusLabel);
+              if (!countsForCoverage) tags.push(config.excludedLabel);
+              const note = document.createElement('span');
+              note.className = 'finder-site-note';
+              note.textContent = `（${tags.join('・')}）`;
+              siteLi.append(note);
+            }
+            siteList.append(siteLi);
+          }
+          li.append(siteList);
+        } else {
+          const emptyNote = document.createElement('p');
+          emptyNote.className = 'finder-empty-note';
+          emptyNote.textContent = 'まだ掲載されていません。';
+          li.append(emptyNote);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'finder-actions';
+        const prefLink = document.createElement('a');
+        prefLink.href = `/pref/${entry.prefCode}/`;
+        prefLink.textContent = `${entry.prefName}の状況 →`;
+        actions.append(prefLink);
+
+        if (entry.state !== 'c') {
+          const submitLink = document.createElement('a');
+          submitLink.href = `/submit/?pref=${entry.prefCode}`;
+          submitLink.textContent =
+            entry.state === 'u' ? 'この自治体のサイトを登録申請' : '登録申請';
+          actions.append(submitLink);
+        }
+
+        li.append(actions);
+        resultsEl.append(li);
+      }
+
+      resultsEl.hidden = false;
+    };
+
+    input.addEventListener('input', render);
+  }
+</script>
+
+<style>
+  .finder {
+    padding: 1rem 1.25rem;
+  }
+
+  .finder-heading {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .finder-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-muted);
+    border-radius: 8px;
+  }
+
+  .finder-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  .finder-results {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .finder-results[hidden] {
+    display: none;
+  }
+
+  .finder :global(.finder-item) {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+  }
+
+  .finder :global(.finder-item-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+  }
+
+  .finder :global(.finder-item-name) {
+    font-weight: 700;
+  }
+
+  .finder :global(.finder-sites) {
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .finder :global(.finder-site-note),
+  .finder :global(.finder-empty-note) {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  .finder :global(.finder-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

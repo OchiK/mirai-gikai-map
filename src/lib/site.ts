@@ -24,6 +24,20 @@ export const LEVEL_LABELS = {
   municipal: '市区町村議会',
 } as const;
 
+export const LISTING_STATE_LABELS = {
+  covered: '集計対象の掲載あり',
+  excluded: '掲載あり（集計対象外）',
+  inactive: '掲載あり（停止・準備中）',
+  unlisted: '掲載なし',
+} as const;
+
+export const COVERAGE_OPERATOR_NOTE =
+  'カバー率は、集計対象の掲載サイトがある市区町村をもとに算出しています。同じ運営者が複数のサイトを運営する場合があります。';
+
+export const OPERATOR_UNLISTED_LABEL = '運営者情報の掲載なし';
+
+export const EXCLUDED_BADGE_LABEL = '集計対象外';
+
 type Bounds = [[number, number], [number, number]];
 
 /**

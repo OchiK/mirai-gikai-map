@@ -10,7 +10,15 @@ import {
   formatPercent,
   formatPopulation,
 } from '../../lib/metrics';
-import { ISLAND_VIEWS, REGISTER_ISSUE_URL, STATUS_LABELS, UPSTREAM_REPO_URL } from '../../lib/site';
+import {
+  EXCLUDED_BADGE_LABEL,
+  ISLAND_VIEWS,
+  LISTING_STATE_LABELS,
+  OPERATOR_UNLISTED_LABEL,
+  REGISTER_ISSUE_URL,
+  STATUS_LABELS,
+  UPSTREAM_REPO_URL,
+} from '../../lib/site';
 
 export function getStaticPaths() {
   return loadMunicipalities('data/municipalities.csv')
@@ -24,7 +32,14 @@ const municipalities = loadMunicipalities('data/municipalities.csv');
 const detail = calculatePrefectureDetail(code, sites, municipalities);
 if (!detail) throw new Error(`Unknown prefecture code: ${code}`);
 
-const { metrics: m, prefecturalSites, covered, uncovered } = detail;
+const {
+  metrics: m,
+  prefecturalSites,
+  otherPrefecturalSites,
+  prefecturalListingState,
+  covered,
+  uncovered,
+} = detail;
 const assemblies = new Map(municipalities.map((x) => [x.code5, x]));
 const ctaHref = `/submit/?pref=${code}`;
 
@@ -41,7 +56,13 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
   name: row.municipality.name,
   population: formatPopulation(row.municipality.population),
   covered: row.covered,
-  sites: row.sites.map((s) => ({ name: s.name, url: s.url, status: STATUS_LABELS[s.status] })),
+  listingState: row.listingState,
+  sites: row.sites.map((s) => ({
+    name: s.name,
+    url: s.url,
+    status: STATUS_LABELS[s.status],
+    countsForCoverage: s.countsForCoverage,
+  })),
 }));
 ---
 
@@ -99,7 +120,7 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
                     <span aria-hidden="true"> ↗</span>
                   </a>
                   <span class="pref-site-url">{s.url.replace(/^https:\/\//, '').replace(/\/$/, '')}</span>
-                  {(s.operator || s.operatorX) && (
+                  {s.operator || s.operatorX ? (
                     <span class="pref-site-operator">
                       運営：
                       {s.operator ??
@@ -109,7 +130,31 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
                           </a>
                         ))}
                     </span>
+                  ) : (
+                    <span class="pref-site-operator">運営：{OPERATOR_UNLISTED_LABEL}</span>
                   )}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : otherPrefecturalSites.length > 0 ? (
+          <>
+            <p class="metric-value">
+              <span class="badge badge-no" data-prefectural-state={prefecturalListingState}>
+                {LISTING_STATE_LABELS[prefecturalListingState]}
+              </span>
+            </p>
+            <ul class="pref-site-links">
+              {otherPrefecturalSites.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener">
+                    {s.name}
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                  <span class="pref-site-operator">
+                    （{STATUS_LABELS[s.status]}
+                    {!s.countsForCoverage && `・${EXCLUDED_BADGE_LABEL}`}）
+                  </span>
                 </li>
               ))}
             </ul>
@@ -154,7 +199,7 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
     )
   }
 
-  <h2 class="section-title" id="covered">みらい議会がある市区町村（{covered.length}）</h2>
+  <h2 class="section-title" id="covered">集計対象の掲載サイトがある市区町村（{covered.length}）</h2>
   {
     covered.length > 0 ? (
       <ul class="muni-list" data-covered-list>
@@ -178,22 +223,42 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
     )
   }
 
-  <h2 class="section-title" id="uncovered">まだない市区町村</h2>
-  <details class="card uncovered">
-    <summary>
-      {uncovered.length} 市区町村の一覧を表示
-    </summary>
-    <ul class="muni-list" data-uncovered-list>
-      {
-        uncovered.map((row) => (
-          <li>
-            <span class="muni-name">{row.municipality.name}</span>
-            <span class="muni-pop num">{formatPopulation(row.municipality.population)} 人</span>
-          </li>
-        ))
-      }
-    </ul>
-  </details>
+  <h2 class="section-title" id="uncovered">集計対象のサイトがない市区町村</h2>
+  {
+    uncovered.length === 0 ? (
+      <p class="empty" data-all-covered>
+        すべての市区町村に集計対象の掲載サイトがあります。
+      </p>
+    ) : (
+      <details class="card uncovered">
+        <summary>
+          {uncovered.length} 市区町村の一覧を表示
+        </summary>
+        <ul class="muni-list" data-uncovered-list>
+          {uncovered.map((row) => (
+            <li data-listing-state={row.listingState}>
+              <span class="muni-name">
+                {row.municipality.name}
+                {row.sites.map((s) => (
+                  <span class="muni-site-note">
+                    <a class="muni-site" href={s.url} target="_blank" rel="noopener">
+                      {s.name}
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
+                    <span class="muni-state-label">
+                      （{STATUS_LABELS[s.status]}
+                      {!s.countsForCoverage && `・${EXCLUDED_BADGE_LABEL}`}）
+                    </span>
+                  </span>
+                ))}
+              </span>
+              <span class="muni-pop num">{formatPopulation(row.municipality.population)} 人</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
 
   <aside class="card cta" aria-labelledby="cta-heading">
     <h2 id="cta-heading">あなたの街のみらい議会を立ち上げよう</h2>
@@ -353,6 +418,16 @@ const mapData: MunicipalityMapDatum[] = detail.municipalities.map((row) => ({
   .muni-site {
     display: block;
     font-size: 0.8rem;
+  }
+
+  .muni-site-note {
+    display: block;
+  }
+
+  .muni-state-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-muted);
   }
 
   .muni-pop {

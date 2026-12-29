@@ -1,6 +1,7 @@
 ---
 import CoverageMap from '../components/Map.astro';
 import MetricCards from '../components/MetricCards.astro';
+import MunicipalityFinder from '../components/MunicipalityFinder.astro';
 import RankingTable from '../components/RankingTable.astro';
 import SiteCard from '../components/SiteCard.astro';
 import Layout from '../layouts/Layout.astro';
@@ -12,11 +13,13 @@ import {
   loadSites,
 } from '../lib/data';
 import {
+  buildMunicipalityFinderData,
   calculateNationalMetrics,
   calculatePrefectureMetrics,
   formatPercent,
+  summarizeRecentAdditions,
 } from '../lib/metrics';
-import { SITE_TITLE, ZENKOKU_GIKAI_URL } from '../lib/site';
+import { COVERAGE_OPERATOR_NOTE, SITE_TITLE, ZENKOKU_GIKAI_URL } from '../lib/site';
 
 const sites = loadSites('data/sites.yaml');
 const municipalities = loadMunicipalities('data/municipalities.csv');
@@ -33,23 +36,30 @@ const description = `${SITE_TITLE}は、全国の地方議会の「みらい議�
 const prefectures = calculatePrefectureMetrics(sites, municipalities);
 const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
 
-// Newest added_on first; among equal dates, entries later in sites.yaml count as newer.
-const recentSites = sites
-  .map((site, index) => ({ site, index }))
-  .sort((a, b) => b.site.addedOn.localeCompare(a.site.addedOn) || b.index - a.index)
-  .slice(0, 5)
-  .map(({ site }) => site);
+const finderItems = buildMunicipalityFinderData(sites, municipalities);
+const recent = summarizeRecentAdditions(sites, municipalities, 5);
+const recentSites = recent.featuredSites;
+const breakdownTop = recent.latestBatchBreakdown
+  .slice(0, 4)
+  .map((row) => `${row.prefName}${row.count}`)
+  .join('・');
+const breakdownText = recent.latestBatchBreakdown.length > 4 ? `${breakdownTop}ほか` : breakdownTop;
 ---
 
 <Layout description={description} jsonLd={[buildWebSite(origin), dataset]}>
   <section class="hero">
     <h1>{SITE_TITLE}</h1>
-    <p>{SITE_TITLE}は、全国の地方議会ごとに立ち上がった「みらい議会」サイトをまとめた、有志による非公式の一覧です。開設状況と人口カバー率を地図とランキングで可視化しています。</p>
+    <p>{SITE_TITLE}は、全国の地方議会ごとに立ち上がった「みらい議会」サイト（議会の議案や審議内容をわかりやすく見られる有志のサイト）をまとめた、非公式の一覧です。開設状況と人口カバー率を地図とランキングで可視化しています。</p>
   </section>
 
   <h2 class="visually-hidden">全国の状況</h2>
   <MetricCards metrics={national} />
-  <p>掲載データ更新日：<time datetime={registryUpdatedOn}>{formatRegistryDate(registryUpdatedOn)}</time></p>
+  <p class="metric-meta">掲載データ更新日：<time datetime={registryUpdatedOn}>{formatRegistryDate(registryUpdatedOn)}</time></p>
+  <p class="metric-note-line">{COVERAGE_OPERATOR_NOTE}</p>
+
+  <div class="finder-wrap">
+    <MunicipalityFinder items={finderItems} />
+  </div>
 
   <div class="map-wrap">
     <CoverageMap prefectures={prefectures} />
@@ -62,6 +72,13 @@ const recentSites = sites
   <RankingTable prefectures={prefectures} />
 
   <h2 class="section-title">最近追加されたサイト</h2>
+  {
+    recent.latestBatchCount > 1 && (
+      <p class="section-lead" data-recent-summary>
+        {formatRegistryDate(recent.latestAddedOn)}掲載分：{recent.latestBatchPrefectureCount}都道府県、{recent.latestBatchCount}サイト（{breakdownText}）。以下は都道府県ごとの抜粋です。
+      </p>
+    )
+  }
   <ul class="recent-grid">
     {
       recentSites.map((site) => (
@@ -110,6 +127,19 @@ const recentSites = sites
     max-width: 60ch;
   }
 
+  .metric-meta {
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .metric-note-line {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    max-width: 75ch;
+  }
+
+  .finder-wrap,
   .map-wrap {
     margin-top: 1.5rem;
   }

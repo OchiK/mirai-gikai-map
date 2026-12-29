@@ -1,6 +1,11 @@
 ---
 import type { Municipality, SiteEntry } from '../lib/metrics';
-import { LEVEL_LABELS, STATUS_LABELS } from '../lib/site';
+import {
+  EXCLUDED_BADGE_LABEL,
+  LEVEL_LABELS,
+  OPERATOR_UNLISTED_LABEL,
+  STATUS_LABELS,
+} from '../lib/site';
 
 interface Props {
   site: SiteEntry;
@@ -18,6 +23,7 @@ const displayUrl = site.url.replace(/^https:\/\//, '').replace(/\/$/, '');
   <div class="site-badges">
     <span class={`badge badge-${site.assemblyLevel}`}>{LEVEL_LABELS[site.assemblyLevel]}</span>
     <span class={`badge badge-${site.status}`}>{STATUS_LABELS[site.status]}</span>
+    {!site.countsForCoverage && <span class="badge badge-excluded">{EXCLUDED_BADGE_LABEL}</span>}
   </div>
   <h3 class="site-name">{site.name}</h3>
   <p class="site-location">
@@ -50,7 +56,7 @@ const displayUrl = site.url.replace(/^https:\/\//, '').replace(/\/$/, '');
       )
     }
     {
-      (site.operator || site.operatorX) && (
+      site.operator || site.operatorX ? (
         <li class="site-operator">
           運営：
           {site.operator && <span>{site.operator}</span>}
@@ -60,6 +66,8 @@ const displayUrl = site.url.replace(/^https:\/\//, '').replace(/\/$/, '');
             </a>
           )}
         </li>
+      ) : (
+        <li class="site-operator">運営：{OPERATOR_UNLISTED_LABEL}</li>
       )
     }
   </ul>

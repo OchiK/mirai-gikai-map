@@ -218,17 +218,34 @@ export function calculatePrefectureMetrics(
   return result;
 }
 
+export type MunicipalityListingState = 'covered' | 'excluded' | 'inactive' | 'unlisted';
+
+/**
+ * Classifies an assembly's listing state from the sites registered for that assembly.
+ * Precedence: covered > excluded (active/stale but countsForCoverage=false) > inactive > unlisted.
+ */
+export function getMunicipalityListingState(sites: SiteEntry[]): MunicipalityListingState {
+  if (sites.some((s) => countsTowardCoverageNow(s))) return 'covered';
+  if (sites.some((s) => isCoveredStatus(s.status) && !s.countsForCoverage)) return 'excluded';
+  if (sites.length > 0) return 'inactive';
+  return 'unlisted';
+}
+
 export interface MunicipalityCoverage {
   municipality: Municipality;
   /** Every registered site for this assembly, regardless of status. */
   sites: SiteEntry[];
   covered: boolean;
+  listingState: MunicipalityListingState;
 }
 
 export interface PrefectureDetail {
   metrics: PrefectureMetrics;
   /** Coverage-eligible active/stale sites for the prefectural assembly. */
   prefecturalSites: SiteEntry[];
+  /** Prefectural-assembly sites that do not count: excluded, stopped, or in preparation. */
+  otherPrefecturalSites: SiteEntry[];
+  prefecturalListingState: MunicipalityListingState;
   /** All municipalities in code order. */
   municipalities: MunicipalityCoverage[];
   covered: MunicipalityCoverage[];
@@ -257,24 +274,214 @@ export function calculatePrefectureDetail(
     .filter((m) => m.prefCode === prefCode)
     .sort((a, b) => a.code5.localeCompare(b.code5));
 
-  const rows = munis.map((municipality) => ({
-    municipality,
-    sites: prefSites.filter(
+  const rows = munis.map((municipality) => {
+    const muniSites = prefSites.filter(
       (s) => s.assemblyLevel === 'municipal' && s.assemblyCode5 === municipality.code5,
-    ),
-    covered: coveredCodes.has(municipality.code5),
-  }));
+    );
+    return {
+      municipality,
+      sites: muniSites,
+      covered: coveredCodes.has(municipality.code5),
+      listingState: getMunicipalityListingState(muniSites),
+    };
+  });
+
+  const allPrefecturalSites = prefSites.filter((s) => s.assemblyLevel === 'prefectural');
 
   return {
     metrics,
-    prefecturalSites: prefSites.filter(
-      (s) => s.assemblyLevel === 'prefectural' && s.countsForCoverage && isCoveredStatus(s.status),
-    ),
+    prefecturalSites: allPrefecturalSites.filter(countsTowardCoverageNow),
+    otherPrefecturalSites: allPrefecturalSites.filter((s) => !countsTowardCoverageNow(s)),
+    prefecturalListingState: getMunicipalityListingState(allPrefecturalSites),
     municipalities: rows,
     covered: rows.filter((r) => r.covered),
     uncovered: rows.filter((r) => !r.covered),
     sites: prefSites,
   };
+}
+
+export interface MunicipalityFinderSite {
+  name: string;
+  url: string;
+  status: SiteStatus;
+  countsForCoverage: boolean;
+}
+
+export interface MunicipalityFinderItem {
+  code5: string;
+  prefCode: string;
+  prefName: string;
+  name: string;
+  listingState: MunicipalityListingState;
+  sites: MunicipalityFinderSite[];
+}
+
+/**
+ * Builds the complete list of municipal assemblies for the homepage finder,
+ * including listing state and any registered municipal-level sites.
+ */
+export function buildMunicipalityFinderData(
+  sites: SiteEntry[],
+  municipalities: Municipality[],
+): MunicipalityFinderItem[] {
+  const sitesByCode = new Map<string, SiteEntry[]>();
+  for (const site of sites) {
+    if (site.assemblyLevel !== 'municipal') continue;
+    const list = sitesByCode.get(site.assemblyCode5) ?? [];
+    list.push(site);
+    sitesByCode.set(site.assemblyCode5, list);
+  }
+
+  return onlyMunicipal(municipalities)
+    .sort((a, b) => a.code5.localeCompare(b.code5))
+    .map((m) => {
+      const muniSites = sitesByCode.get(m.code5) ?? [];
+      return {
+        code5: m.code5,
+        prefCode: m.prefCode,
+        prefName: m.prefName,
+        name: m.name,
+        listingState: getMunicipalityListingState(muniSites),
+        sites: muniSites.map((s) => ({
+          name: s.name,
+          url: s.url,
+          status: s.status,
+          countsForCoverage: s.countsForCoverage,
+        })),
+      };
+    });
+}
+
+export interface RecentBatchPrefecture {
+  prefCode: string;
+  prefName: string;
+  count: number;
+}
+
+export interface RecentAdditionsSummary {
+  latestAddedOn: string;
+  latestBatchCount: number;
+  latestBatchPrefectureCount: number;
+  latestBatchBreakdown: RecentBatchPrefecture[];
+  featuredSites: SiteEntry[];
+}
+
+/**
+ * Summarizes the most recent added_on batch and selects featured sites round-robin
+ * across prefectures so large single-date imports stay representative.
+ */
+export function summarizeRecentAdditions(
+  sites: SiteEntry[],
+  municipalities: Municipality[],
+  limit = 5,
+): RecentAdditionsSummary {
+  if (sites.length === 0) {
+    return {
+      latestAddedOn: '',
+      latestBatchCount: 0,
+      latestBatchPrefectureCount: 0,
+      latestBatchBreakdown: [],
+      featuredSites: [],
+    };
+  }
+
+  const prefNames = new Map<string, string>();
+  for (const m of municipalities) {
+    if (!prefNames.has(m.prefCode)) prefNames.set(m.prefCode, m.prefName);
+  }
+
+  const sorted = sites
+    .map((site, index) => ({ site, index }))
+    .sort((a, b) => b.site.addedOn.localeCompare(a.site.addedOn) || b.index - a.index);
+
+  const latestAddedOn = sorted[0].site.addedOn;
+  const latestBatch = sorted.filter((entry) => entry.site.addedOn === latestAddedOn);
+  const batchCounts = new Map<string, number>();
+  for (const { site } of latestBatch) {
+    const prefCode = site.assemblyCode5.slice(0, 2);
+    batchCounts.set(prefCode, (batchCounts.get(prefCode) ?? 0) + 1);
+  }
+
+  const latestBatchBreakdown: RecentBatchPrefecture[] = [...batchCounts.entries()]
+    .map(([prefCode, count]) => ({
+      prefCode,
+      prefName: prefNames.get(prefCode) ?? prefCode,
+      count,
+    }))
+    .sort((a, b) => b.count - a.count || a.prefCode.localeCompare(b.prefCode));
+
+  const byDate = new Map<string, { site: SiteEntry; index: number }[]>();
+  for (const entry of sorted) {
+    const list = byDate.get(entry.site.addedOn) ?? [];
+    list.push(entry);
+    byDate.set(entry.site.addedOn, list);
+  }
+
+  const featuredSites: SiteEntry[] = [];
+  for (const entries of byDate.values()) {
+    if (featuredSites.length >= limit) break;
+    const byPref = new Map<string, SiteEntry[]>();
+    for (const { site } of entries) {
+      const prefCode = site.assemblyCode5.slice(0, 2);
+      const list = byPref.get(prefCode) ?? [];
+      list.push(site);
+      byPref.set(prefCode, list);
+    }
+    const groups = [...byPref.entries()]
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .map(([, list]) => list);
+
+    let round = 0;
+    while (featuredSites.length < limit) {
+      let pickedAny = false;
+      for (const group of groups) {
+        if (round < group.length) {
+          featuredSites.push(group[round]);
+          pickedAny = true;
+          if (featuredSites.length >= limit) break;
+        }
+      }
+      if (!pickedAny) break;
+      round += 1;
+    }
+  }
+
+  return {
+    latestAddedOn,
+    latestBatchCount: latestBatch.length,
+    latestBatchPrefectureCount: latestBatchBreakdown.length,
+    latestBatchBreakdown,
+    featuredSites,
+  };
+}
+
+export interface PrefectureSiteCount {
+  prefCode: string;
+  prefName: string;
+  count: number;
+}
+
+/** Counts registered sites per prefecture (prefectures with count > 0, ordered by prefCode asc). */
+export function countSitesByPrefecture(
+  sites: SiteEntry[],
+  municipalities: Municipality[],
+): PrefectureSiteCount[] {
+  const prefNames = new Map<string, string>();
+  for (const m of municipalities) {
+    if (!prefNames.has(m.prefCode)) prefNames.set(m.prefCode, m.prefName);
+  }
+  const counts = new Map<string, number>();
+  for (const site of sites) {
+    const prefCode = site.assemblyCode5.slice(0, 2);
+    counts.set(prefCode, (counts.get(prefCode) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([prefCode, count]) => ({
+      prefCode,
+      prefName: prefNames.get(prefCode) ?? prefCode,
+      count,
+    }))
+    .sort((a, b) => a.prefCode.localeCompare(b.prefCode));
 }
 
 /** 0.1234 -> "12.3%" */

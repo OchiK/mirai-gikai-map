@@ -21,10 +21,10 @@ const mapData = prefectures.map((p) => ({
 }));
 
 // Color stops per metric: [rate, color]. Rates above the last stop use the last color.
-const RAMP = ['#fde68a', '#fbbf24', '#f97316', '#db2777', '#7e22ce'];
+const RAMP = ['#fef3c7', '#fcd34d', '#fb923c', '#f43f5e', '#c026d3', '#581c87'];
 const STOPS = {
-  pop: [0, 0.05, 0.1, 0.2, 0.4],
-  muni: [0, 0.02, 0.05, 0.1, 0.2],
+  pop: [0, 0.05, 0.15, 0.4, 0.75, 1],
+  muni: [0, 0.02, 0.05, 0.12, 0.4, 1],
 };
 const legend = {
   pop: STOPS.pop.map((s) => formatPercent(s, 0)),
@@ -54,13 +54,16 @@ const config = { data: mapData, ramp: RAMP, stops: STOPS, legend };
   </div>
 
   <div class="legend">
-    <span class="legend-item"><span class="swatch swatch-zero"></span>0%（未開設）</span>
-    <span class="legend-ramp">
-      {RAMP.map((c) => <span class="swatch" style={`background:${c}`} />)}
-    </span>
-    <span class="legend-labels num" data-legend-labels>
-      濃いほど高い（{legend.pop.at(-1)}以上は最も濃い色）
-    </span>
+    <span class="legend-item"><span class="swatch swatch-zero"></span>0%（集計対象の掲載なし）</span>
+    <div class="legend-scale">
+      <div class="legend-ramp">
+        {RAMP.map((c) => <span class="swatch" style={`background:${c}`} />)}
+      </div>
+      <div class="legend-ticks num" data-legend-ticks>
+        {legend.pop.map((label) => <span data-legend-tick>{label}</span>)}
+      </div>
+    </div>
+    <span class="legend-labels">濃いほど高い（不均等目盛）</span>
   </div>
   <noscript><p>地図の表示には JavaScript が必要です。下のランキング表もご覧ください。</p></noscript>
 
@@ -274,13 +277,15 @@ const config = { data: mapData, ramp: RAMP, stops: STOPS, legend };
     };
     darkQuery.addEventListener('change', applyTheme);
 
-    const legendLabels = root.querySelector<HTMLElement>('[data-legend-labels]');
+    const legendTicks = [...root.querySelectorAll<HTMLElement>('[data-legend-tick]')];
     const metricButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-metric]')];
     for (const button of metricButtons) {
       button.addEventListener('click', () => {
         metric = button.dataset.metric as MetricKey;
         for (const b of metricButtons) b.setAttribute('aria-pressed', String(b === button));
-        if (legendLabels) legendLabels.textContent = `濃いほど高い（${config.legend[metric].at(-1)}以上は最も濃い色）`;
+        legendTicks.forEach((tick, i) => {
+          tick.textContent = config.legend[metric][i] ?? '';
+        });
         hideTooltip();
         applyTheme();
       });
@@ -411,13 +416,30 @@ const config = { data: mapData, ramp: RAMP, stops: STOPS, legend };
     gap: 0.35rem;
   }
 
+  .legend-scale {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
   .legend-ramp {
+    display: inline-flex;
+    align-items: center;
     gap: 0;
+  }
+
+  .legend-ticks {
+    display: grid;
+    grid-template-columns: repeat(6, 2.25rem);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--color-muted);
   }
 
   .swatch {
     display: inline-block;
-    width: 1.5rem;
+    width: 2.25rem;
     height: 0.8rem;
   }
 

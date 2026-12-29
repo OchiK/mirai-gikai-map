@@ -5,17 +5,21 @@ import {
   type SiteEntry,
   TOTAL_MUNICIPALITIES_NATIONAL,
   TOTAL_PREFECTURES_NATIONAL,
+  buildMunicipalityFinderData,
   calculateNationalMetrics,
   calculatePrefectureDetail,
   calculatePrefectureMetrics,
   calculateSiteCounts,
   computeRate,
+  countSitesByPrefecture,
   countsTowardCoverageNow,
   formatPercent,
   formatPopulation,
   getCoveredAssemblyCodes,
+  getMunicipalityListingState,
   isCoveredStatus,
   positionSites,
+  summarizeRecentAdditions,
 } from '../src/lib/metrics';
 
 const muni = (
@@ -292,8 +296,10 @@ describe('calculatePrefectureDetail', () => {
     expect(detail?.covered.map((r) => r.municipality.code5)).toEqual(['01003']);
     expect(detail?.uncovered.map((r) => r.municipality.code5)).toEqual(['01001', '01002']);
     expect(detail?.covered[0]?.sites.map((s) => s.id)).toEqual(['a', 'b']);
+    expect(detail?.covered[0]?.listingState).toBe('covered');
     // Non-covering sites are still listed for their municipality.
     expect(detail?.uncovered[0]?.sites.map((s) => s.id)).toEqual(['c']);
+    expect(detail?.uncovered.map((r) => r.listingState)).toEqual(['inactive', 'excluded']);
     expect(detail?.sites.map((s) => s.id)).toEqual(['a', 'b', 'c', 'd']);
     expect(detail?.municipalities).toHaveLength(3);
   });
@@ -317,8 +323,18 @@ describe('calculatePrefectureDetail', () => {
       MUNIS,
     );
     expect(detail?.prefecturalSites.map((s) => s.id)).toEqual(['p1']);
+    expect(detail?.otherPrefecturalSites.map((s) => s.id)).toEqual(['p2', 'p3']);
+    expect(detail?.prefecturalListingState).toBe('covered');
     expect(detail?.metrics.hasPrefecturalAssembly).toBe(true);
     expect(detail?.covered).toHaveLength(0);
+  });
+
+  it('classifies a stopped prefectural site as inactive and no site as unlisted', () => {
+    const stopped = [site('p', '01000', 'dead', 'prefectural')];
+    expect(calculatePrefectureDetail('01', stopped, MUNIS)?.prefecturalListingState).toBe(
+      'inactive',
+    );
+    expect(calculatePrefectureDetail('01', [], MUNIS)?.prefecturalListingState).toBe('unlisted');
   });
 });
 
@@ -342,5 +358,103 @@ describe('generated data files', () => {
     const sites = loadSites('data/sites.yaml');
     expect(sites.length).toBeGreaterThan(0);
     for (const s of sites) expect(codes.has(s.assemblyCode5)).toBe(true);
+  });
+});
+
+describe('listing state, finder, recent batch, and prefecture counts', () => {
+  it('classifies listing states with covered > excluded > inactive > unlisted precedence', () => {
+    expect(getMunicipalityListingState([])).toBe('unlisted');
+    expect(getMunicipalityListingState([site('d', '01001', 'dead')])).toBe('inactive');
+    expect(getMunicipalityListingState([site('b', '01001', 'building')])).toBe('inactive');
+    expect(
+      getMunicipalityListingState([
+        site('d', '01001', 'dead'),
+        site('e', '01001', 'active', 'municipal', false),
+      ]),
+    ).toBe('excluded');
+    expect(
+      getMunicipalityListingState([
+        site('s', '01001', 'stale', 'municipal', false),
+        site('d', '01001', 'dead'),
+      ]),
+    ).toBe('excluded');
+    expect(
+      getMunicipalityListingState([
+        site('e', '01001', 'active', 'municipal', false),
+        site('d', '01001', 'dead'),
+        site('c', '01001', 'stale'),
+      ]),
+    ).toBe('covered');
+  });
+
+  it('builds finder data for all 1,741 municipalities with leading zeros and duplicate names', () => {
+    const munis = loadMunicipalities('data/municipalities.csv');
+    const sites = loadSites('data/sites.yaml');
+    const finder = buildMunicipalityFinderData(sites, munis);
+    expect(finder).toHaveLength(TOTAL_MUNICIPALITIES_NATIONAL);
+    expect(finder[0]?.code5).toBe('01100');
+
+    const dates = finder.filter((item) => item.name === '伊達市');
+    expect(dates.map((item) => `${item.prefName}:${item.code5}`).sort()).toEqual([
+      '北海道:01233',
+      '福島県:07213',
+    ]);
+
+    expect(finder.find((item) => item.code5 === '20482')?.listingState).toBe('excluded');
+    expect(finder.find((item) => item.code5 === '14130')?.listingState).toBe('inactive');
+    expect(finder.find((item) => item.code5 === '13104')?.listingState).toBe('covered');
+    // Prefectural sites never appear under municipal finder entries.
+    expect(finder.some((item) => item.code5 === '13000')).toBe(false);
+  });
+
+  it('summarizes recent additions round-robin across prefectures', () => {
+    const empty = summarizeRecentAdditions([], MUNIS);
+    expect(empty.latestAddedOn).toBe('');
+    expect(empty.latestBatchCount).toBe(0);
+    expect(empty.featuredSites).toEqual([]);
+
+    const synthetic = [
+      { ...site('old', '03001'), addedOn: '2026-10-01' },
+      { ...site('p1-a', '01001'), addedOn: '2026-11-01' },
+      { ...site('p1-b', '01002'), addedOn: '2026-11-01' },
+      { ...site('p1-c', '01003'), addedOn: '2026-11-01' },
+      { ...site('p2-a', '02001'), addedOn: '2026-11-01' },
+    ];
+    const summary = summarizeRecentAdditions(synthetic, MUNIS, 5);
+    expect(summary.latestAddedOn).toBe('2026-11-01');
+    expect(summary.latestBatchCount).toBe(4);
+    expect(summary.latestBatchPrefectureCount).toBe(2);
+    expect(summary.latestBatchBreakdown).toEqual([
+      { prefCode: '01', prefName: 'P01', count: 3 },
+      { prefCode: '02', prefName: 'P02', count: 1 },
+    ]);
+    expect(summary.featuredSites.map((s) => s.id)).toEqual(['p1-c', 'p2-a', 'p1-b', 'p1-a', 'old']);
+  });
+
+  it('summarizes the live 2026-12-27 batch across 7 prefectures and 164 sites', () => {
+    const munis = loadMunicipalities('data/municipalities.csv');
+    const sites = loadSites('data/sites.yaml');
+    const summary = summarizeRecentAdditions(sites, munis, 5);
+    expect(summary.latestAddedOn).toBe('2026-12-27');
+    expect(summary.latestBatchCount).toBe(164);
+    expect(summary.latestBatchPrefectureCount).toBe(7);
+    expect(summary.featuredSites).toHaveLength(5);
+    const featuredPrefs = new Set(summary.featuredSites.map((s) => s.assemblyCode5.slice(0, 2)));
+    expect(featuredPrefs.size).toBe(5);
+  });
+
+  it('counts registered sites by prefecture in ascending prefCode order', () => {
+    const munis = loadMunicipalities('data/municipalities.csv');
+    const sites = loadSites('data/sites.yaml');
+    const counts = countSitesByPrefecture(sites, munis);
+    expect(counts.reduce((acc, row) => acc + row.count, 0)).toBe(sites.length);
+    expect(counts.every((row) => row.count > 0)).toBe(true);
+    const codes = counts.map((row) => row.prefCode);
+    expect(codes).toEqual([...codes].sort());
+    expect(counts.find((row) => row.prefCode === '23')).toEqual({
+      prefCode: '23',
+      prefName: '愛知県',
+      count: 52,
+    });
   });
 });

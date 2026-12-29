@@ -12,19 +12,19 @@ const cards = [
     label: '市区町村議会のカバー数',
     value: `${formatPopulation(m.coveredMunicipalitiesCount)} / ${formatPopulation(m.totalMunicipalitiesCount)}`,
     sub: formatPercent(m.municipalCoverageRate),
-    note: '市区町村議会（特別区を含む）のうち、みらい議会がある議会の数',
+    note: '市区町村議会（特別区を含む）のうち、集計対象の掲載サイトがある議会の数',
   },
   {
     label: '人口カバー率',
     value: formatPercent(m.populationCoverageRate),
     sub: `${formatPopulation(m.coveredPopulation)} / ${formatPopulation(m.totalPopulation)} 人`,
-    note: 'みらい議会がある市区町村に住む人の割合',
+    note: '集計対象の掲載サイトがある市区町村に住む人の割合',
   },
   {
     label: '都道府県議会',
     value: `${m.coveredPrefecturalAssembliesCount} / ${m.totalPrefecturalAssembliesCount}`,
     sub: '都道府県',
-    note: 'みらい議会がある都道府県議会の数',
+    note: '集計対象の掲載サイトがある都道府県議会の数',
   },
 ];
 ---

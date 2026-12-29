@@ -1,12 +1,14 @@
 ---
-import { N03_URL } from '../lib/site';
+import type { MunicipalityListingState } from '../lib/metrics';
+import { LISTING_STATE_LABELS, N03_URL } from '../lib/site';
 
 export interface MunicipalityMapDatum {
   code5: string;
   name: string;
   population: string;
   covered: boolean;
-  sites: { name: string; url: string; status: string }[];
+  listingState: MunicipalityListingState;
+  sites: { name: string; url: string; status: string; countsForCoverage: boolean }[];
 }
 
 export interface IslandView {
@@ -24,7 +26,14 @@ interface Props {
 }
 
 const { prefCode, prefName, data, views = [], ctaHref } = Astro.props;
-const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
+const config = {
+  prefCode,
+  data,
+  views,
+  ctaHref,
+  attribution: N03_URL,
+  stateLabels: LISTING_STATE_LABELS,
+};
 ---
 
 <section class="muni-map card" aria-labelledby="muni-map-heading" data-muni-map-root>
@@ -50,8 +59,9 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
   </div>
 
   <div class="legend">
-    <span class="legend-item"><span class="swatch swatch-covered"></span>みらい議会あり</span>
-    <span class="legend-item"><span class="swatch swatch-uncovered"></span>まだない</span>
+    <span class="legend-item"><span class="swatch swatch-covered"></span>集計対象の掲載あり</span>
+    <span class="legend-item"><span class="swatch swatch-other-listed"></span>掲載あり（対象外・停止）</span>
+    <span class="legend-item"><span class="swatch swatch-uncovered"></span>掲載なし</span>
     <span class="legend-hint">市区町村をタップ・クリックすると詳細が表示されます。</span>
   </div>
   <noscript><p>地図の表示には JavaScript が必要です。下の一覧もご覧ください。</p></noscript>
@@ -65,12 +75,14 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
   import { feature } from 'topojson-client';
   import type { GeometryCollection, Topology } from 'topojson-specification';
 
+  type ListingState = 'covered' | 'excluded' | 'inactive' | 'unlisted';
   interface Datum {
     code5: string;
     name: string;
     population: string;
     covered: boolean;
-    sites: { name: string; url: string; status: string }[];
+    listingState: ListingState;
+    sites: { name: string; url: string; status: string; countsForCoverage: boolean }[];
   }
   type Bounds = [[number, number], [number, number]];
   interface MapConfig {
@@ -79,12 +91,14 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
     views: { label: string; bounds: Bounds }[];
     ctaHref: string;
     attribution: string;
+    stateLabels: Record<ListingState, string>;
   }
 
   const THEME = {
     light: {
       bg: '#f8fafc',
       covered: '#4f46e5',
+      otherListed: '#cbd5e1',
       uncovered: '#f1f5f9',
       line: '#94a3b8',
       hover: '#0f172a',
@@ -92,11 +106,22 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
     dark: {
       bg: '#0b1120',
       covered: '#818cf8',
+      otherListed: '#475569',
       uncovered: '#1e293b',
       line: '#64748b',
       hover: '#f8fafc',
     },
   };
+
+  const fillExpression = (t: (typeof THEME)['light']) => [
+    'match',
+    ['get', 'listingState'],
+    'covered',
+    t.covered,
+    ['excluded', 'inactive'],
+    t.otherListed,
+    t.uncovered,
+  ];
 
   const root = document.querySelector<HTMLElement>('[data-muni-map-root]');
   const container = root?.querySelector<HTMLElement>('[data-muni-map-canvas]');
@@ -131,7 +156,7 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
       .setAttribute('aria-label', '市区町村ごとの開設状況の地図。同じ内容は下の一覧で確認できます。');
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
-    const statusLine = (d: Datum) => (d.covered ? 'みらい議会：あり' : 'みらい議会：まだありません');
+    const statusLine = (d: Datum) => `みらい議会：${config.stateLabels[d.listingState]}`;
 
     const hideTooltip = () => {
       tooltip.hidden = true;
@@ -163,7 +188,9 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
       title.textContent = d.name;
       const pop = document.createElement('span');
       pop.textContent = `人口：${d.population} 人`;
-      el.append(title, pop);
+      const state = document.createElement('span');
+      state.textContent = statusLine(d);
+      el.append(title, pop, state);
       if (d.sites.length > 0) {
         const list = document.createElement('ul');
         for (const s of d.sites) {
@@ -173,12 +200,13 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
           a.target = '_blank';
           a.rel = 'noopener';
           a.textContent = s.name;
-          li.append(a, `（${s.status}）`);
+          const suffix = s.countsForCoverage ? s.status : `${s.status}・集計対象外`;
+          li.append(a, `（${suffix}）`);
           list.append(li);
         }
         el.append(list);
       }
-      if (!d.covered) {
+      if (d.listingState === 'unlisted') {
         const cta = document.createElement('a');
         cta.href = config.ctaHref;
         cta.textContent = 'この街でみらい議会をはじめる →';
@@ -187,7 +215,12 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
       return el;
     };
 
-    const popup = new maplibregl.Popup({ closeButton: true, maxWidth: '280px' });
+    // closeOnClick would also close a popup that the same click just moved to another municipality.
+    const popup = new maplibregl.Popup({
+      closeButton: true,
+      closeOnClick: false,
+      maxWidth: '280px',
+    });
 
     const fullBounds = (features: GeoJSON.Feature[]): Bounds => {
       let [minX, minY, maxX, maxY] = [180, 90, -180, -90];
@@ -219,10 +252,17 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
       const shapes = feature(topo, topo.objects.municipalities);
       const geojson = {
         ...shapes,
-        features: shapes.features.map((f) => ({
-          ...f,
-          properties: { ...f.properties, covered: byCode.get(f.properties.code5)?.covered ?? false },
-        })),
+        features: shapes.features.map((f) => {
+          const d = byCode.get(f.properties.code5);
+          return {
+            ...f,
+            properties: {
+              ...f.properties,
+              covered: d?.covered ?? false,
+              listingState: d?.listingState ?? 'unlisted',
+            },
+          };
+        }),
       };
 
       const allBounds = fullBounds(geojson.features);
@@ -240,7 +280,7 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
         type: 'fill',
         source: 'municipalities',
         paint: {
-          'fill-color': ['case', ['get', 'covered'], theme().covered, theme().uncovered],
+          'fill-color': fillExpression(theme()) as maplibregl.ExpressionSpecification,
         },
       });
       map.addLayer({
@@ -293,6 +333,9 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
         setHover(hit.f.id);
         popup.setLngLat(e.lngLat).setDOMContent(popupContent(hit.d)).addTo(map);
       });
+      map.on('click', (e) => {
+        if (map.queryRenderedFeatures(e.point, { layers: ['muni-fill'] }).length === 0) popup.remove();
+      });
       map.on('movestart', hideTooltip);
 
       for (const button of root.querySelectorAll<HTMLButtonElement>('[data-view]')) {
@@ -309,12 +352,11 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
       const t = theme();
       map.setPaintProperty('background', 'background-color', t.bg);
       if (!map.getLayer('muni-fill')) return;
-      map.setPaintProperty('muni-fill', 'fill-color', [
-        'case',
-        ['get', 'covered'],
-        t.covered,
-        t.uncovered,
-      ]);
+      map.setPaintProperty(
+        'muni-fill',
+        'fill-color',
+        fillExpression(t) as maplibregl.ExpressionSpecification,
+      );
       map.setPaintProperty('muni-line', 'line-color', t.line);
       map.setPaintProperty('muni-hover', 'line-color', t.hover);
     });
@@ -439,6 +481,10 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
     background: #4f46e5;
   }
 
+  .swatch-other-listed {
+    background: #cbd5e1;
+  }
+
   .swatch-uncovered {
     background: #f1f5f9;
   }
@@ -450,6 +496,10 @@ const config = { prefCode, data, views, ctaHref, attribution: N03_URL };
 
     .swatch-covered {
       background: #818cf8;
+    }
+
+    .swatch-other-listed {
+      background: #475569;
     }
 
     .swatch-uncovered {

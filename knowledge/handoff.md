@@ -1,7 +1,7 @@
 ---
 type: Project Handover
 created: 2026-10-01T12:55:00+09:00
-modified: 2026-12-27T07:20:00+09:00
+modified: 2026-12-29T15:08:00+09:00
 resource: file:///Users/ken/antigravity/Mirai_gikai_map/knowledge/handoff.md
 tags:
   - handoff
@@ -9,7 +9,7 @@ tags:
 ---
 
 # Session State: Mirai Gikai Map (みらい議会マップ)
-**Date:** 2026-12-27
+**Date:** 2026-12-29
 
 ## 1. Objective Context
 Build, verify, automate, and deploy an unofficial civic-tech portal (みらい議会マップ) tracking and visualizing the rollout of local assembly AI "みらい議会" instances across Japan. The portal covers all 47 prefectures and 1,741 municipal assemblies with population and assembly coverage calculations.
@@ -23,10 +23,12 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 - **Unofficial Disclaimer**: Keep the unofficial disclaimer in the global footer of every page, with links to the upstream national Diet site (`https://gikai.team-mir.ai/`) and data source attributions.
 
 ## 3. File Map (What Changed & Why)
-- `src/pages/index.astro`: Home page with headline metrics bar, interactive MapLibre choropleth, sortable 47-prefecture ranking table, and recent additions.
-- `src/pages/pref/[code].astro`: Dynamic detail route for each of the 47 prefectures featuring municipality-level MapLibre choropleth, covered/uncovered lists, and CTA.
-- `src/pages/sites.astro`: Searchable and filterable directory of all 245 registered local assembly sites (241 coverage-counting [240 `active` + 1 `stale`] across 239 unique assemblies: 5/47 prefectural + 234/1,741 municipal [13.4%] in 25/47 prefectures, 27.8% population coverage [34,347,605 / 123,767,642]; plus 3 `dead` + 1 directory-only).
-- `src/pages/about.astro` & `src/pages/submit.astro`: Methodology, data citations, inclusion criteria, and issue template submission.
+- `src/pages/index.astro`: Home page with plain site explanation, headline metrics bar with operator-concentration note, `MunicipalityFinder.astro` (1,741 municipalities), interactive MapLibre choropleth with uneven 6-stop ramps and numeric ticks, sortable 47-prefecture ranking table with mobile metric switcher, and batch-aware recent additions.
+- `src/pages/pref/[code].astro`: Dynamic detail route for each of the 47 prefectures featuring 3-state municipality-level MapLibre choropleth (`covered` / `excluded` or `inactive` / `unlisted`), covered/non-covering lists (with completion message at 100% coverage), and CTA.
+- `src/pages/sites.astro`: Searchable and filterable directory of all 245 registered local assembly sites with prefecture `<select>`, `停止` (`dead`) chip, URL query sync (`q`, `pref`, `level`, `status`), and zero-match hints (241 coverage-counting [240 `active` + 1 `stale`] across 239 unique assemblies: 5/47 prefectural + 234/1,741 municipal [13.4%] in 25/47 prefectures, 27.8% population coverage [34,347,605 / 123,767,642]; plus 3 `dead` + 1 directory-only).
+- `src/pages/about.astro` & `src/pages/submit.astro`: Methodology (including operator-concentration and unlisted-operator notes), data citations, inclusion criteria, and issue template submission.
+- `src/components/MunicipalityFinder.astro`: Client-side lookup over all 1,741 municipal assemblies with prefecture disambiguation and listing states.
+- `src/components/SiteCard.astro`: Displays `集計対象外` badge when `countsForCoverage === false` and `運営者情報の掲載なし` when no operator is listed.
 - `src/components/Map.astro` & `src/components/MunicipalityMap.astro`: Client-side MapLibre GL JS islands with TopoJSON boundary rendering, cooperative gestures, island jump buttons, and dark mode support.
 - `public/geo/prefectures.topojson`: Optimized national prefecture boundaries (<240 KB).
 - `public/geo/municipalities/*.topojson`: 47 per-prefecture municipality boundary files with designated-city wards dissolved into parent cities.
@@ -36,8 +38,9 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 - `README.md`, `LICENSE`, `.github/pull_request_template.md`: Open-source standards, MIT license, live CI badges, and PR guidelines.
 
 ## 4. Pending Blockers & Known Issues
-- None. Full test suite (241 tests), Biome linter, TypeScript check, and static build pass cleanly with 0 errors.
-- Production is live and verified on Vercel at `https://mirai-gikai-map.vercel.app/`.
+- None. Full test suite (257 tests), Biome linter, TypeScript check, and static build pass cleanly with 0 errors.
+- Uncommitted working-tree changes from `implementation_plan-20261229-ux-clarity-finder.md` are ready for manual browser/phone visual check (light/dark modes, finder, map colors/ticks, `/sites/` URL restore, mobile ranking toggle) and commit/push approval.
+- Production is live on Vercel at `https://mirai-gikai-map.vercel.app/` (last deployed commit before these local changes).
 - Site ownership is verified on Google Search Console with `sitemap-index.xml` active.
 - Phase 5 optional extras (OGP social preview cards, public JSON API `/api/coverage.json`) remain available for future sessions if desired.
 

@@ -3,11 +3,13 @@ import SiteCard from '../components/SiteCard.astro';
 import Layout from '../layouts/Layout.astro';
 import { buildItemList, siteOrigin, sortSitesForDirectory } from '../lib/ai-export';
 import { loadMunicipalities, loadRegistryUpdatedOn, loadSites } from '../lib/data';
+import { countSitesByPrefecture } from '../lib/metrics';
 import { LEVEL_LABELS, STATUS_LABELS } from '../lib/site';
 
 const sites = loadSites('data/sites.yaml');
 const municipalities = loadMunicipalities('data/municipalities.csv');
 const assemblies = new Map(municipalities.map((m) => [m.code5, m]));
+const prefOptions = countSitesByPrefecture(sites, municipalities);
 const registryUpdatedOn = loadRegistryUpdatedOn('data/sites.yaml', 'data/status.json');
 const itemList = buildItemList({
   sites,
@@ -35,6 +37,7 @@ const statusFilters = [
   { value: 'all', label: 'すべて' },
   { value: 'active', label: STATUS_LABELS.active },
   { value: 'stale', label: STATUS_LABELS.stale },
+  { value: 'dead', label: STATUS_LABELS.dead },
   { value: 'building', label: STATUS_LABELS.building },
 ];
 ---
@@ -59,6 +62,20 @@ const statusFilters = [
         autocomplete="off"
         data-filter-search
       />
+    </label>
+
+    <label class="pref-filter">
+      <span class="filter-label">都道府県</span>
+      <select name="pref" data-filter-pref>
+        <option value="all">すべての都道府県（{sites.length}件）</option>
+        {
+          prefOptions.map((p) => (
+            <option value={p.prefCode}>
+              {p.prefName}（{p.count}件）
+            </option>
+          ))
+        }
+      </select>
     </label>
 
     <div class="filter-group" role="group" aria-labelledby="level-label">
@@ -93,13 +110,20 @@ const statusFilters = [
   <ul class="site-grid" data-site-list>
     {
       entries.map(({ site, assembly, searchText }) => (
-        <li data-level={site.assemblyLevel} data-status={site.status} data-search={searchText}>
+        <li
+          data-pref={site.assemblyCode5.slice(0, 2)}
+          data-level={site.assemblyLevel}
+          data-status={site.status}
+          data-search={searchText}
+        >
           <SiteCard site={site} assembly={assembly} />
         </li>
       ))
     }
   </ul>
-  <p class="empty" data-empty hidden>条件に合うサイトはありません。</p>
+  <p class="empty" data-empty hidden>
+    条件に合うサイトはありません。未開設の自治体も含めて探す場合は<a href="/">トップページの市区町村検索</a>をご覧ください。
+  </p>
 
   <p class="submit-hint">
     掲載されていないサイトをご存じの方は<a href="/submit/">登録申請</a>からお知らせください。
@@ -108,22 +132,59 @@ const statusFilters = [
 
 <script>
   const search = document.querySelector<HTMLInputElement>('[data-filter-search]');
+  const prefSelect = document.querySelector<HTMLSelectElement>('[data-filter-pref]');
   const items = [...document.querySelectorAll<HTMLLIElement>('[data-site-list] > li')];
   const count = document.querySelector<HTMLElement>('[data-result-count]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
   const levelButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter-level]')];
   const statusButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter-status]')];
 
-  let level = 'all';
-  let status = 'all';
+  const validLevels = new Set(levelButtons.map((b) => b.dataset.filterLevel ?? 'all'));
+  const validStatuses = new Set(statusButtons.map((b) => b.dataset.filterStatus ?? 'all'));
+  const validPrefs = new Set(
+    prefSelect ? [...prefSelect.options].map((option) => option.value) : ['all'],
+  );
 
-  const apply = () => {
-    const rawTerms = (search?.value ?? '').toLowerCase().split(/[\s　]+/).filter(Boolean);
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get('q') ?? '';
+  const initialPref = params.get('pref') ?? 'all';
+  const initialLevel = params.get('level') ?? 'all';
+  const initialStatus = params.get('status') ?? 'all';
+
+  let pref = validPrefs.has(initialPref) ? initialPref : 'all';
+  let level = validLevels.has(initialLevel) ? initialLevel : 'all';
+  let status = validStatuses.has(initialStatus) ? initialStatus : 'all';
+
+  if (search) search.value = initialQuery;
+  if (prefSelect) prefSelect.value = pref;
+  for (const b of levelButtons) {
+    b.setAttribute('aria-pressed', String((b.dataset.filterLevel ?? 'all') === level));
+  }
+  for (const b of statusButtons) {
+    b.setAttribute('aria-pressed', String((b.dataset.filterStatus ?? 'all') === status));
+  }
+
+  const syncUrl = (rawQuery: string) => {
+    const next = new URLSearchParams();
+    const trimmed = rawQuery.trim();
+    if (trimmed) next.set('q', trimmed);
+    if (pref !== 'all') next.set('pref', pref);
+    if (level !== 'all') next.set('level', level);
+    if (status !== 'all') next.set('status', status);
+    const qs = next.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, '', nextUrl);
+  };
+
+  const apply = (shouldSyncUrl = false) => {
+    const rawValue = search?.value ?? '';
+    const rawTerms = rawValue.toLowerCase().split(/[\s　]+/).filter(Boolean);
     const terms = rawTerms.filter((t) => t !== 'まとめ');
     let shown = 0;
     for (const item of items) {
       const text = item.dataset.search ?? '';
       const visible =
+        (pref === 'all' || item.dataset.pref === pref) &&
         (level === 'all' || item.dataset.level === level) &&
         (status === 'all' || item.dataset.status === status) &&
         terms.every((t) => text.includes(t));
@@ -132,6 +193,7 @@ const statusFilters = [
     }
     if (count) count.textContent = `${shown} 件を表示中`;
     if (empty) empty.hidden = shown > 0;
+    if (shouldSyncUrl) syncUrl(rawValue);
   };
 
   const bindChips = (buttons: HTMLButtonElement[], key: 'filterLevel' | 'filterStatus') => {
@@ -141,15 +203,19 @@ const statusFilters = [
         if (key === 'filterLevel') level = value;
         else status = value;
         for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
-        apply();
+        apply(true);
       });
     }
   };
 
   bindChips(levelButtons, 'filterLevel');
   bindChips(statusButtons, 'filterStatus');
-  search?.addEventListener('input', apply);
-  apply();
+  prefSelect?.addEventListener('change', () => {
+    pref = prefSelect.value;
+    apply(true);
+  });
+  search?.addEventListener('input', () => apply(true));
+  apply(false);
 </script>
 
 <style>
@@ -177,7 +243,8 @@ const statusFilters = [
     color: var(--color-muted);
   }
 
-  .search input {
+  .search input,
+  .pref-filter select {
     width: 100%;
     min-height: 44px;
     padding: 0.5rem 0.75rem;

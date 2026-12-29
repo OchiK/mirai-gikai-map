@@ -25,6 +25,11 @@ import {
   formatPercent,
   formatPopulation,
 } from '../src/lib/metrics';
+import {
+  COVERAGE_OPERATOR_NOTE,
+  EXCLUDED_BADGE_LABEL,
+  OPERATOR_UNLISTED_LABEL,
+} from '../src/lib/site';
 import AboutPage from '../src/pages/about.astro';
 import IndexPage from '../src/pages/index.astro';
 import PrefPage, { getStaticPaths } from '../src/pages/pref/[code].astro';
@@ -203,6 +208,8 @@ describe('page routes, structured data, and freshness', () => {
     expect(about).toContain(
       '登録済み項目の編集や人口・自治体情報の変更をすべて示すものではありません',
     );
+    expect(about).toContain(COVERAGE_OPERATOR_NOTE);
+    expect(about).toContain(OPERATOR_UNLISTED_LABEL);
     for (const path of ['/llms.txt', '/llms-full.txt', '/api/coverage.json', '/api/sites.json'])
       expect(about).toContain(`href="${path}"`);
   });
@@ -269,14 +276,21 @@ describe('/pref/[code] routes', () => {
         `${p.coveredMunicipalitiesCount} / ${p.totalMunicipalitiesCount} 自治体`,
       );
       expect(html).toMatch(new RegExp(`全国 <strong[^>]*>${p.rank}</strong> 位 / 47`));
-      expect(html).toContain(p.hasPrefecturalAssembly ? '開設済' : '未開設');
+      // 神奈川県議会 is the only prefectural assembly whose sole registered site has stopped.
+      const stoppedAssembly = code === '14';
+      if (stoppedAssembly) {
+        expect(html).toContain('data-prefectural-state="inactive"');
+        expect(html).not.toContain('都道府県議会版は未開設です。');
+      } else {
+        expect(html).toContain(p.hasPrefecturalAssembly ? '開設済' : '未開設');
+      }
       expect(html).toContain('data-muni-map-root');
       const expectedCta = `/submit/?pref=${code}`;
       const ctaLinks = [...html.matchAll(/<a\b[^>]*\shref="(\/submit\/\?[^"]*)"/g)].map(
         (match) => match[1],
       );
       expect(ctaLinks).toEqual(
-        p.hasPrefecturalAssembly ? [expectedCta] : [expectedCta, expectedCta],
+        p.hasPrefecturalAssembly || stoppedAssembly ? [expectedCta] : [expectedCta, expectedCta],
       );
       const mapConfig = html.match(
         /<script\b[^>]*data-muni-map-config[^>]*>([\s\S]*?)<\/script>/,
@@ -345,5 +359,85 @@ describe('SEO and search metadata', () => {
     const html = await container.renderToString(sitesPage);
     expect(html).toContain('<title>掲載一覧・まとめ | みらい議会マップ（非公式）</title>');
     expect(html).toMatch(/<h1[^>]*>掲載一覧・まとめ<\/h1>/);
+  });
+});
+
+describe('scale-to-245 UX, coverage clarity, and finder', () => {
+  let container: AstroContainer;
+
+  beforeAll(async () => {
+    container = await AstroContainer.create();
+  });
+
+  it('renders operator note, plain hero description, finder data, and 2026-12-27 batch summary on home', async () => {
+    const html = await container.renderToString(indexPage);
+    expect(html).toContain('議会の議案や審議内容をわかりやすく見られる有志のサイト');
+    expect(html).toContain(COVERAGE_OPERATOR_NOTE);
+    expect(html).toContain('data-municipality-finder');
+    const finderRaw = html.match(/<script\b[^>]*data-finder-config[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const finderConfig = JSON.parse(finderRaw ?? '{}') as {
+      items?: [string, string, string, string][];
+    };
+    expect(finderConfig.items).toHaveLength(1741);
+
+    expect(html).toContain('data-recent-summary');
+    expect(html).toContain('2026年12月27日掲載分：7都道府県、164サイト');
+  });
+
+  it('renders uneven 6-stop national map ramps without #2aa693 and mobile ranking controls', async () => {
+    const html = await container.renderToString(indexPage);
+    const mapRaw = html.match(/<script\b[^>]*data-map-config[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const mapConfig = JSON.parse(mapRaw ?? '{}') as {
+      ramp: string[];
+      stops: { pop: number[]; muni: number[] };
+    };
+    expect(mapConfig.ramp).toHaveLength(6);
+    expect(mapConfig.ramp.map((c) => c.toLowerCase())).not.toContain('#2aa693');
+    expect(mapConfig.stops.pop).toHaveLength(6);
+    expect(mapConfig.stops.muni).toHaveLength(6);
+    expect(mapConfig.stops.pop.at(-1)).toBe(1);
+    expect(mapConfig.stops.muni.at(-1)).toBe(1);
+    expect(html).toContain('data-legend-ticks');
+    expect(html).toContain('0%（集計対象の掲載なし）');
+    expect(html).toContain('集計対象の掲載サイトがある市区町村に住む人の割合');
+    expect(html).not.toContain('みらい議会がある市区町村');
+
+    expect(html).toContain('data-mobile-metric="pop"');
+    expect(html).toContain('data-mobile-metric-btn="muni"');
+    expect(html).toContain('mobile-pref-badge');
+  });
+
+  it('renders excluded badge, unlisted operator label, prefecture select, and dead status chip on /sites/', async () => {
+    const html = await container.renderToString(sitesPage);
+    expect(html).toContain('data-filter-pref');
+    expect(html).toContain('data-filter-status="dead"');
+    expect(html).toContain('data-pref="23"');
+    expect(html).toMatch(
+      new RegExp(`<span\\b[^>]*class="badge badge-excluded"[^>]*>${EXCLUDED_BADGE_LABEL}</span>`),
+    );
+    expect(html).toContain(`運営：${OPERATOR_UNLISTED_LABEL}`);
+    expect(html).toContain('トップページの市区町村検索');
+  });
+
+  it('distinguishes all-covered, excluded, and inactive municipalities on prefecture pages', async () => {
+    const shizuoka = await container.renderToString(prefPage, { params: { code: '22' } });
+    expect(shizuoka).toContain('data-all-covered');
+    expect(shizuoka).toContain('すべての市区町村に集計対象の掲載サイトがあります。');
+    expect(shizuoka).not.toContain('class="card uncovered"');
+
+    const nagano = await container.renderToString(prefPage, { params: { code: '20' } });
+    expect(nagano).toContain('data-listing-state="excluded"');
+    expect(nagano).toContain(EXCLUDED_BADGE_LABEL);
+    const naganoMap = JSON.parse(
+      nagano.match(/<script\b[^>]*data-muni-map-config[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '{}',
+    ) as { data: { code5: string; listingState: string }[] };
+    expect(naganoMap.data.find((d) => d.code5 === '20482')?.listingState).toBe('excluded');
+
+    const kanagawa = await container.renderToString(prefPage, { params: { code: '14' } });
+    expect(kanagawa).toContain('data-listing-state="inactive"');
+    const kanagawaMap = JSON.parse(
+      kanagawa.match(/<script\b[^>]*data-muni-map-config[^>]*>([\s\S]*?)<\/script>/)?.[1] ?? '{}',
+    ) as { data: { code5: string; listingState: string }[] };
+    expect(kanagawaMap.data.find((d) => d.code5 === '14130')?.listingState).toBe('inactive');
   });
 });
