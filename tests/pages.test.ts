@@ -351,35 +351,45 @@ describe('/pref/[code] routes', () => {
       for (const [i, { label, groupSites }] of expectedGroups.entries()) {
         const group = groups[i];
         expect(group).toContain(`${label}（${groupSites.length}件）</h3>`);
-        const links = [...group.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-        expect(links.map((link) => link[1])).toEqual(groupSites.map((site) => site.url));
-        for (const [j, site] of groupSites.entries()) {
-          const link = links[j][2];
-          const assembly = assemblies.get(site.assemblyCode5);
-          const sameAssembly = groupSites.filter(
-            (entry) => entry.assemblyCode5 === site.assemblyCode5,
-          );
+        const assemblyCodes = [...new Set(groupSites.map((site) => site.assemblyCode5))];
+        const entries = [...group.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+        expect(entries).toHaveLength(assemblyCodes.length);
+        for (const [j, code] of assemblyCodes.entries()) {
+          const entry = entries[j][1];
+          const entrySites = groupSites.filter((site) => site.assemblyCode5 === code);
+          const assembly = assemblies.get(code);
           const assemblyName = `${assembly?.name}${assembly?.kind === 'prefecture' ? '議会' : ''}`;
-          expect(link).toContain(sameAssembly.length > 1 ? site.name : assemblyName);
-          expect(link).toContain('（外部サイト）');
-          expect(link.includes(`badge badge-${site.status}`)).toBe(site.status !== 'active');
-          if (site.status !== 'active') expect(link).toContain(STATUS_LABELS[site.status]);
-          expect(link.includes(EXCLUDED_BADGE_LABEL)).toBe(!site.countsForCoverage);
+          const multiple = entrySites.length > 1;
+          const headings = [...entry.matchAll(/<h4\b[^>]*>([^<]+)<\/h4>/g)];
+          expect(headings.map(([, name]) => name)).toEqual(multiple ? [assemblyName] : []);
+          const links = [...entry.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+          expect(links.map(([, attrs]) => attrs.match(/\bhref="([^"]+)"/)?.[1])).toEqual(
+            entrySites.map((site) => site.url),
+          );
+          for (const [k, site] of entrySites.entries()) {
+            const [, attrs, link] = links[k];
+            const statusLabel = site.status !== 'active' ? STATUS_LABELS[site.status] : '';
+            const excludedLabel = site.countsForCoverage ? '' : EXCLUDED_BADGE_LABEL;
+            if (multiple) {
+              const linkName = `サイト${k + 1}`;
+              expect(link).toMatch(new RegExp(`>\\s*${linkName}\\s*<span aria-hidden="true"`));
+              const accessibleName = [
+                `${assemblyName}の${linkName}（外部サイト）`,
+                statusLabel,
+                excludedLabel,
+              ]
+                .filter(Boolean)
+                .join(' ');
+              expect(attrs).toContain(`aria-label="${accessibleName}"`);
+            } else {
+              expect(link).toContain(assemblyName);
+              expect(link).toContain('（外部サイト）');
+            }
+            expect(link.includes(`badge badge-${site.status}`)).toBe(site.status !== 'active');
+            if (statusLabel) expect(link).toContain(statusLabel);
+            expect(link.includes(EXCLUDED_BADGE_LABEL)).toBe(!site.countsForCoverage);
+          }
         }
-        const repeatedAssemblyNames = [...group.matchAll(/<h4\b[^>]*>([^<]+)<\/h4>/g)].map(
-          (match) => match[1],
-        );
-        const repeatedCodes = new Set(
-          groupSites
-            .map((s) => s.assemblyCode5)
-            .filter((code, index, codes) => codes.indexOf(code) !== index),
-        );
-        expect(repeatedAssemblyNames).toEqual(
-          [...repeatedCodes].map((code) => {
-            const assembly = assemblies.get(code);
-            return `${assembly?.name}${assembly?.kind === 'prefecture' ? '議会' : ''}`;
-          }),
-        );
       }
     }
   });

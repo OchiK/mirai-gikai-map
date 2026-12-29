@@ -57,24 +57,36 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
           {assemblies.map(({ name, sites }) => {
             const multiple = sites.length > 1;
             return (
-              <li class:list={['site-index-entry', { 'wide-entry': multiple }]}>
+              <li class="site-index-entry">
                 {multiple && <h4 class="assembly-name">{name}</h4>}
                 <div class:list={{ 'multiple-links': multiple }}>
-                  {[...sites].sort((a, b) => a.id.localeCompare(b.id)).map((site) => {
-                    const sameName = sites.some((other) => other.id !== site.id && other.name === site.name);
+                  {[...sites].sort((a, b) => a.id.localeCompare(b.id)).map((site, index) => {
+                    const linkName = multiple ? `サイト${index + 1}` : name;
+                    const statusLabel = site.status !== 'active' ? STATUS_LABELS[site.status] : '';
+                    const excludedLabel = site.countsForCoverage ? '' : EXCLUDED_BADGE_LABEL;
+                    const accessibleName = multiple
+                      ? [`${name}の${linkName}（外部サイト）`, statusLabel, excludedLabel]
+                          .filter(Boolean)
+                          .join(' ')
+                      : undefined;
                     return (
-                      <a class="site-index-link" href={site.url} target="_blank" rel="noopener">
+                      <a
+                        class="site-index-link"
+                        href={site.url}
+                        target="_blank"
+                        rel="noopener"
+                        aria-label={accessibleName}
+                      >
                         <span class="link-name">
-                          {multiple ? site.name : name}
-                          {sameName && `（${site.url.replace(/^https:\/\//, '')}）`}
+                          {linkName}
                           <span aria-hidden="true"> ↗</span>
-                          <span class="sr-only">（外部サイト）</span>
+                          {!multiple && <span class="sr-only">（外部サイト）</span>}
                         </span>
-                        {site.status !== 'active' && (
-                          <span class={`badge badge-${site.status}`}>{STATUS_LABELS[site.status]}</span>
+                        {statusLabel && (
+                          <span class={`badge badge-${site.status}`}>{statusLabel}</span>
                         )}
-                        {!site.countsForCoverage && (
-                          <span class="badge badge-excluded">{EXCLUDED_BADGE_LABEL}</span>
+                        {excludedLabel && (
+                          <span class="badge badge-excluded">{excludedLabel}</span>
                         )}
                       </a>
                     );
@@ -143,12 +155,6 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
     .site-index-list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
-    .multiple-links {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 1.5rem;
-    }
   }
 
   @media (min-width: 57.5em) {
@@ -161,13 +167,15 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
     border-bottom: 1px solid var(--color-border);
   }
 
-  .wide-entry {
-    grid-column: 1 / -1;
-  }
-
   .assembly-name {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
+  }
+
+  .multiple-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
   }
 
   .site-index-link {
@@ -175,6 +183,7 @@ const groups: { label: string; assemblies: AssemblyLinks[] }[] = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0 0.5rem;
+    min-width: 44px;
     min-height: 44px;
     padding: 0.35rem 0;
     font-size: 0.95rem;
