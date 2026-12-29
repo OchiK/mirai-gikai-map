@@ -30,8 +30,8 @@ Build, verify, automate, and deploy an unofficial civic-tech portal (みらい�
 
 ## 4. Pending Blockers & Known Issues
 - None. Full test suite (258 tests), Biome linter, TypeScript check, and static build pass cleanly with 0 errors.
-- `implementation_plan-20261229-ux-clarity-finder.md` is committed and on `origin/main` (`8f02347`). The follow-up prefecture-page list/card merge is uncommitted and awaits commit/push approval; light mode and a real phone remain unchecked for it.
-- Production is live on Vercel at `https://mirai-gikai-map.vercel.app/` (last deployed commit before these local changes).
+- `implementation_plan-20261229-ux-clarity-finder.md` is committed and on `origin/main` (`8f02347`). The follow-up prefecture-page list/card merge is pushed and live (`38e8edd`, CI passed); light mode and a real phone remain unchecked for it.
+- Production is live on Vercel at `https://mirai-gikai-map.vercel.app/` (site code as of `38e8edd`).
 - Site ownership is verified on Google Search Console with `sitemap-index.xml` active.
 - Phase 5 optional extras (OGP social preview cards, public JSON API `/api/coverage.json`) remain available for future sessions if desired.
 
